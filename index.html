@@ -33,7 +33,7 @@ html{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}a{-web
 main{transition:opacity .75s ease-out}html:not(.leve) main{opacity:.002;will-change:opacity;animation:secours 0s 12s forwards}@keyframes secours{to{opacity:1}}
 #patience{position:fixed;left:50%;top:46%;width:74px;height:99px;margin:-50px 0 0 -37px;pointer-events:none;opacity:0;animation:patience 1.1s 1s ease-out forwards;transition:opacity .4s}.leve #patience{opacity:0!important;animation:none}#patience ellipse{animation:grain9 2.4s calc(1.2s + var(--n)*.16s) ease-in-out infinite}@keyframes patience{to{opacity:1}}@keyframes grain9{0%,60%,100%{opacity:.38}25%{opacity:1}}
 /* une page qui se met en place derrière le décor : elle a sa vraie taille, mais on ne la voit pas */
-main>section.coulisse{position:fixed!important;left:0!important;top:0!important;width:var(--lp)!important;height:100vh;height:100svh;overflow:hidden;visibility:hidden;pointer-events:none;z-index:-9;animation:none!important;contain:strict}
+main>section.coulisse{position:fixed!important;left:0!important;top:0!important;width:var(--lp)!important;height:100vh;height:100svh;overflow:hidden;visibility:hidden;opacity:.002!important;pointer-events:none;z-index:-9;animation:none!important;transition:none!important;contain:strict}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.35 "Alegreya Sans","Gill Sans",Optima,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
 button,select{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -203,25 +203,30 @@ body:not(.large) #orne img{display:block}body:not(.large) #orne .haut{left:calc(
 #jours span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:700 15px/1 "Alegreya Sans",sans-serif;font-feature-settings:"lnum";color:var(--n);transition:color .3s}
 #jours [aria-pressed=true] span{color:#fff}
 #jours .fete span{padding:3px 5px 4px;border-radius:9px;background:var(--n);color:#14224f}
-.joyeux{--n:#ffb9ca}.lumineux{--n:#8fe8f8}.douloureux{--n:#ff9c90}.glorieux{--n:#ffd566}
+.joyeux{--n:#ffb9ca;--signe:url(images/signe-j.webp);--marge:url(images/marge-roses.webp);--mw:.3454;--r:1.99}.lumineux{--n:#8fe8f8;--signe:url(images/signe-l.webp);--marge:url(images/marge-bleue.webp);--mw:.3226;--r:2.92}
+.douloureux{--n:#ff9c90;--signe:url(images/signe-d.webp);--marge:url(images/marge-oeillets.webp);--mw:.3053;--r:3.42}.glorieux{--n:#ffd566;--signe:url(images/signe-g.webp);--marge:url(images/marge-soucis.webp);--mw:.3203;--r:2.35}
 #mois{position:absolute;left:50%;transform:translateX(-50%);display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center;text-shadow:0 1px 12px rgb(var(--b)),0 0 5px rgb(var(--b)/.7)}
-#mois h2{font-size:1em;line-height:.95;white-space:nowrap}#mois p{grid-column:1/4;font-size:.4em;line-height:1;color:var(--soft)}
+#mois h2{font-size:1em;line-height:.95;white-space:nowrap}#quand{grid-column:1/4;font:700 .56em/1 Isabelle,Copiste,"Alegreya Sans",serif;color:var(--n)}
 #mois button{width:44px;height:54px;padding:0;font-size:0}
 #mois button::before{content:"";display:inline-block;width:12px;height:12px;border:solid #fff;border-width:3px 3px 0 0;transform:translateX(-3px) rotate(45deg)}
 #mprec::before{transform:translateX(3px) rotate(-135deg)!important}
 #jour{position:relative;max-width:560px;margin:4px auto 0;padding:0 24px}
-#quand{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;font-size:18px;color:var(--soft)}#quand b{color:var(--n)}
-#jour h2{font-size:clamp(31px,10.4vw,52px);line-height:1.05;margin-top:3px!important;white-space:nowrap}#cal sup{font-size:.62em;line-height:0;vertical-align:.5em}
-#sujet{margin-top:.16em!important;font:400 clamp(23px,6.3vw,30px)/1.18 Isabelle,Copiste,"Alegreya Sans",serif;color:var(--n);text-wrap:balance}#raison{margin-top:12px!important;color:var(--soft)}#raison:empty{display:none}
+
+#jour{container-type:inline-size}#jour h2{--u:min(1cqw,4.6px);line-height:1;white-space:nowrap}#jour h2 span{display:block;font-size:calc(var(--u)*17);line-height:.98}#jour h2 b{display:flex;align-items:flex-end;margin-top:calc(var(--u)*2);color:var(--n)}#jour h2 img{display:block;width:calc(var(--u)*36);height:auto;border-radius:3px;box-shadow:0 calc(var(--u)*1.2) calc(var(--u)*3.6) #0a174a80}#jour h2 i{margin:0 0 calc(var(--u)*2.4) calc(var(--u)*2);font-size:calc(var(--u)*62/var(--r));font-style:normal;line-height:.9}
+#cal sup{font-size:.62em;line-height:0;vertical-align:.5em}
+#sujet{margin-top:.62em!important;font:400 clamp(23px,6.3vw,30px)/1.18 Isabelle,Copiste,"Alegreya Sans",serif;color:#e4ebff;text-wrap:balance}#raison{margin-top:16px!important;color:var(--soft)}#raison b{font:700 1.75em/1.1 Isabelle,Copiste,"Alegreya Sans",serif;color:var(--n);margin-right:.25em}#raison:empty{display:none}
+#marge9{display:none;background:var(--marge) 50% 50%/contain no-repeat}
+.ini9{width:auto;height:1.62em;margin:0 .12em 0 0;vertical-align:-.42em;border-radius:2px;box-shadow:0 .08em .3em #0a174a73}.signe9{display:inline-block;width:1.12em;height:1.12em;margin-right:.3em;vertical-align:-.26em;background:var(--signe) 50% 50%/contain no-repeat}#mur9{padding:0 0 8px}#cal #mur9 h3{max-width:560px;margin:0 auto!important;padding:64px 24px 0!important;font:700 clamp(35px,9.6vw,48px)/1.02 Isabelle,Copiste,"Alegreya Sans",serif;text-wrap:balance}#mur9 em{font-style:normal;color:var(--n)}
 #cal #mauj{position:absolute;right:16px;bottom:-16px;min-height:38px;padding:0;color:#fff;font-size:16px;text-decoration:underline;text-underline-offset:.2em}#cal u{text-decoration:none;white-space:nowrap}
-#scenes{list-style:none;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:34px!important;padding:2px 24px 0!important;scroll-padding:0 24px}#scenes::-webkit-scrollbar{display:none}
+#scenes{list-style:none;display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:22px!important;padding:12px 34px 4px!important;scroll-padding:0 34px}#scenes::-webkit-scrollbar{display:none}
 #scenes li{flex:0 0 min(75vw,330px);scroll-snap-align:start}
-#scenes button{display:block;width:100%;padding:0;text-align:left;line-height:1.3}
-.vitrail{display:block;position:relative;aspect-ratio:3/4;margin-bottom:15px;border-radius:50% 50% 12px 12px/37.5% 37.5% 9px 9px;overflow:hidden;background:var(--deep);box-shadow:0 0 0 2px #e8c878}
+#scenes button{display:block;width:100%;padding:0;text-align:center;line-height:1.3}
+.vitrail{--ca:clamp(5px,.5vw,11px);display:block;position:relative;aspect-ratio:3/4;margin-bottom:34px;border-radius:50% 50% 12px 12px/37.5% 37.5% 9px 9px;box-shadow:0 0 0 1.6px #f3d891,0 0 0 calc(var(--ca) + 1.6px) var(--n),0 0 0 calc(var(--ca) + 3px) #f3d891,0 14px 28px #0a174a80}.toile{position:absolute;inset:0;overflow:hidden;border-radius:inherit;background:var(--deep)}
+.vitrail>i{position:absolute;z-index:2;left:50%;bottom:0;display:grid;place-items:center;width:1.44em;height:1.44em;border-radius:50%;background:var(--n);box-shadow:0 0 0 1.6px #f3d891,0 4px 10px #0a174a80;font:700 clamp(27px,2.2vw,56px)/1 Isabelle,Copiste,"Alegreya Sans",serif;color:#14224f;transform:translate(-50%,56%)}
 .vitrail img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.1) translateX(calc(var(--x,0)*-9%))}
-.duo .vitrail img{transform:none;transition:transform .5s}@media(hover:hover){.duo #scenes button:hover img{transform:scale(1.05)}.duo #scenes button:hover b{color:#ffd98a}#jours button:hover span{color:#fff}#jours .fete:hover span{color:#14224f;background:#fff}}
-#scenes b{display:block;font:700 clamp(31px,9vw,42px)/1.02 Isabelle,Copiste,"Alegreya Sans",serif;text-wrap:balance}#scenes b i{margin-right:.22em;font-style:normal;color:var(--n)}
-#scenes small{display:block;margin-top:8px;font-size:17px;line-height:1.36;color:var(--soft)}
+.duo .vitrail .toile img{transform:none;transition:transform .5s}@media(hover:hover){.duo #scenes button:hover .toile img{transform:scale(1.05)}#jours button:hover span{color:#fff}#jours .fete:hover span{color:#14224f;background:#fff}}
+#scenes b{display:block;font:700 clamp(31px,9vw,42px)/1.02 Isabelle,Copiste,"Alegreya Sans",serif;color:var(--n);text-wrap:balance}
+#scenes small{display:block;margin-top:8px;font-size:17px;line-height:1.36;color:#e4ebff}
 /* sous le mois, un écran par idée : la semaine, les fêtes, puis le livre des douze mois */
 #jours button:focus-visible{outline:0}#cal:has(#jours :focus-visible) #anneau ellipse{stroke-width:4.4}#mois button:focus-visible{outline-color:#fff;border-radius:50%}
 #bas{padding:0 24px;overflow-x:clip}
@@ -229,7 +234,7 @@ body:not(.large) #orne img{display:block}body:not(.large) #orne .haut{left:calc(
 #semaine,#fetes{position:relative;width:100%;max-width:512px;margin:0 auto;padding-top:92px}
 /* la semaine : quatre cordes, sept jours */
 .nb{white-space:nowrap}#boulier{position:relative;margin-top:26px}#boulier canvas{position:absolute;left:0;top:0;pointer-events:none}
-#boulier p{position:absolute;left:0;transform:translateY(-50%);line-height:1;pointer-events:none}#boulier p b{display:block;font:700 27px/1 Isabelle,Copiste,"Alegreya Sans",serif;color:var(--n)}#boulier p small{display:block;margin-top:4px;font-size:14px;line-height:1.1;color:var(--soft)}
+#boulier p{position:absolute;left:0;transform:translateY(-50%);display:grid;grid-template-columns:29px auto;justify-content:start;align-items:center;column-gap:7px;line-height:1;pointer-events:none}#boulier p::before{content:"";width:29px;height:29px;background:var(--signe) 50% 50%/contain no-repeat}#boulier p b{display:block;font:700 24px/1 Isabelle,Copiste,"Alegreya Sans",serif;color:var(--n)}#boulier p small{grid-column:1/3;display:block;margin-top:4px;font-size:14px;line-height:1.1;color:var(--soft)}
 #boulier button{position:absolute;top:0;height:100%;padding:0;font-weight:700;font-size:16px;color:var(--soft)}#boulier button span{position:absolute;left:0;right:0;top:9px;line-height:1;text-align:center}#boulier button em{display:none;font-style:normal}
 #boulier button::before{content:"";position:absolute;inset:0 1px;border-radius:14px;background:#fff;opacity:0;transition:opacity .25s}#boulier [aria-pressed=true]{color:#fff}#boulier [aria-pressed=true]::before{opacity:.11}
 @media(hover:hover){#boulier button:hover::before{opacity:.07}#boulier [aria-pressed=true]:hover::before{opacity:.11}}
@@ -273,18 +278,20 @@ body:not(.large) #orne img{display:block}body:not(.large) #orne .haut{left:calc(
 #livre.pose :is(#seuil-livre,.dates li){position:relative;left:0;top:0;width:auto;padding-top:22px}#livre.pose .dates li:not(.ici){display:none}#livre.pose .dates b{--fd:54px;margin-top:0}
 .change{animation:entre .5s ease-out}
 /* écran large : le mois à gauche, le jour à droite */
-.duo{--pg:clamp(10px,2vw,50px);--pd:clamp(24px,3.4vw,80px);display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(24px,4vw,90px);align-items:center;align-content:start;max-width:2260px;padding:14px var(--pd) 0 var(--pg);margin-top:-64px!important;font-size:clamp(17px,1.12vw,26px)!important}
+.duo{--pg:clamp(10px,2vw,50px);--pd:clamp(24px,3.4vw,80px);display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:clamp(18px,2.4vw,60px);align-items:center;align-content:start;max-width:2260px;padding:14px var(--pd) 0 var(--pg);margin-top:-64px!important;font-size:clamp(17px,1.12vw,26px)!important}
 .duo.serre{margin-top:0!important;padding-top:0;column-gap:20px}.duo.serre #jour{padding-top:18px}
-.duo #roue{align-self:start;margin:0}.duo.ample #mois button::before{width:16px;height:16px;border-width:4px 4px 0 0}.duo #jour{max-width:none;margin:0;padding:34px 0 0;align-self:center;container-type:inline-size}.duo #jour h2{font-size:clamp(33px,6.4vw,170px);font-size:clamp(33px,min(12.2cqw,16.5svh),190px)}.duo #quand{font-size:clamp(17px,1.5vw,36px)}.duo #sujet{font-size:clamp(23px,2.6vw,66px);font-size:clamp(23px,min(4.9cqw,6.6svh),74px)}.duo #aller{margin-top:clamp(18px,4.4svh,52px)}.duo #raison{max-width:36em}#cal.duo #quand{display:inline-flex}#cal.duo #mauj{position:static;margin-left:1.1em;min-height:0;font-size:clamp(16px,1.25vw,30px)}
+.duo{grid-template-rows:minmax(calc(100svh - 14px),auto)}.duo.serre{grid-template-rows:minmax(calc(100svh - 64px),auto)}.duo #roue{margin:0}.duo.serre #jour h2{--u:min(1cqw,calc((100svh - 112px)/90))}.duo.bas9 #mois{grid-template-columns:24px 1fr 24px}.duo.bas9 #mois button{width:24px}.duo.ample #mois button::before{width:16px;height:16px;border-width:4px 4px 0 0}.duo #jour{max-width:none;margin:0;padding:50px 0 0}.duo #jour h2{--u:min(1cqw,calc((100svh - 74px)/90))}.duo #sujet{font-size:clamp(20px,min(6.4cqw,6.2svh),76px)}.duo #aller{margin-top:clamp(12px,3.4svh,44px)}.duo #raison{max-width:34em}#cal.duo #mauj{right:0;bottom:-4px;font-size:clamp(16px,1.2vw,26px)}.duo #marge9{display:block;height:min(calc(100svh - 96px),43vw);aspect-ratio:var(--mw);margin-top:44px}.duo.serre #marge9{height:min(calc(100svh - 96px),420px)}
 /* les cinq mystères, d'un bord à l'autre de l'écran ; ils s'éclairent l'un après l'autre */
-.duo #scenes{--sn:clamp(21px,2.75vw,68px);--sp:clamp(14px,1.16vw,27px);grid-column:1/3;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,2vw,54px);align-content:center;overflow:visible;box-sizing:border-box;min-height:100vh;min-height:100svh;margin:0 calc(var(--pd)*-1) 0 calc(var(--pg)*-1)!important;padding:78px var(--pd) 18px!important}
-.duo #scenes button{text-align:center}.duo .vitrail{width:min(100%,calc((100svh - 122px - var(--sn)*3.25 - var(--sp)*4.3)*.75));margin:0 auto calc(var(--sn)*.3)}
-.duo #scenes b{font-size:var(--sn);line-height:1.03}.duo #scenes b i{display:block;margin:0 0 .04em;line-height:1}.duo #scenes small{max-width:17em;margin:.5em auto 0;font-size:var(--sp);text-wrap:balance}
-.duo .vitrail::after{content:"";position:absolute;inset:0;background:#081440;opacity:0;transition:opacity 1.1s calc(var(--i)*.17s) ease-out}.duo #scenes :is(b,small){transition:opacity .9s calc(var(--i)*.17s + .12s),color .25s}.duo #scenes.nuit .vitrail::after{opacity:.66;transition:none}.duo #scenes.nuit :is(b,small){opacity:.1;transition:none}
+.duo #mur9{display:flex;flex-direction:column;--sn:clamp(20px,2.6vw,66px);--sp:clamp(14px,1.14vw,27px);--ti:clamp(38px,4.7vw,104px);grid-column:1/4;box-sizing:border-box;min-height:100vh;min-height:100svh;margin:0 calc(var(--pd)*-1) 0 calc(var(--pg)*-1);padding:clamp(62px,9.5svh,130px) 0 0}
+#cal.duo #mur9 h3{max-width:none;margin:0!important;padding:0 var(--pd) 0 calc(var(--pg) + 14px)!important;font-size:var(--ti)}
+.duo #scenes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,2.3vw,60px);overflow:visible;margin:auto 0!important;padding:0 calc(var(--pd) + 6px) 14px calc(var(--pg) + 20px)!important}
+.duo #scenes button{text-align:center}.duo .vitrail{width:min(100%,calc((100svh - clamp(62px,9.5svh,130px) - clamp(20px,3.4svh,56px) - var(--ti)*1.05 - var(--sn)*2.95 - var(--sp)*3.6 - 30px)*.75));margin:0 auto calc(var(--sn)*.8)}
+.duo #scenes b{font-size:var(--sn)}.duo #scenes small{max-width:17em;margin:.45em auto 0;font-size:var(--sp);text-wrap:balance}
+.duo .vitrail img{border-radius:inherit}.duo .vitrail::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#081440;opacity:0;transition:opacity 1.1s calc(var(--i)*.17s) ease-out}.duo #scenes :is(b,small){transition:opacity .9s calc(var(--i)*.17s + .12s),color .25s}.duo #scenes.nuit .vitrail::after{opacity:.66;transition:none}.duo #scenes.nuit :is(b,small){opacity:.1;transition:none}
 /* écran large, en dessous : chaque écran va d'un bord à l'autre */
-#cal.duo{padding-bottom:0}.duo #bas{grid-column:1/3;margin:0 calc(var(--pd)*-1) 0 calc(var(--pg)*-1);padding:0}#cal.duo #bas h3{font-size:clamp(38px,4.7vw,104px)}
+#cal.duo{padding-bottom:0}.duo #bas{grid-column:1/4;margin:0 calc(var(--pd)*-1) 0 calc(var(--pg)*-1);padding:0}#cal.duo #bas h3{font-size:clamp(38px,4.7vw,104px)}
 .duo :is(#semaine,#fetes){max-width:none;min-height:100vh;min-height:100svh;margin:0;padding:clamp(66px,11.5svh,150px) 0 0 calc(var(--pg) + 14px)}
-.duo #boulier{margin-top:clamp(14px,3.4svh,54px)}.duo #boulier p b{font-size:clamp(25px,2.9vw,62px)}.duo #boulier p small{margin-top:.3em;font-size:clamp(14px,1.18vw,25px)}
+.duo #boulier{margin-top:clamp(14px,3.4svh,54px)}.duo #boulier p b{font-size:clamp(25px,2.9vw,62px)}.duo #boulier p{grid-template-columns:auto auto;column-gap:clamp(10px,.95vw,22px)}.duo #boulier p::before{grid-row:1/3;width:clamp(44px,4.7vw,106px);height:clamp(44px,4.7vw,106px)}.duo #boulier p b{align-self:end}.duo #boulier p small{grid-column:2;align-self:start;margin-top:.3em;font-size:clamp(14px,1.18vw,25px)}
 .duo #boulier button{font:400 clamp(18px,1.75vw,38px)/1 Isabelle,Copiste,"Alegreya Sans",serif}.duo #boulier button span{top:.62em}.duo #boulier button em{display:inline}.duo #boulier button::before{border-radius:22px}
 .duo #fetes ul{position:static;display:block;margin:0!important}.duo #fetes li{position:absolute;left:var(--x);top:var(--y);width:var(--l)}.duo #fetes{--an:clamp(20px,1.75vw,36px)}.duo #fetes button{display:block;padding:calc(var(--an)*.5 + 7px) 10px 0;text-align:center}
 .duo .medaille{width:var(--d);margin:0 auto calc(var(--d)*.15)}.duo .dit b{font-size:clamp(21px,1.9vw,42px)}.duo .dit b i{display:block;margin:0 0 .08em;font-size:1.5em;line-height:1}.duo .dit small{max-width:17em;margin:.45em auto 0;font-size:clamp(14.5px,1.12vw,24px);text-wrap:balance}
@@ -296,17 +303,18 @@ body:not(.large) #orne img{display:block}body:not(.large) #orne .haut{left:calc(
 <section id="cal" hidden aria-label="Calendrier des mystères">
   <div id="roue">
     <canvas id="perles" aria-hidden="true"></canvas><svg id="anneau" aria-hidden="true"><ellipse/></svg>
-    <div id="mois"><p></p><button id="mprec">Mois précédent</button><h2 aria-live="polite"></h2><button id="msuiv">Mois suivant</button></div>
+    <div id="mois"><p id="quand"></p><button id="mprec">Mois précédent</button><h2 aria-live="polite"></h2><button id="msuiv">Mois suivant</button></div>
     <div id="jours" role="group" aria-label="Jours du mois"></div><button id="mauj" hidden>Aujourd’hui</button>
   </div>
-  <div id="jour" aria-live="polite"><p id="quand"></p><h2></h2><p id="sujet"></p><button id="aller">Prier ce chapelet</button><p class="just" id="raison"></p></div>
-  <ol id="scenes" aria-label="Les cinq mystères du jour"></ol>
+  <div id="jour" aria-live="polite"><h2><span>Mystères</span><b><img alt="" width="600" height="576" draggable="false"><i></i></b></h2><p id="sujet"></p><button id="aller">Prier ce chapelet</button><p id="raison"></p></div>
+  <div id="marge9" aria-hidden="true"></div>
+  <section id="mur9"><h3><i class="signe9" aria-hidden="true"></i><span></span></h3><ol id="scenes"></ol></section>
   <div id="bas">
-    <section id="semaine"><h3>Quel jour, <span class="nb">quels mystères ?</span></h3>
+    <section id="semaine"><h3 aria-label="Chaque jour, ses mystères"><img class="ini9" src="images/titre-c.webp" alt="" width="320" height="307"><span class="nb">haque jour,</span> <span class="nb">ses mystères</span></h3>
       <div id="boulier"><canvas aria-hidden="true"></canvas><p class="joyeux"><b>Joyeux</b><small>l’enfance de Jésus</small></p><p class="lumineux"><b>Lumineux</b><small>sa mission</small></p><p class="douloureux"><b>Douloureux</b><small>sa mort sur la croix</small></p><p class="glorieux"><b>Glorieux</b><small>sa Résurrection</small></p><i id="rond" aria-hidden="true"></i></div>
     </section>
     <section id="fetes"><canvas aria-hidden="true"></canvas><h3></h3><ul></ul><div id="paon" aria-hidden="true"></div></section>
-    <section id="livre"><h3>Le livre des douze mois</h3>
+    <section id="livre"><h3 aria-label="Le livre des douze mois"><img class="ini9" src="images/titre-l.webp" alt="" width="320" height="307">e livre des <span class="nb">douze mois</span></h3>
       <div id="course-livre"><div id="lutrin">
         <div id="feuille"><div class="plan" aria-hidden="true"><div class="dos"><b></b><i></i><i></i><i></i><i></i><i></i></div></div><div class="plan dessus"><div class="corps"><div class="face"><img alt="" width="1140" height="1672" draggable="false"></div></div></div></div>
         <canvas id="signet" aria-hidden="true"></canvas>
@@ -1743,17 +1751,17 @@ let ro = null, posC = -1, rafC = 0, avC = 0, fondu = 1, sombre = null, moisVu = 
 const DECOR = document.createElement("canvas"), VUE = document.createElement("canvas");      // le mois, chapelet éteint ; et ce qu'on voyait juste avant, pour le fondu
 const nbJours = d => new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate(), jourMois = n => new Date(mois.getFullYear(), mois.getMonth(), n + 1);
 function monteCal(){
-  const R = $("#roue"), C = $("#cal"), w = document.documentElement.clientWidth, h = innerHeight, duo = w >= 640 && w / h > 1.12, serre = duo && w < 1240; C.classList.toggle("duo", duo); C.classList.toggle("ample", w >= 1240); C.classList.toggle("serre", serre);
-  const H = duo ? Math.max(290, Math.min(h - (serre ? 72 : 60), w * .6)) : Math.max(330, Math.min(540, h - 64 - 192)), cote = duo && !serre ? 48 : 45, haut = duo ? 28 + H * .034 : 37, bas = duo ? 18 + H * .044 : 34;
+  const R = $("#roue"), C = $("#cal"), w = document.documentElement.clientWidth, h = innerHeight, duo = w >= 640 && w / h > 1.12, serre = duo && w < 1240; C.classList.toggle("duo", duo); C.classList.toggle("ample", w >= 1240); C.classList.toggle("serre", serre); C.classList.toggle("bas9", duo && h < 500);
+  const H = duo ? Math.max(290, Math.min(h - (serre ? 72 : 60), w * (serre ? .6 : .52))) : Math.max(330, Math.min(540, h - 64 - 192)), cote = duo && !serre ? 48 : 45, haut = duo ? 28 + H * .034 : 37, bas = duo ? 18 + H * .044 : 34;
   const fy = (H - haut - bas) / 492, fx = duo ? fy * .97 : Math.min((Math.min(w, 520) - 2 * cote) / 356, fy * 1.12), W = 356 * fx + 2 * cote, D = Math.min(devicePixelRatio || 1, 3);
   R.style.width = W + "px"; R.style.height = H + "px";
   const P = TOUR.map(([x, y]) => [W / 2 + (x - 195) * fx, haut + (y - 17) * fy]), T = [0]; P.forEach((p, n) => n && T.push(T[n - 1] + Math.hypot(p[0] - P[n - 1][0], p[1] - P[n - 1][1])));
   const c = $("#perles"); c.width = Math.ceil(W * D); c.height = Math.ceil(H * D);
   ro = {W, H, P, T, L: T[T.length - 1], D, duo, marge: 27 * Math.sqrt(fx * fy) + 4, f: Math.sqrt(fx * fy), bas: [W / 2, haut + 491.5 * fy], haut};
   $("#anneau").setAttribute("viewBox", `0 0 ${W} ${H}`); const M = $("#mois"), corps = Math.min(90, 47 * fx); M.style.fontSize = corps + "px"; M.style.width = 280 * fx + (duo ? -28 : 16) + "px"; M.style.top = haut + 492 * fy * .165 - corps * .88 + "px";
-  duo ? $("#quand").after($("#mauj")) : R.append($("#mauj"));
+  R.append($("#mauj"));
   $("#bas").style.setProperty("--c1", W + "px");      // le bas de la page reprend la colonne du mois
-  calendrier(); scenesY(); monteFetes(); LIVRE.monte();
+  calendrier(); monteFetes(); LIVRE.monte();
 }
 function surTour(u){ const {P, T, L} = ro; u = Math.max(0, Math.min(L, u)); let a = 0, b = T.length - 1; while (b - a > 1){ const m = a + b >> 1; T[m] <= u ? a = m : b = m; } const k = (u - T[a]) / (T[b] - T[a] || 1); return [mel(P[a][0], P[b][0], k), mel(P[a][1], P[b][1], k)]; }
 function grainJour(n){ const nb = nbJours(mois), p = (ro.L - 2 * ro.marge) / nb, u = ro.marge + (n + .5) * p, a = surTour(u - p * .4), b = surTour(u + p * .4), [x, y] = surTour(u); return {x, y, p, a: Math.atan2(b[1] - a[1], b[0] - a[0])}; }
@@ -1830,7 +1838,7 @@ function calendrier(){
   if (!ro) return monteCal();
   const y = mois.getFullYear(), m = mois.getMonth(), nb = nbJours(mois), q = duJour(choisi), r = ro.f, f = fetes(y);
   if (moisVu !== y * 12 + m){ moisVu = y * 12 + m; posC = -1; }
-  const T = $("#mois h2"); T.textContent = Maj(MOIS[m]); $("#mois p").textContent = y; T.style.fontSize = ""; T.style.fontSize = Math.min(1, (T.clientWidth - 6) / T.scrollWidth) + "em";
+  const T = $("#mois h2"); T.textContent = Maj(MOIS[m]) + (y === now.getFullYear() ? "" : " " + y); $("#mois").className = q.set; T.style.fontSize = ""; T.style.fontSize = Math.min(1, (T.clientWidth - 6) / T.scrollWidth) + "em";
   const J = $("#jours"), ici = J.contains(document.activeElement), cle = [y, m, ro.W, ro.H, ro.duo] + "";
   if (J.dataset.cle !== cle){ J.dataset.cle = cle; J.innerHTML = Array.from({length: nb}, (_, n) => {
     const d = jourMois(n), j = duJour(d), o = grainJour(n), nx = Math.sin(o.a), ny = -Math.cos(o.a), e = o.p * .37 + (ro.duo ? 17 : 14);      // le numéro se pose à l'extérieur de la boucle
@@ -1840,13 +1848,13 @@ function calendrier(){
   for (const k of [m, m + 1, m + 11]) imageC("mois-" + (k % 12 + 1));      // le mois affiché, et ses deux voisins d'avance
   $("#cal").dataset.set = q.set; $("#anneau").setAttribute("class", q.set); $("#jour").className = $("#scenes").className = q.set;
   const auj = meme(choisi, now);
-  $("#quand").innerHTML = `<span>${Maj(dateFr(choisi)).replace("1er", "1<sup>er</sup>")}${choisi.getFullYear() === now.getFullYear() ? "" : " " + choisi.getFullYear()}</span>${q.fete ? ` <b>${typo(q.fete)}</b>` : ""}`; $("#mauj").hidden = auj;
-  $("#jour h2").textContent = "Mystères " + q.set;
-  $("#sujet").textContent = typo(SUJET[q.set]); $("#raison").innerHTML = typo(FETE[q.fete] || "");      // une fête s'explique en une phrase ; un jour ordinaire n'en a pas besoin
-  if (montre !== q.set){ montre = q.set; const s = $("#scenes"); s.innerHTML = M[q.set].slice(1).map((x, n) => `<li style="--i:${n}"><button data-d="${n}"><span class="vitrail"><img src="images/scene-${MYST[q.set]}${n + 1}.webp" alt="" loading="lazy" decoding="async"></span><b><i>${n + 1}</i>${typo(x[1])}</b><small>${typo(COURT[q.set][n])}</small></button></li>`).join(""); s.scrollLeft = 0; s.dispatchEvent(new Event("scroll")); s.classList.remove("change"); void s.offsetWidth; s.classList.add("change"); LUEUR.unobserve(s); if (s.getBoundingClientRect().top > innerHeight * .5 && !calme.matches) s.classList.add("nuit"); LUEUR.observe(s); }
+  $("#quand").innerHTML = Maj(dateFr(choisi)).split(" ").slice(0, 2).join(" ").replace("1er", "1<sup>er</sup>"); $("#mauj").hidden = auj;
+  const H9 = $("#jour h2"); if (H9.dataset.s !== q.set){ H9.dataset.s = q.set; H9.setAttribute("aria-label", "Mystères " + q.set); H9.querySelector("i").textContent = q.set.slice(1); H9.querySelector("img").src = `images/lettre-${MYST[q.set]}.webp`; $("#mur9 span").innerHTML = `Les cinq mystères <em>${q.set}</em>`; $("#marge9").className = $("#mur9").className = q.set; }
+  $("#sujet").textContent = typo(SUJET[q.set]); $("#raison").innerHTML = q.fete ? `<b>${typo(q.fete)}</b> ${typo(FETE[q.fete] || "")}` : "";      // une fête s'explique en une phrase ; un jour ordinaire n'en a pas besoin
+  if (montre !== q.set){ montre = q.set; const s = $("#scenes"); s.innerHTML = M[q.set].slice(1).map((x, n) => `<li style="--i:${n}"><button data-d="${n}"><span class="vitrail"><span class="toile"><img src="images/scene-${MYST[q.set]}${n + 1}.webp" alt="" loading="lazy" decoding="async"></span><i>${n + 1}</i></span><b>${typo(x[1])}</b><small>${typo(COURT[q.set][n])}</small></button></li>`).join(""); s.scrollLeft = 0; s.dispatchEvent(new Event("scroll")); s.classList.remove("change"); void s.offsetWidth; s.classList.add("change"); LUEUR.unobserve(s); if (s.getBoundingClientRect().top > innerHeight * .5 && !calme.matches) s.classList.add("nuit"); LUEUR.observe(s); }
   const F = Object.keys(f).map(Number).filter(k => (k / 100 | 0) === m).sort((a, b) => a - b), U = $("#fetes ul"); $("#fetes").hidden = !F.length;
   if (U.dataset.m !== "" + (y * 12 + m)){
-    U.dataset.m = y * 12 + m; $("#fetes h3").textContent = (/^[aeiouyéè]/.test(MOIS[m]) ? "Les fêtes d’" : "Les fêtes de ") + MOIS[m];
+    U.dataset.m = y * 12 + m; const F9 = (/^[aeiouyéè]/.test(MOIS[m]) ? "Les fêtes d’" : "Les fêtes de ") + MOIS[m]; $("#fetes h3").setAttribute("aria-label", F9); $("#fetes h3").innerHTML = `<img class="ini9" src="images/titre-l.webp" alt="" width="320" height="307">${F9.slice(1)}`;
     U.innerHTML = F.map(k => { const [i, py] = IMAGE_FETE[f[k].nom] || ["scene-g5", 30]; return `<li><button data-j="${k % 100}" class="${duJour(new Date(y, m, k % 100)).set}"><span class="medaille" style="--py:${py}%"><img src="images/${i}.webp" alt="" loading="lazy" decoding="async"></span><span class="dit"><b><i>${k % 100 === 1 ? "1<sup>er</sup>" : k % 100}</i>${typo(f[k].nom)}</b><small>${typo(FETE[f[k].nom] || "")}</small></span></button></li>`; }).join(""); monteFetes(true);
   }
   semaine(q); LIVRE.ouvreAu(m);
@@ -1860,7 +1868,7 @@ const IMAGE_FETE = {"Sainte Marie, Mère de Dieu": ["porte-promesses", 18], "Ép
 const RANGS = ["joyeux", "lumineux", "douloureux", "glorieux"], LMM = [1, 2, 3, 4, 5, 6, 0];
 let sm = null, glisse = 0, glisseT = 0, rafS = 0, etatS = "";
 function monteSem(){
-  const B = $("#boulier"), W = B.clientWidth; if (!W) return; const grand = ro && ro.duo, n = grand ? Math.max(170, Math.min(520, W * .205)) : Math.max(133, Math.min(236, W * .352)), p = (W - n) / 7, t = grand ? Math.max(38, innerHeight * .088) : 38, mini = B.querySelector("p").offsetHeight + 15, rh = grand ? Math.max(mini, Math.min(p * .82, (innerHeight - $("#semaine h3").getBoundingClientRect().bottom + $("#semaine").getBoundingClientRect().top - innerHeight * .12 - t) / 4)) : Math.max(56, Math.min(92, p * 1.12), mini), D = Math.min(devicePixelRatio || 1, 3), H = t + 4 * rh, c = B.querySelector("canvas"), pb = grand ? Math.min(p * .74, rh * .96) : Math.min(p * 1.04, rh * .92, 62), b = Math.ceil(pb * .34);
+  const B = $("#boulier"), W = B.clientWidth; if (!W) return; const grand = ro && ro.duo, n = grand ? Math.max(170, Math.min(520, W * .205)) : Math.max(146, Math.min(236, W * .352)), p = (W - n) / 7, t = grand ? Math.max(38, innerHeight * .088) : 38, mini = B.querySelector("p").offsetHeight + 15, rh = grand ? Math.max(mini, Math.min(p * .82, (innerHeight - $("#semaine h3").getBoundingClientRect().bottom + $("#semaine").getBoundingClientRect().top - innerHeight * .12 - t) / 4)) : Math.max(56, Math.min(92, p * 1.12), mini), D = Math.min(devicePixelRatio || 1, 3), H = t + 4 * rh, c = B.querySelector("canvas"), pb = grand ? Math.min(p * .74, rh * .96) : Math.min(p * 1.04, rh * .92, 62), b = Math.ceil(pb * .34);
   sm = {W, H, n, p, t, rh, pb, b}; B.style.height = H + "px"; c.style.width = W + b + "px"; c.style.height = H + "px"; c.width = Math.ceil((W + b) * D); c.height = Math.ceil(H * D);
   B.querySelectorAll("p").forEach((x, k) => { x.style.top = t + rh * (k + .5) + "px"; });
   if (!B.querySelector("button")) c.insertAdjacentHTML("beforebegin", LMM.map(j => `<button data-s="${j}" aria-label="${JOURS[j]}, mystères ${SEM[j]}"><span>${"DLMMJVS"[j]}<em>${JOURS[j].slice(1)}</em></span></button>`).join(""));
@@ -1907,9 +1915,6 @@ function peintFetes(){                                       // la même corde q
   c.lineCap = c.lineJoin = "round"; for (const [l, a] of [[9, .1], [6, .16]]){ c.beginPath(); P.forEach(([x, y], i) => c[i ? "lineTo" : "moveTo"](x + 2, y + 4)); c.lineWidth = l * k / .1; c.strokeStyle = `rgb(6 16 56/${a})`; c.stroke(); }
   for (let i = 1; i < P.length; i++){ const [ax, ay] = P[i - 1], [bx, by] = P[i], l = Math.hypot(bx - ax, by - ay); reste += l; if (reste >= pas){ reste -= pas; poseC(c, B, (n++ % 4) * 20 * q, 96 * q, 20 * q, 57 * q, bx, by, sens(Math.atan2(by - ay, bx - ax)), k); } }
 }
-/* au bas du premier écran, le haut des cinq images dépasse un peu : on sait qu'il y a une suite. En descendant, elles prennent leur place */
-function scenesY(){ const s = $("#scenes"); if (!ro || !ro.duo){ s.style.translate = ""; return; } const h = s.offsetTop + $("#cal").offsetTop, v = s.querySelector(".vitrail"); if (!v) return; const trop = h + v.getBoundingClientRect().top - s.getBoundingClientRect().top - (innerHeight - Math.min(76, innerHeight * .085)), p = Math.max(0, Math.min(1, scrollY / Math.max(1, h))); s.style.translate = trop > 0 && trop < 190 && !calme.matches ? `0 ${(-trop * (1 - p)).toFixed(1)}px` : ""; }
-addEventListener("scroll", () => { if (page === "calendrier" && scrollY < innerHeight * 1.6) scenesY(); }, {passive: true});
 const LUEUR = new IntersectionObserver(E => E.forEach(e => { if (e.isIntersecting) e.target.classList.remove("nuit"); }), {threshold: .5});
 const FETE9 = new IntersectionObserver(E => E.forEach(e => { if (e.isIntersecting){ e.target.classList.add("vu9"); FETE9.unobserve(e.target); } }), {threshold: .45});
 /* le livre, posé sur son lutrin. Le chapelet lui sert de signet : à chaque geste, la corde remonte d'un grain et une page se tourne. On fait le tour de l'année, du mois affiché en haut jusqu'à lui */
@@ -2108,7 +2113,7 @@ function zones(){
   if (page === "bienfaits") return vb && zA && [z(0, PB.fin * vb.pas), z(zA.haut, zA.haut + PA.fin * zA.pas), z(HAUT($("#portes")), f)];
   if (page !== "calendrier" || !ro) return null;
   const S = $("#semaine"), F = $("#fetes"), K = $("#course-livre"), T = $("#livre>h3"), k = HAUT(K), c = k + K.offsetHeight - innerHeight, p = $("#livre").classList.contains("pose") ? 0 : (K.offsetHeight - $("#lutrin").offsetHeight) / LIVRE.NB, pied = e => HAUT(e) + e.offsetHeight - innerHeight;
-  return [z(0, (ro.duo ? $("#cal").offsetTop + $("#scenes").offsetTop : HAUT(S)) - innerHeight), ...ro.duo ? [z($("#cal").offsetTop + $("#scenes").offsetTop, HAUT(S) - innerHeight), z(HAUT(S), pied(S)), ...F.hidden ? [] : [z(HAUT(F), pied(F))]] : [z(HAUT(S), HAUT($("#livre")) + 24 - innerHeight)], ...T && p ? [z(HAUT(T) - 84, 0), z(k + p, c)] : [z(T ? HAUT(T) - 84 : k, c)]];
+  return [z(0, HAUT(ro.duo ? $("#mur9") : S) - innerHeight), ...ro.duo ? [z(HAUT($("#mur9")), pied($("#mur9"))), z(HAUT(S), pied(S)), ...F.hidden ? [] : [z(HAUT(F), pied(F))]] : [z(HAUT(S), HAUT($("#livre")) + 24 - innerHeight)], ...T && p ? [z(HAUT(T) - 84, 0), z(k + p, c)] : [z(T ? HAUT(T) - 84 : k, c)]];
 }
 function glisseVers(y){                                        // la page glisse toute seule jusqu'à y, en souplesse ; le moindre geste l'arrête
   cancelAnimationFrame(versR); const a = scrollY, d = Math.min(FINP(), y) - a, T = Math.min(1250, 700 + .7 * Math.abs(d)); let t0 = 0;
@@ -2201,14 +2206,14 @@ const peintes = L => L.map(f => prepare("images/" + f + ".webp")), posees = L =>
 const ESSENTIEL = {
   prier: () => posees(["chapelet-md", "chapelet-eteint", "velin-boucle", "rinceau-haut", "rinceau-roses", "fleurettes"]),
   bienfaits: () => [...peintes(["veillee-0", "flammes", "table", "chapelet-ombre", "chapelet-hd", "brin", "croix-hd", "veillee-6", "volee-6"]), ...posees(["dizaine"])],
-  calendrier: () => [...peintes(["brin", "pieces", "mois-" + (mois.getMonth() + 1)]), ...posees([1, 2, 3, 4, 5].map(n => "scene-" + MYST[duJour(choisi).set] + n))],
+  calendrier: () => [...peintes(["brin", "pieces", "mois-" + (mois.getMonth() + 1)]), ...(m => posees([...[1, 2, 3, 4, 5].map(n => "scene-" + m + n), "lettre-" + m, "signe-" + m, "titre-c", "titre-l", ...PAUME ? [] : [{j: "marge-roses", l: "marge-bleue", d: "marge-oeillets", g: "marge-soucis"}[m]]]))(MYST[duJour(choisi).set])],
   histoire: () => [...peintes(["chapelet-hd", "velin-boucle", couche9() ? "medaille-large" : "medaille-hd", "brin", "croix-hd"]), ...posees(["grand-D", "velin-page", "filet", "tableau-0", "tableau-1", ...couche9() ? ["rinceau-samedi"] : ["rinceau-oiseau", "rinceau-frise"]])]
 };
 const RESTE = ["veillee-0", "volee-6", "veillee-6"].map(f => "images/" + f + ".webp");
 const ENSUITE = {
   prier: () => [],
   bienfaits: () => [...PAUME ? [] : [["veillee-3", "volee-3"], ["veillee-1", "volee-1", "veillee-7"], ["veillee-4", "volee-4"], ["veillee-2", "volee-2"], ["veillee-5"]].map(L => () => Promise.all(peintes(L))), () => Promise.all(posees([innerWidth / innerHeight <= .8 ? "aube-p" : "aube", "marge-soucis"])), () => Promise.all(posees(["porte-mal", "porte-corps", "porte-peines", "porte-leon"])), () => Promise.all(posees(["porte-marie", "porte-miracles", "porte-promesses"]))],
-  calendrier: () => [() => Promise.all(posees(["paon", ...[0, 1, 2, 3].map(k => "page-" + ((mois.getMonth() + k) % 12 + 1))])), () => Promise.all(peintes(["crucifix", "mois-" + ((mois.getMonth() + 1) % 12 + 1), "mois-" + ((mois.getMonth() + 11) % 12 + 1)])), ...["j", "l", "d", "g"].map(m => () => Promise.all(posees([1, 2, 3, 4, 5].map(n => "scene-" + m + n)))), ...PAUME ? [] : [4, 5, 6, 7, 8, 9, 10, 11].map(k => () => voit(`images/page-${(mois.getMonth() + k) % 12 + 1}.webp`))],
+  calendrier: () => [() => Promise.all(posees(["paon", ...[0, 1, 2, 3].map(k => "page-" + ((mois.getMonth() + k) % 12 + 1))])), () => Promise.all(peintes(["crucifix", "mois-" + ((mois.getMonth() + 1) % 12 + 1), "mois-" + ((mois.getMonth() + 11) % 12 + 1)])), ...["j", "l", "d", "g"].map(m => () => Promise.all(posees(["lettre-" + m, "signe-" + m]))), () => Promise.all(posees(["marge-roses", "marge-bleue", "marge-oeillets", "marge-soucis"])), ...["j", "l", "d", "g"].map(m => () => Promise.all(posees([1, 2, 3, 4, 5].map(n => "scene-" + m + n)))), ...PAUME ? [] : [4, 5, 6, 7, 8, 9, 10, 11].map(k => () => voit(`images/page-${(mois.getMonth() + k) % 12 + 1}.webp`))],
   histoire: () => [...Array(11)].map((_, n) => () => voit(`images/tableau-${n + 2}${!couche9() && (n === 8 || n === 10) ? "t" : ""}.webp`)).concat(() => voit("images/biblio.webp"))
 };
 const PRET = {}, FILE = []; let ouvriers = 0;
@@ -2239,7 +2244,7 @@ function installe(v){
   marque(v); panneau(false); if (change){ vb = zA = saut = ro = sm = null; hs = hv = allume = bs = bv = as = av = ac = 0; sensB = 1; posC = -1; glisse = 0; feuille = -1; scrollTo(0, 0); }
   if (PAUME && change){ const g = new Set(["veillee-0", "flammes", "table", "chapelet-ombre", "chapelet-hd", "brin", "croix-hd", "veillee-6", "volee-6", "velin-boucle", "medaille-large", "medaille-hd", "pieces"].map(f => "images/" + f + ".webp")); for (const f of Object.keys(POT)) if (!g.has(f) && !(v === "calendrier" && /mois-|crucifix/.test(f))) jette(f); }
   if (v === "prier"){ dessine(); rendre(); } else if (v === "calendrier") calendrier(); else if (v === "bienfaits") monteBien(); else { montreT = 3; monteHist(); BIBLIO.monte(); const f = () => { if (--montreT > 0) requestAnimationFrame(f); else if (sc && !hr && page === "histoire") peint(); }; requestAnimationFrame(f); } etiquettes();
-  cielOuJour(); if (change && !PAUME) FILE.unshift(...ENSUITE[v]()); if (document.documentElement.classList.contains("leve")) ouvrier();
+  cielOuJour(); if (change) FILE.unshift(...PAUME ? v === "calendrier" ? ["j", "l", "d", "g"].map(m => () => Promise.all(posees(["lettre-" + m, "signe-" + m, "scene-" + m + 1]))) : [] : ENSUITE[v]()); if (document.documentElement.classList.contains("leve")) ouvrier();
 }
 addEventListener("hashchange", () => ouvre(location.hash.slice(1)));
 $("nav").onclick = e => { const a = e.target.closest("a"); if (!a || !a.hash || e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); location.hash = a.hash; ouvre(a.hash.slice(1)); };

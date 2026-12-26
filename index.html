@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>Chapelet guidé</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" as="image" href="images/chapelet-md.webp" fetchpriority="high"><link rel="preload" as="image" href="images/chapelet-eteint.webp"><link rel="preload" as="image" href="images/velin-boucle.webp">
 <meta name="description" content="Apprends à prier le chapelet, grain par grain : chaque prière, à quoi il sert, quels mystères quel jour, et son histoire depuis le IVe siècle.">
 <meta name="theme-color" content="#1f4196">
 <link rel="icon" href="icones/icone.svg" type="image/svg+xml"><link rel="icon" href="icones/icone-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="icones/icone-180.png">
@@ -26,6 +27,13 @@
 :root[data-theme=dark]{--bg:#101d47;--b:16 29 71;--deep:#0a1434;--soft:#b9c8f3;--line:#6078bd;--blue:#14265c}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
+/* rien ne se sélectionne ni ne se tire : ni le texte, ni les images */
+html{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}a{-webkit-touch-callout:default}img,a{-webkit-user-drag:none}
+/* le lever de rideau : la page apparaît d'un seul coup, quand tout ce qu'on va voir est prêt. Si la connexion est lente, le logo s'allume en attendant */
+main{transition:opacity .75s ease-out}html:not(.leve) main{opacity:.002;will-change:opacity;animation:secours 0s 12s forwards}@keyframes secours{to{opacity:1}}
+#patience{position:fixed;left:50%;top:46%;width:74px;height:99px;margin:-50px 0 0 -37px;pointer-events:none;opacity:0;animation:patience 1.1s 1s ease-out forwards;transition:opacity .4s}.leve #patience{opacity:0!important;animation:none}#patience ellipse{animation:grain9 2.4s calc(1.2s + var(--n)*.16s) ease-in-out infinite}@keyframes patience{to{opacity:1}}@keyframes grain9{0%,60%,100%{opacity:.38}25%{opacity:1}}
+/* une page qui se met en place derrière le décor : elle a sa vraie taille, mais on ne la voit pas */
+main>section.coulisse{position:fixed!important;left:0!important;top:0!important;width:var(--lp)!important;height:100vh;height:100svh;overflow:hidden;visibility:hidden;pointer-events:none;z-index:-9;animation:none!important;contain:strict}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.35 "Alegreya Sans","Gill Sans",Optima,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
 button,select{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -35,6 +43,7 @@ h2{font:700 30px/1.1 Isabelle,Copiste,"Alegreya Sans",serif;margin:0;text-wrap:b
 </style>
 </head>
 <body>
+<svg id="patience" viewBox="0 0 148 198" aria-hidden="true"><g fill="#ffd98a"><ellipse style="--n:0" cx="74" cy="33" rx="21" ry="29"/><ellipse style="--n:1" cx="33" cy="74" rx="29" ry="21"/><ellipse style="--n:1" cx="115" cy="74" rx="29" ry="21"/><ellipse style="--n:2" cx="74" cy="115" rx="21" ry="29"/><ellipse style="--n:3" cx="74" cy="165" rx="21" ry="29"/></g><circle cx="74" cy="74" r="13" fill="#fff6dc"/></svg>
 <main>
 
 <style>
@@ -203,45 +212,46 @@ body:not(.large) #orne img{display:block}body:not(.large) #orne .haut{left:calc(
 #jour{position:relative;max-width:560px;margin:4px auto 0;padding:0 24px}
 #quand{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;font-size:18px;color:var(--soft)}#quand b{color:var(--n)}
 #jour h2{font-size:clamp(31px,10.4vw,52px);line-height:1.05;margin-top:3px!important;white-space:nowrap}#cal sup{font-size:.62em;line-height:0;vertical-align:.5em}
-#raison{margin-top:12px!important;color:var(--soft)}
+#sujet{margin-top:.16em!important;font:400 clamp(23px,6.3vw,30px)/1.18 Isabelle,Copiste,"Alegreya Sans",serif;color:var(--n);text-wrap:balance}#raison{margin-top:12px!important;color:var(--soft)}#raison:empty{display:none}
 #cal #mauj{position:absolute;right:16px;bottom:-16px;min-height:38px;padding:0;color:#fff;font-size:16px;text-decoration:underline;text-underline-offset:.2em}#cal u{text-decoration:none;white-space:nowrap}
 #scenes{list-style:none;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:34px!important;padding:2px 24px 0!important;scroll-padding:0 24px}#scenes::-webkit-scrollbar{display:none}
-#scenes li{flex:0 0 min(60vw,250px);scroll-snap-align:start}
+#scenes li{flex:0 0 min(75vw,330px);scroll-snap-align:start}
 #scenes button{display:block;width:100%;padding:0;text-align:left;line-height:1.3}
-.vitrail{display:block;position:relative;aspect-ratio:3/4;margin-bottom:12px;border-radius:50% 50% 12px 12px/37.5% 37.5% 9px 9px;overflow:hidden;background:var(--deep);box-shadow:0 0 0 2px #e8c878}
+.vitrail{display:block;position:relative;aspect-ratio:3/4;margin-bottom:15px;border-radius:50% 50% 12px 12px/37.5% 37.5% 9px 9px;overflow:hidden;background:var(--deep);box-shadow:0 0 0 2px #e8c878}
 .vitrail img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.1) translateX(calc(var(--x,0)*-9%))}
-.duo .vitrail img{transition:transform .5s}@media(hover:hover){.duo #scenes button:hover img{transform:scale(1.02)}#jours button:hover span{color:#fff}#jours .fete:hover span{color:#14224f;background:#fff}}
-#scenes b{display:block;font:700 25px/1.05 Isabelle,Copiste,"Alegreya Sans",serif;text-wrap:balance}#scenes b i{margin-right:.26em;font-style:normal;color:var(--n)}
-#scenes small{display:block;margin-top:7px;font-size:14.5px;line-height:1.4;color:var(--soft)}
-/* sous le mois : la semaine et les fêtes, le livre sur son lutrin, les tableaux au mur */
+.duo .vitrail img{transform:none;transition:transform .5s}@media(hover:hover){.duo #scenes button:hover img{transform:scale(1.05)}.duo #scenes button:hover b{color:#ffd98a}#jours button:hover span{color:#fff}#jours .fete:hover span{color:#14224f;background:#fff}}
+#scenes b{display:block;font:700 clamp(31px,9vw,42px)/1.02 Isabelle,Copiste,"Alegreya Sans",serif;text-wrap:balance}#scenes b i{margin-right:.22em;font-style:normal;color:var(--n)}
+#scenes small{display:block;margin-top:8px;font-size:17px;line-height:1.36;color:var(--soft)}
+/* sous le mois, un écran par idée : la semaine, les fêtes, puis le livre des douze mois */
 #jours button:focus-visible{outline:0}#cal:has(#jours :focus-visible) #anneau ellipse{stroke-width:4.4}#mois button:focus-visible{outline-color:#fff;border-radius:50%}
-#bas{padding:0 24px}
-#cal #bas :is(h3,h4){font:700 clamp(35px,9.6vw,48px)/1.02 Isabelle,Copiste,"Alegreya Sans",serif;text-wrap:balance}#cal h4{margin:0;padding:0}
-#semaine,#fetes{width:100%;max-width:512px;margin:0 auto;padding-top:84px}
-#boulier{position:relative;margin-top:22px;user-select:none;-webkit-user-select:none}#boulier canvas{position:absolute;left:0;top:0;pointer-events:none}
-#boulier p{position:absolute;left:0;transform:translateY(-50%);line-height:1;pointer-events:none}#boulier p b{display:block;font:700 21.5px/1 Isabelle,Copiste,"Alegreya Sans",serif;color:var(--n)}#boulier p small{display:block;margin-top:4px;font-size:13.5px;line-height:1.1;color:var(--soft)}
-#boulier button{position:absolute;top:0;height:100%;padding:0;font-weight:700;font-size:16px;color:var(--soft)}#boulier button span{position:absolute;left:0;right:0;top:9px;line-height:1;text-align:center}
+#bas{padding:0 24px;overflow-x:clip}
+#cal #bas h3{font:700 clamp(35px,9.6vw,48px)/1.02 Isabelle,Copiste,"Alegreya Sans",serif;text-wrap:balance}
+#semaine,#fetes{position:relative;width:100%;max-width:512px;margin:0 auto;padding-top:92px}
+/* la semaine : quatre cordes, sept jours */
+.nb{white-space:nowrap}#boulier{position:relative;margin-top:26px}#boulier canvas{position:absolute;left:0;top:0;pointer-events:none}
+#boulier p{position:absolute;left:0;transform:translateY(-50%);line-height:1;pointer-events:none}#boulier p b{display:block;font:700 27px/1 Isabelle,Copiste,"Alegreya Sans",serif;color:var(--n)}#boulier p small{display:block;margin-top:4px;font-size:14px;line-height:1.1;color:var(--soft)}
+#boulier button{position:absolute;top:0;height:100%;padding:0;font-weight:700;font-size:16px;color:var(--soft)}#boulier button span{position:absolute;left:0;right:0;top:9px;line-height:1;text-align:center}#boulier button em{display:none;font-style:normal}
 #boulier button::before{content:"";position:absolute;inset:0 1px;border-radius:14px;background:#fff;opacity:0;transition:opacity .25s}#boulier [aria-pressed=true]{color:#fff}#boulier [aria-pressed=true]::before{opacity:.11}
 @media(hover:hover){#boulier button:hover::before{opacity:.07}#boulier [aria-pressed=true]:hover::before{opacity:.11}}
 #rond{position:absolute;left:0;top:0;border:2.8px solid var(--n);border-radius:50%;pointer-events:none;transition:transform .38s cubic-bezier(.3,.7,.2,1),border-color .3s}
-#fetes ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 10px;margin-top:34px!important}
-#fetes button{display:block;width:100%;padding:0;text-align:center;font-size:15.5px;line-height:1.25}
-.medaille{display:block;position:relative;width:min(88%,112px);aspect-ratio:1;margin:0 auto 12px;border-radius:50%;box-shadow:0 0 0 2px #e8c878,0 0 0 6px rgb(var(--b)),0 0 0 7.2px #e8c87880,0 12px 24px #0a174a66}
-.medaille::before{content:"";position:absolute;left:50%;top:-20px;width:9px;height:9px;margin-left:-7px;border:2.4px solid #e8c878;border-radius:50%}
-.medaille img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% var(--py,22%);transition:transform .5s}
-@media(hover:hover){#fetes button:hover img{transform:scale(1.05)}}
-#fetes b{display:block;font:700 27px/1 Isabelle,Copiste,"Alegreya Sans",serif;color:var(--n);margin-bottom:3px}
-/* le paon de la page de septembre */
-#paon{width:min(60vw,250px);aspect-ratio:611/689;margin:46px auto 0;background:url(images/paon.webp) 0 0/100% 100% no-repeat}#guirlande{display:none}#cal .fin2 a{color:#fff;text-underline-offset:.18em}
-@media(min-width:740px){#cal:not(.duo) #paon{grid-column:1/3}}
-/* le lutrin tient tout l'écran pendant que la course défile ; LIVRE.monte() calcule les mesures */
-#livre{margin:0 -24px;padding-top:84px}#livre>h3{max-width:560px;margin:0 auto!important;padding:0 24px!important}#livre:not(.pose)>h3{margin-bottom:-63px!important}@media(min-width:600px){#livre>h3{text-align:center}}
+/* les fêtes : des médailles enfilées sur la corde */
+#fetes canvas{position:absolute;left:0;top:0;pointer-events:none}
+#fetes ul{list-style:none;position:relative;display:grid;gap:40px;margin-top:56px!important}
+#fetes button{display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 22px;align-items:center;width:100%;padding:0;text-align:left;line-height:1.35}
+.medaille{display:block;position:relative;width:104px;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 2px #e8c878,0 0 0 6px rgb(var(--b)),0 0 0 7.2px #e8c87880,0 12px 24px #0a174a66;transform-origin:50% calc(var(--an)*-.5 - 7px)}
+#fetes{--an:20px}.medaille::before{content:"";position:absolute;box-sizing:border-box;left:50%;top:calc(var(--an)*-1 - 7px);width:calc(var(--an)*.86);height:var(--an);margin-left:calc(var(--an)*-.43);border:2.6px solid #e8c878;border-radius:50%;box-shadow:0 1px 2px #0a174a99,inset 0 1px 1px #0a174a66}
+.medaille img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% var(--py,22%)}
+.dit b{display:block;font:700 28px/1.04 Isabelle,Copiste,"Alegreya Sans",serif;color:#fff;text-wrap:balance}.dit b i{margin-right:.3em;font-style:normal;color:var(--n)}.dit small{display:block;margin-top:6px;font-size:16.5px;line-height:1.38;color:var(--soft)}
+.vu9 .medaille{animation:balance 3.6s var(--r,0s) ease-in-out}@keyframes balance{12%{transform:rotate(5deg)}30%{transform:rotate(-3.8deg)}48%{transform:rotate(2.5deg)}66%{transform:rotate(-1.5deg)}82%{transform:rotate(.7deg)}}
+@media(hover:hover){#fetes button:hover .medaille{animation:balance9 2.8s ease-in-out}#fetes button:hover small{color:#fff}}@keyframes balance9{12%{transform:rotate(5deg)}30%{transform:rotate(-3.8deg)}48%{transform:rotate(2.5deg)}66%{transform:rotate(-1.5deg)}82%{transform:rotate(.7deg)}}
+#paon{width:min(56vw,236px);aspect-ratio:611/689;margin:40px auto 0;background:url(images/paon.webp) 0 0/100% 100% no-repeat}
+/* le livre des douze mois : il tient tout l'écran, et chaque geste tourne une page ; LIVRE.monte() calcule les mesures */
+#livre{position:relative;margin:0 -24px;padding-top:92px}#livre>h3{max-width:560px;margin:0 auto!important;padding:0 24px!important}#livre:not(.pose)>h3{margin-bottom:-56px!important}@media(min-width:600px){#livre>h3{text-align:center}}
 #lutrin{position:sticky;top:0;height:100vh;height:100svh}
 #signet{position:absolute;z-index:2;pointer-events:none}
-#pages{position:absolute;z-index:0;left:calc(var(--bx) + var(--bw)/2 - 138px);top:calc(var(--by) - 50px);width:276px;display:grid;grid-template-columns:52px 1fr 52px;align-items:center;text-align:center}
-#pages button{height:48px;padding:0;font-size:0}#pages button::before{content:"";display:inline-block;width:12px;height:12px;border:solid #fff;border-width:3px 3px 0 0;transform:translateX(-3px) rotate(45deg)}#pages button:first-child::before{transform:translateX(3px) rotate(-135deg)}#pages button:focus-visible{outline-color:#fff;border-radius:14px}
-#pages p{font:700 26px/1 Isabelle,Copiste,"Alegreya Sans",serif}
-#feuille{position:absolute;left:var(--bx);top:var(--by);width:var(--bw);height:var(--bh);touch-action:pan-y;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#pages{position:absolute;z-index:4;left:var(--bx);top:calc(var(--by) + var(--bh) - 58px);display:flex;gap:8px;padding:5px}#pages button{width:48px;height:48px;padding:0;font-size:0;border-radius:50%;background:#14224fd9;opacity:0}#pages button:focus-visible{opacity:1;outline-color:#fff}
+#pages button::before{content:"";display:inline-block;width:12px;height:12px;border:solid #fff;border-width:3px 3px 0 0;transform:translateX(-3px) rotate(45deg)}#pages button:first-child::before{transform:translateX(3px) rotate(-135deg)}
+#feuille{position:absolute;left:var(--bx);top:var(--by);width:var(--bw);height:var(--bh);touch-action:pan-y;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #feuille .plan{position:absolute;inset:0;z-index:1;perspective:var(--vue,1200px);pointer-events:none}#feuille .dessus{z-index:3}#feuille :is(.dos,.corps){position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
 #livre .dos b{position:absolute;inset:-5px -11px -11px -2px;border-radius:3px 7px 7px 3px;background:#5a1722;box-shadow:inset 0 0 0 1px #0003,inset 0 0 0 2px #ffffff14,0 26px 46px #08143ca6;transform:translateZ(-15px)}
 #livre .dos i{position:absolute;inset:0;border-radius:2px 5px 5px 2px;background:#e9dcbd;box-shadow:inset -1px -1px 0 #a8946a}
@@ -250,42 +260,38 @@ body:not(.large) #orne img{display:block}body:not(.large) #orne .haut{left:calc(
 #livre :is(.face,.feuillet) img{position:absolute;inset:0;width:100%;height:100%}
 #livre :is(.face,.feuillet)::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,#3b210c66,#3b210c24 2.5%,#3b210c00 9%);box-shadow:inset 0 0 0 1px #0002}
 #livre .face img{transform-origin:0 0}
-#livre .feuillet{transform-origin:0 50%;backface-visibility:hidden;-webkit-backface-visibility:hidden;animation:tourne .95s var(--r,0s) cubic-bezier(.45,.05,.4,1) both}#livre .feuillet::after{background:linear-gradient(90deg,#2b1608,#2b160833);animation:assombrit .95s var(--r,0s) cubic-bezier(.45,.05,.4,1) both}
+#livre .feuillet{transform-origin:0 50%;backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform;animation:tourne .95s var(--r,0s) cubic-bezier(.45,.05,.4,1) both}#livre .feuillet::after{background:linear-gradient(90deg,#2b1608,#2b160833);animation:assombrit .95s var(--r,0s) cubic-bezier(.45,.05,.4,1) both}
 #livre .revient,#livre .revient::after{animation-direction:reverse}
 @keyframes tourne{to{transform:rotateY(-104deg)}}@keyframes assombrit{from{opacity:0}to{opacity:.5}}
 #seuil-livre,.dates li{position:absolute;z-index:2;left:var(--tx);width:var(--tw);will-change:transform,opacity}#seuil-livre{top:var(--ys)}
-#livre .dates{list-style:none}#livre .dates li{top:var(--yl)}#livre .dates b{display:block;margin-top:calc(var(--fd)*-.52);font:700 var(--fd)/1 Isabelle,Copiste,"Alegreya Sans",serif;color:#ffd98a;white-space:nowrap}#livre .dates .mot2{font-size:calc(var(--fd)*.8);line-height:1.25}#livre .dates span{display:block;margin-top:7px;line-height:1.42}
-/* le mur : trois tableaux, chacun dans son vrai cadre ; la lumière monte quand on arrive devant */
-#mur-livre{padding:96px 24px 80px}
-#livre .peintres{list-style:none;display:grid;grid-template-columns:150fr 178fr;gap:34px 14px;margin-top:28px!important}#livre h4+p{max-width:36em;margin-top:12px!important}#livre .peintres li:first-child{grid-column:1/3}
-#livre .tableau{display:block;position:relative;box-shadow:0 18px 34px #08143c80;transform:translateY(calc((1 - var(--a,1))*24px))}#livre .tableau img{display:block;width:100%;height:auto}
-#livre .tableau::after{content:"";position:absolute;inset:0;background:rgb(var(--b));opacity:calc((1 - var(--a,1))*.88)}
-#livre .cintre,#livre .cintre img,#livre .cintre::after{border-radius:50% 50% 0 0/37.2% 37.2% 0 0}
-#livre .peintres b{display:block;margin-top:14px;font:700 25px/1.05 Isabelle,Copiste,"Alegreya Sans",serif}#livre .peintres small{display:block;margin-top:5px;font-size:14.5px;line-height:1.38;color:var(--soft)}
-#cal .fin2{max-width:46em;margin-top:44px;font-size:14px;line-height:1.45;color:var(--soft)}
-/* sans animation, ou écran trop bas : tout se pose dans la page, la corde descend le long des dates */
-#livre.pose #course-livre{height:auto!important}#livre.pose #lutrin{position:relative;height:auto;max-width:560px;margin:auto;padding:18px 24px 0}
-#livre.pose #pages{position:static;margin:auto}#livre.pose #feuille{position:relative;left:0;top:0;width:min(74%,320px);height:auto;aspect-ratio:15/22;margin:4px auto 0}
-#livre.pose :is(#seuil-livre,.dates li){position:relative;left:0;top:0;width:auto}#livre.pose #seuil-livre{padding:30px 0 0 62px}#livre.pose .dates{padding:40px 0 70px 62px!important}#livre.pose .dates li{padding-bottom:38px!important}#livre.pose .dates b{--fd:50px;margin-top:0}
+#livre .dates{list-style:none}#livre .dates li{top:var(--yl)}#livre .dates b{display:block;margin-top:calc(var(--fd)*-.52);font:700 var(--fd)/1 Isabelle,Copiste,"Alegreya Sans",serif;color:#ffd98a;white-space:nowrap}
+#seuil-livre p,#livre .dates span{display:block;font:400 clamp(21.5px,5.9vw,28px)/1.26 Isabelle,Copiste,"Alegreya Sans",serif}#livre .dates span{margin-top:.34em}
+#cote-livre{position:absolute;right:12px;bottom:10px;z-index:1;text-align:right;font-size:14px;line-height:1.3;color:#cdd9fb}#cote-livre b{display:block;color:#fff}#cal:not(.duo) #cote-livre{display:none}
+/* sans animation, ou écran trop bas : le livre se pose dans la page, et ses deux flèches se voient */
+#livre.pose #course-livre{height:auto!important}#livre.pose #lutrin{position:relative;height:auto;max-width:560px;margin:auto;padding:18px 24px 40px}#livre.pose #signet{display:none}
+#livre.pose #feuille{position:relative;left:0;top:0;width:min(74%,320px);height:auto;aspect-ratio:15/22;margin:4px auto 0}#livre.pose #pages{position:static;justify-content:center;margin-top:16px}#livre.pose #pages button{opacity:1}
+#livre.pose :is(#seuil-livre,.dates li){position:relative;left:0;top:0;width:auto;padding-top:22px}#livre.pose .dates li:not(.ici){display:none}#livre.pose .dates b{--fd:54px;margin-top:0}
 .change{animation:entre .5s ease-out}
 /* écran large : le mois à gauche, le jour à droite */
-.duo{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(24px,4vw,90px);align-items:center;align-content:start;max-width:2260px;padding:14px clamp(24px,3.4vw,80px) 30px clamp(10px,2vw,50px);margin-top:-64px!important;font-size:clamp(17px,1.12vw,26px)!important}
+.duo{--pg:clamp(10px,2vw,50px);--pd:clamp(24px,3.4vw,80px);display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(24px,4vw,90px);align-items:center;align-content:start;max-width:2260px;padding:14px var(--pd) 0 var(--pg);margin-top:-64px!important;font-size:clamp(17px,1.12vw,26px)!important}
 .duo.serre{margin-top:0!important;padding-top:0;column-gap:20px}.duo.serre #jour{padding-top:18px}
-.duo #roue{grid-row:1/3;align-self:start;margin:0}.duo.ample #mois button::before{width:16px;height:16px;border-width:4px 4px 0 0}.duo #jour{max-width:none;margin:0;padding:66px 0 0;align-self:end}.duo #jour h2{font-size:clamp(33px,4.4vw,100px)}.duo #quand{font-size:1.15em}.duo #raison{max-width:36em}#cal.duo #mauj{position:static;margin-left:24px;font-size:1em}.duo #scenes{padding:2px 0 0!important;scroll-padding:0;margin-top:clamp(18px,3vh,40px)!important}.duo #scenes li{flex-basis:clamp(150px,17vw,190px)}
-.duo #scenes{align-self:start}.duo.ample #scenes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.2vw,26px);overflow:visible}.duo #scenes b{font-size:clamp(18.5px,1.42vw,33px)}#scenes b i{margin-right:.18em}.duo #scenes small{font-size:clamp(14px,.92vw,21px)}
-/* fenêtre de largeur moyenne : la semaine et les fêtes côte à côte */
-@media(min-width:740px){#cal:not(.duo) #bas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}#cal:not(.duo) #livre{grid-column:1/3}#cal:not(.duo) #bas :is(#semaine,#fetes) h3{font-size:clamp(33px,4.5vw,46px)}}
-@media(min-width:640px){#mur-livre{padding-top:110px}#livre .peintres{display:flex;justify-content:space-between;gap:clamp(20px,3.2vw,60px);--h:max(270px,60vh)}.duo #livre .peintres{--h:max(250px,calc(100svh - 372px))}.duo .fin2{margin-top:84px!important}#livre .peintres li:first-child{flex:0 1 calc(var(--h)*1.0804)}#livre .peintres li:nth-child(2){flex:0 1 calc(var(--h)*.7103)}#livre .peintres li:nth-child(3){flex:0 1 calc(var(--h)*.8434)}#livre .peintres b{margin-top:18px;font-size:clamp(25px,2.1vw,40px)}#livre .peintres small{font-size:clamp(14.5px,1.02vw,20px)}}
-/* un mois sans fête (juin, juillet) : la semaine prend la place */
-#bas:has(#fetes[hidden]) #semaine{grid-column:1/3;max-width:min(100%,940px)}@media(max-width:739px){#bas:has(#fetes[hidden]) #semaine{max-width:512px}}
-/* écran large : à gauche l'objet, à droite ce qu'il raconte. Les colonnes sont celles du haut de la page */
-.duo #bas{grid-column:1/3;display:grid;grid-template:minmax(100svh,auto) auto/var(--c1,1fr) minmax(0,1fr) auto;column-gap:inherit;width:100%;padding:0}#cal.duo #bas :is(h3,h4){font-size:clamp(38px,3.2vw,66px)}
-.duo #semaine,.duo #fetes{max-width:none;margin:0;padding-top:clamp(84px,calc(50svh - 165px),560px)}.duo #semaine{grid-area:1/1}.duo #fetes{grid-area:1/2}.duo #paon{grid-area:1/3;align-self:end;width:min(27vw,62svh,620px);margin:0 0 5svh}.duo.serre #paon{grid-area:1/2;justify-self:end;width:min(22vw,25svh)}.duo.serre:has(#fetes li:nth-child(4)) #paon{display:none}@media(max-height:640px){.duo.serre #paon{display:none}}.duo #semaine{padding-left:14px}.duo #boulier p b{font-size:clamp(25px,1.9vw,38px)}.duo #boulier p small{font-size:clamp(14px,.95vw,20px)}
-.duo #fetes button{font-size:1em}.duo.ample #fetes ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:34px clamp(12px,1.2vw,26px)}.duo.ample .medaille{width:min(86%,170px)}
-.duo #livre{grid-column:1/-1;margin:0;padding-top:clamp(0px,3vh,40px)}#cal.duo #seuil-livre h3{font-size:clamp(44px,5.4vw,124px);line-height:.98}.duo #seuil-livre p{max-width:31em;margin-top:.8em!important;font-size:clamp(17.5px,1.42vw,30px);line-height:1.5}
-.duo #livre .dates span{max-width:26em;margin-top:.45em;font-size:clamp(18px,1.72vw,36px);line-height:1.4}.duo #pages p{font-size:clamp(25px,1.9vw,38px)}
-.duo #mur-livre{position:relative;padding:clamp(90px,14vh,170px) 0 70px 14px}.duo.ample #guirlande{display:block;position:absolute;right:-6px;top:clamp(56px,9vh,130px);width:min(47%,900px);aspect-ratio:1424/394;background:url(images/guirlande.webp) 0 0/100% 100% no-repeat;z-index:1;pointer-events:none}.duo #livre .peintres{margin-top:clamp(28px,4.4vh,54px)!important}#cal.duo .fin2{font-size:clamp(14.5px,.86vw,19px)}
-.duo #livre.pose #lutrin{display:grid;grid-template:auto auto 1fr/var(--c1) minmax(0,1fr);column-gap:var(--cg,40px);align-items:start;max-width:none;padding:100px 0 0}.duo #livre.pose #pages{grid-area:1/1}.duo #livre.pose #feuille{grid-area:2/1/4/2;width:68%}.duo #livre.pose #seuil-livre{grid-area:1/2/3/3;padding:0}.duo #livre.pose .dates{grid-area:3/2;padding:50px 0 60px!important}.duo #livre.pose .dates b{--fd:76px}
+.duo #roue{align-self:start;margin:0}.duo.ample #mois button::before{width:16px;height:16px;border-width:4px 4px 0 0}.duo #jour{max-width:none;margin:0;padding:34px 0 0;align-self:center;container-type:inline-size}.duo #jour h2{font-size:clamp(33px,6.4vw,170px);font-size:clamp(33px,min(12.2cqw,16.5svh),190px)}.duo #quand{font-size:clamp(17px,1.5vw,36px)}.duo #sujet{font-size:clamp(23px,2.6vw,66px);font-size:clamp(23px,min(4.9cqw,6.6svh),74px)}.duo #aller{margin-top:clamp(18px,4.4svh,52px)}.duo #raison{max-width:36em}#cal.duo #quand{display:inline-flex}#cal.duo #mauj{position:static;margin-left:1.1em;min-height:0;font-size:clamp(16px,1.25vw,30px)}
+/* les cinq mystères, d'un bord à l'autre de l'écran ; ils s'éclairent l'un après l'autre */
+.duo #scenes{--sn:clamp(21px,2.75vw,68px);--sp:clamp(14px,1.16vw,27px);grid-column:1/3;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,2vw,54px);align-content:center;overflow:visible;box-sizing:border-box;min-height:100vh;min-height:100svh;margin:0 calc(var(--pd)*-1) 0 calc(var(--pg)*-1)!important;padding:78px var(--pd) 18px!important}
+.duo #scenes button{text-align:center}.duo .vitrail{width:min(100%,calc((100svh - 122px - var(--sn)*3.25 - var(--sp)*4.3)*.75));margin:0 auto calc(var(--sn)*.3)}
+.duo #scenes b{font-size:var(--sn);line-height:1.03}.duo #scenes b i{display:block;margin:0 0 .04em;line-height:1}.duo #scenes small{max-width:17em;margin:.5em auto 0;font-size:var(--sp);text-wrap:balance}
+.duo .vitrail::after{content:"";position:absolute;inset:0;background:#081440;opacity:0;transition:opacity 1.1s calc(var(--i)*.17s) ease-out}.duo #scenes :is(b,small){transition:opacity .9s calc(var(--i)*.17s + .12s),color .25s}.duo #scenes.nuit .vitrail::after{opacity:.66;transition:none}.duo #scenes.nuit :is(b,small){opacity:.1;transition:none}
+/* écran large, en dessous : chaque écran va d'un bord à l'autre */
+#cal.duo{padding-bottom:0}.duo #bas{grid-column:1/3;margin:0 calc(var(--pd)*-1) 0 calc(var(--pg)*-1);padding:0}#cal.duo #bas h3{font-size:clamp(38px,4.7vw,104px)}
+.duo :is(#semaine,#fetes){max-width:none;min-height:100vh;min-height:100svh;margin:0;padding:clamp(66px,11.5svh,150px) 0 0 calc(var(--pg) + 14px)}
+.duo #boulier{margin-top:clamp(14px,3.4svh,54px)}.duo #boulier p b{font-size:clamp(25px,2.9vw,62px)}.duo #boulier p small{margin-top:.3em;font-size:clamp(14px,1.18vw,25px)}
+.duo #boulier button{font:400 clamp(18px,1.75vw,38px)/1 Isabelle,Copiste,"Alegreya Sans",serif}.duo #boulier button span{top:.62em}.duo #boulier button em{display:inline}.duo #boulier button::before{border-radius:22px}
+.duo #fetes ul{position:static;display:block;margin:0!important}.duo #fetes li{position:absolute;left:var(--x);top:var(--y);width:var(--l)}.duo #fetes{--an:clamp(20px,1.75vw,36px)}.duo #fetes button{display:block;padding:calc(var(--an)*.5 + 7px) 10px 0;text-align:center}
+.duo .medaille{width:var(--d);margin:0 auto calc(var(--d)*.15)}.duo .dit b{font-size:clamp(21px,1.9vw,42px)}.duo .dit b i{display:block;margin:0 0 .08em;font-size:1.5em;line-height:1}.duo .dit small{max-width:17em;margin:.45em auto 0;font-size:clamp(14.5px,1.12vw,24px);text-wrap:balance}
+.duo #paon{position:absolute;right:var(--pd);bottom:3svh;width:min(26vw,60svh,620px);margin:0}.duo.serre #paon,.duo:has(#fetes li:nth-child(5)) #paon{display:none}
+.duo #livre{margin:0 var(--pd) 0 var(--pg);padding-top:0}#cal.duo #seuil-livre h3{font-size:clamp(44px,6.1vw,136px);line-height:.96}.duo #seuil-livre p,.duo #livre .dates span{font-size:clamp(22px,2.2vw,48px);line-height:1.3}.duo #seuil-livre p{max-width:21em;margin-top:.7em!important}.duo #livre .dates span{max-width:22em;margin-top:.42em}
+.duo #cote-livre{right:0;bottom:18px;font-size:clamp(14px,.92vw,22px)}
+.duo #livre.pose #lutrin{display:grid;grid-template-columns:var(--c1) minmax(0,1fr);column-gap:var(--cg,40px);align-items:center;max-width:none;padding:70px 0 20px}.duo #livre.pose #feuille{grid-area:1/1/4/2;width:min(68%,calc((100svh - 110px)*.68))}.duo #livre.pose #pages{grid-area:3/2;justify-content:start}.duo #livre.pose #seuil-livre{grid-area:1/2}.duo #livre.pose .dates{grid-area:2/2}
 </style>
 <section id="cal" hidden aria-label="Calendrier des mystères">
   <div id="roue">
@@ -293,33 +299,29 @@ body:not(.large) #orne img{display:block}body:not(.large) #orne .haut{left:calc(
     <div id="mois"><p></p><button id="mprec">Mois précédent</button><h2 aria-live="polite"></h2><button id="msuiv">Mois suivant</button></div>
     <div id="jours" role="group" aria-label="Jours du mois"></div><button id="mauj" hidden>Aujourd’hui</button>
   </div>
-  <div id="jour" aria-live="polite"><p id="quand"></p><h2></h2><button id="aller">Prier ce chapelet</button><p class="just" id="raison"></p></div>
+  <div id="jour" aria-live="polite"><p id="quand"></p><h2></h2><p id="sujet"></p><button id="aller">Prier ce chapelet</button><p class="just" id="raison"></p></div>
   <ol id="scenes" aria-label="Les cinq mystères du jour"></ol>
   <div id="bas">
-    <section id="semaine"><h3>Quel jour, quels mystères ?</h3>
+    <section id="semaine"><h3>Quel jour, <span class="nb">quels mystères ?</span></h3>
       <div id="boulier"><canvas aria-hidden="true"></canvas><p class="joyeux"><b>Joyeux</b><small>l’enfance de Jésus</small></p><p class="lumineux"><b>Lumineux</b><small>sa mission</small></p><p class="douloureux"><b>Douloureux</b><small>sa mort sur la croix</small></p><p class="glorieux"><b>Glorieux</b><small>sa Résurrection</small></p><i id="rond" aria-hidden="true"></i></div>
     </section>
-    <section id="fetes"><h3></h3><ul></ul></section>
-    <div id="paon" aria-hidden="true"></div>
-    <section id="livre"><h3>Le livre derrière le calendrier</h3>
+    <section id="fetes"><canvas aria-hidden="true"></canvas><h3></h3><ul></ul><div id="paon" aria-hidden="true"></div></section>
+    <section id="livre"><h3>Le livre des douze mois</h3>
       <div id="course-livre"><div id="lutrin">
-        <div id="pages"><button>Page précédente</button><p aria-live="polite"></p><button>Page suivante</button></div>
         <div id="feuille"><div class="plan" aria-hidden="true"><div class="dos"><b></b><i></i><i></i><i></i><i></i><i></i></div></div><div class="plan dessus"><div class="corps"><div class="face"><img alt="" width="1140" height="1672" draggable="false"></div></div></div></div>
         <canvas id="signet" aria-hidden="true"></canvas>
-        <div id="seuil-livre"><p class="just">Ces images ont six cents ans. Elles viennent d’un livre de prières peint à la main, les Très Riches Heures du duc de Berry. Tourne ses pages.</p></div>
-        <ol class="dates"><li><b>1411</b><span class="just">Les trois frères de Limbourg le commencent. Ils meurent en 1416, avant de l’avoir fini.</span></li><li><b>1440</b><span class="just">Un autre peintre le reprend, sans doute Barthélemy d’Eyck.</span></li><li><b>1485</b><span class="just">Jean Colombe le termine pour le duc de Savoie.</span></li><li><b class="mot2">Aujourd’hui</b><span class="just">Le musée Condé le garde, au château de Chantilly.</span></li></ol>
+        <div id="seuil-livre"><p>Peint à la main il y a six cents ans, pour prier au fil de l’année. Descends, ses pages se tournent.</p></div>
+        <ol class="dates" aria-live="polite"></ol>
+        <div id="pages"><button>Page précédente</button><button>Page suivante</button></div>
+        <p id="cote-livre"><b>Les Très Riches Heures du duc de Berry</b>Commencées vers 1411 par les frères de Limbourg. Musée Condé, Chantilly</p>
       </div></div>
-      <div id="mur-livre"><div id="guirlande" aria-hidden="true"></div><h4>Et trois autres peintres</h4>
-        <p class="just">Quatorze des vingt scènes des mystères viennent de ce livre. Les six autres sont d’eux.</p>
-        <ul class="peintres"><li><span class="tableau"><img src="images/mur-giotto.webp" alt="" width="900" height="833" loading="lazy" decoding="async"></span><b>Giotto</b><small>vers 1267-1337<br>Les Noces de Cana</small></li><li><span class="tableau"><img src="images/mur-martini.webp" alt="" width="760" height="1070" loading="lazy" decoding="async"></span><b>Simone Martini</b><small>vers 1284-1344<br>Jésus retrouvé au Temple</small></li><li><span class="tableau cintre"><img src="images/mur-angelico.webp" alt="" width="840" height="996" loading="lazy" decoding="async"></span><b>Fra Angelico</b><small>vers 1395-1455<br>Quatre scènes, dont la Transfiguration</small></li></ul>
-        <p class="fin2 just">En décembre, le livre montre une chasse au sanglier. Ici, c’est l’Annonce aux bergers, une autre de ses pages. Le paon et les feuilles d’argent viennent d’un autre livre de prières, les <a href="https://www.clevelandart.org/art/1963.256">Heures d’Isabelle la Catholique</a>, peintes en Flandre vers 1500 (musée de Cleveland), à la page de septembre. Reproductions de Wikimedia Commons, domaine public.</p>
-      </div>
     </section>
   </div>
 </section>
 
 <style>
 /* Bienfaits : dix grains, une bougie, puis le jour se lève. La page va de la nuit au jour : c'est la lumière qui sépare les parties. */
+:root{--jour:31 65 150}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--jour:26 52 124}}:root[data-theme=dark]{--jour:26 52 124}
 :root[data-p=bienfaits]{--bg:#0c173e;--b:12 23 62;--deep:#16255c;--soft:#cbd5f5;--line:#7c90d2;--blue:#0c173e;--jour:31 65 150}
 @media(prefers-color-scheme:dark){:root[data-p=bienfaits]:not([data-theme=light]){--jour:26 52 124}}
 :root[data-p=bienfaits][data-theme=dark]{--jour:26 52 124}
@@ -358,7 +360,7 @@ body:not(.large) #orne img{display:block}body:not(.large) #orne .haut{left:calc(
 #fildix ellipse{fill:none;stroke:var(--flamme);stroke-width:2.6;vector-effect:non-scaling-stroke;transition:stroke-width .3s}
 .montre #fildix ellipse{animation:montre 1.3s ease-in-out infinite}@keyframes montre{50%{stroke-width:6}}
 #fildix button{position:absolute;top:-4%;height:108%;width:9.85%;padding:0;background:none}
-#fildix button:focus-visible{outline-offset:-5px;border-radius:40%}
+#bien #fildix button:focus-visible{outline:0}#fildix:has(button:focus-visible) ellipse{stroke-width:5}
 #credit{display:none}
 header::before{content:"";position:absolute;inset:0 0 -26px;background:linear-gradient(rgb(var(--b)) 30%,rgb(var(--b)/.86) 62%,rgb(var(--b)/0));opacity:0;transition:opacity .25s}header.defile::before{opacity:1}
 /* écran large : le texte et le fil à gauche, le tableau à droite */
@@ -488,11 +490,11 @@ html:has(#salle[open]){overflow:hidden}
       <article class="mot"><small>Essayer</small><h3>À toi</h3><p class="just">Te voilà au dixième grain. Une vraie dizaine, c’est pareil, avec une prière sur chaque grain. La page te montre chaque mot.</p><button class="grand" data-serie="jour" data-d="0">Dire ma première dizaine</button></article>
     </div>
     <p id="credit"></p>
-    <div id="fildix" role="group" aria-label="Les dix grains de cette page"><img class="ombre" src="images/dizaine.webp" width="3000" height="705" alt=""><img class="lumiere" src="images/dizaine.webp" width="3000" height="705" alt=""><svg viewBox="0 0 2000 470" aria-hidden="true"><ellipse rx="96" ry="75"/></svg></div>
+    <div id="fildix" role="group" aria-label="Les dix grains de cette page"><img class="ombre" fetchpriority="low" data-src="images/dizaine.webp" width="3000" height="705" alt=""><img class="lumiere" fetchpriority="low" data-src="images/dizaine.webp" width="3000" height="705" alt=""><svg viewBox="0 0 2000 470" aria-hidden="true"><ellipse rx="96" ry="75"/></svg></div>
   </div></div>
 
   <div id="aube"><div id="ciel">
-    <picture><source media="(max-aspect-ratio:4/5)" srcset="images/aube-p.webp"><img src="images/aube.webp" alt=""></picture>
+    <picture><source media="(max-aspect-ratio:4/5)" data-srcset="images/aube-p.webp"><img data-src="images/aube.webp" alt="" fetchpriority="low"></picture>
     <canvas id="voileA" aria-hidden="true"></canvas>
     <h2>Qui recommande le chapelet ?</h2>
     <div id="temoins">
@@ -518,7 +520,7 @@ html:has(#salle[open]){overflow:hidden}
     </ul>
     <i class="brin6 souci c" aria-hidden="true"></i><i class="brin6 souci a" aria-hidden="true"></i>
     <div id="seuil6"><button class="grand" data-serie="jour" data-d="0">Dire ma première dizaine</button>
-    <button class="lien" data-p="sources">Sources et tableaux de cette page</button></div>
+    <button class="lien" data-p="sources">Sources et tableaux</button></div>
   </div>
 
   <dialog id="salle"><button id="ferme" aria-label="Fermer"></button><div class="fond" tabindex="-1" autofocus>
@@ -602,6 +604,7 @@ html:has(#salle[open]){overflow:hidden}
         <li><b>L’écriture et les fleurs</b>Tout vient d’un vrai livre de prières, copié et peint à la main en Flandre vers 1500 : <a href="https://www.clevelandart.org/art/1963.256">les Heures d’Isabelle la Catholique</a>, au musée de Cleveland. Le fraisier et les fleurs jaunes sont les marges de deux pages qui se font face, folios 102 verso et 103 recto.</li>
         <li><b>Les tableaux à la bougie</b>Georges de La Tour (1593-1652), ou d’après lui : Le Nouveau-né (Rennes), L’Adoration des bergers, L’Éducation de la Vierge, Saint Sébastien soigné par Irène et Saint Joseph charpentier (Louvre), La Madeleine pénitente (New York), Le Songe de saint Joseph (Nantes)</li>
         <li><b>Le lever de soleil</b>Claude Lorrain (vers 1600-1682), L’Embarquement de la reine de Saba, 1648 (Londres)</li>
+        <li><b>Le calendrier</b>Les Très Riches Heures du duc de Berry, commencées vers 1411 par les frères de Limbourg, finies vers 1485 par Jean Colombe (musée Condé, Chantilly). En décembre, l’Annonce aux bergers remplace la chasse au sanglier. Six scènes des mystères sont d’autres peintres : Giotto, Simone Martini et Fra Angelico. Le paon vient de la page de septembre des Heures d’Isabelle.</li>
         <li><b>Les portes</b>Le nom de chaque tableau est écrit derrière sa porte. Toutes les reproductions viennent de Wikimedia Commons, domaine public.</li>
       </ul>
     </article>
@@ -641,20 +644,20 @@ button.etiq{--g:54px;--t:23.5px;--p:var(--encre);position:relative;isolation:iso
 #hist .src{position:relative;max-width:640px;margin:10px auto 0;padding:0 16px 40px;font-size:15px;color:var(--soft)}#hist .src a{color:#fff;text-underline-offset:.18em}
 /* La bibliothèque : une armoire peinte, dans le noir. La bougie suit la main ; chaque livre éclairé est une source. */
 html[data-p=histoire] body{transition:background-color .9s}html.nuit6{--bg:#0b1433;--b:11 20 51;--deep:#0a1230;--line:#6078bd}
-#biblio{position:relative;isolation:isolate;box-sizing:border-box;display:grid;grid-template-columns:auto minmax(0,33em);justify-content:center;align-content:center;align-items:center;column-gap:clamp(34px,6vw,130px);min-height:100vh;min-height:100svh;padding:78px 5vw 26px;color:#fff;overflow:hidden;--lx:30vw;--ly:50svh}
+#biblio{position:relative;isolation:isolate;box-sizing:border-box;display:grid;grid-template-columns:auto minmax(0,30em);justify-content:center;align-content:center;align-items:center;column-gap:clamp(34px,6vw,130px);min-height:100vh;min-height:100svh;padding:78px 5vw 26px;color:#fff;overflow:hidden;--lx:30vw;--ly:50svh}
 #biblio::before{content:"";position:absolute;left:0;top:0;width:200vmax;height:200vmax;margin:-100vmax 0 0 -100vmax;transform:translate(var(--lx),var(--ly));background:radial-gradient(circle,#7a4a1e59 0,#4a2c1a47 17vmax,#1f18263d 34vmax,#0b143300 52vmax);opacity:var(--lum,0);pointer-events:none;z-index:-1}
 #armoire{position:relative;width:min(44vw,calc((100svh - 112px)*.898));aspect-ratio:900/1002;touch-action:pan-y;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #armoire img{position:absolute;inset:0;width:100%;height:100%;-webkit-user-drag:none}#armoire .noir{filter:brightness(.2) saturate(.62) sepia(.2) hue-rotate(172deg)}
 #armoire .clair{-webkit-mask:radial-gradient(circle var(--r,1px) at var(--fx,50%) var(--fy,50%),#000 0,#000 26%,#000b 48%,#0005 72%,#0000 100%);mask:radial-gradient(circle var(--r,1px) at var(--fx,50%) var(--fy,50%),#000 0,#000 26%,#000b 48%,#0005 72%,#0000 100%)}
 #armoire canvas{position:absolute;left:-70px;top:-70px;width:calc(100% + 140px);height:calc(100% + 140px);pointer-events:none}
 #tire{position:absolute;inset:0;background:url(images/biblio.webp) 0 0/100% 100%;clip-path:var(--c);filter:brightness(1.32) saturate(1.08);opacity:0;transition:opacity .16s,transform .2s}#tire.sorti{opacity:1;transform:translateY(-1.1%);transition:opacity .3s,transform .55s cubic-bezier(.2,.7,.2,1)}@media(hover:none){#tire{pointer-events:none}}
-#lecture{position:relative;align-self:center;font-size:clamp(17px,1.25vw,26px);line-height:1.45}#hist #lecture h2{font:700 clamp(40px,4.6vw,100px)/1 Isabelle,Copiste,"Alegreya Sans",serif}#hist #lecture #mode6{margin-top:.8em;color:#c9d4f7}#mode6 .doigt{display:none}@media(hover:none){#mode6 .souris{display:none}#mode6 .doigt{display:inline}}
-#fiche6{min-height:9.2em;margin-top:1.5em;transition:opacity .22s}#fiche6.passe{opacity:0}#hist #fiche6 h3{font:700 clamp(28px,2.5vw,54px)/1.04 Isabelle,Copiste,"Alegreya Sans",serif;color:#ffd98a}#hist #fiche6 p{margin-top:.45em}#fiche6 a{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:700;text-underline-offset:.24em}
-#rayon{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px;margin:1em 0 0;padding:.9em 0 0;border-top:1px solid #ffffff26;font-size:max(15px,.84em);line-height:1.25}#rayon a{display:block;padding:5px 0;color:#a9b7e6;text-decoration:none;transition:color .25s}#rayon a:is(:hover,:focus-visible,.vu){color:#ffd98a}
+.tome{position:absolute;inset:0;z-index:3;outline:0}#armoire canvas{z-index:4}#armoire #tire{pointer-events:none}
+#lecture{position:relative;align-self:center;width:100%}#hist #lecture h2{font:700 clamp(44px,5vw,110px)/1 Isabelle,Copiste,"Alegreya Sans",serif}#hist #mode6{margin-top:.55em;font:400 clamp(25px,2.05vw,46px)/1.25 Isabelle,Copiste,"Alegreya Sans",serif;color:#c9d4f7;text-wrap:balance}#mode6 .doigt{display:none}@media(hover:none){#mode6 .souris{display:none}#mode6 .doigt{display:inline}}
+#fiche6{display:block;margin-top:clamp(40px,13svh,170px);min-height:7.4em;color:#fff;text-decoration:none;transition:opacity .2s}#fiche6.passe{opacity:0}#fiche6 b{display:block;font:700 clamp(33px,3.1vw,68px)/1.06 Isabelle,Copiste,"Alegreya Sans",serif;color:#ffd98a;text-wrap:balance}#fiche6 span{display:block;margin-top:.5em;font-size:clamp(17px,1.25vw,27px);line-height:1.35;color:#dbe4ff}
 #hist #cred6{position:absolute;right:26px;bottom:12px;font-size:13.5px;color:#8f9fd6}
-@media(max-width:820px),(max-aspect-ratio:1/1){#biblio{grid-template-columns:minmax(0,1fr);justify-items:center;align-content:start;padding:76px 20px 40px;row-gap:12px}#lecture{display:contents}#hist #lecture h2{order:-2;font-size:clamp(34px,9.6vw,64px)}#hist #lecture #mode6{order:-1;margin:0;font-size:16.5px;line-height:1.35;text-align:center}
-#armoire{width:min(100vw - 24px,600px,calc((100svh - 356px)*.898));min-width:min(100%,236px)}#fiche6{width:100%;max-width:560px;min-height:158px;margin-top:4px;text-align:center}#rayon{width:100%;max-width:560px}#hist #cred6{position:static;margin-top:14px;text-align:center}}
-@media(max-height:470px){#biblio{padding-top:66px}#rayon{display:none}#hist #lecture h2{font-size:30px}#fiche6{margin-top:.6em;min-height:7em}}
+@media(max-width:820px),(max-aspect-ratio:1/1){#biblio{grid-template-columns:minmax(0,1fr);justify-items:center;align-content:center;padding:76px 20px 30px;row-gap:16px;text-align:center}#lecture{display:contents}#hist #lecture h2{order:-2;font-size:clamp(38px,11vw,72px)}#hist #mode6{order:-1;margin:-4px 0 0;font-size:clamp(23px,6.4vw,38px)}
+#armoire{width:min(100vw - 24px,640px,calc((100svh - 366px)*.898));min-width:min(100%,236px)}#fiche6{width:100%;max-width:560px;min-height:104px;margin-top:0}#fiche6 b{font-size:clamp(29px,7.6vw,46px)}#hist #cred6{position:static;margin-top:2px;text-align:center}}
+@media(max-height:470px){#biblio{padding-top:66px}#hist #lecture h2{font-size:34px}#hist #mode6{font-size:22px}#fiche6{margin-top:14px;min-height:5em}#fiche6 b{font-size:26px}}
 .calme6 #armoire .noir{filter:none}.calme6 #armoire :is(.clair,canvas){display:none}.calme6#biblio::before{display:none}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #armoire .clair{filter:brightness(.92)}}
 /* écran large : la page écrite à gauche, le fil au milieu, le tableau de l’époque à droite */
 .cote #fonds{left:var(--fil);width:auto;right:-4px;height:calc(100% - 3px)}
@@ -703,32 +706,31 @@ html[data-p=histoire] body{transition:background-color .9s}html.nuit6{--bg:#0b14
   <div id="rail"><div id="scene">
     <div id="fonds" aria-hidden="true"></div><div id="voile"></div>
     <div class="coin" id="cg" aria-hidden="true"></div><div class="coin" id="cd" aria-hidden="true"></div>
-    <div id="debut" class="plein"><div class="recit"><img src="images/grand-D.webp" alt="D" width="420" height="401"><h2>’où vient<br>le chapelet ?</h2></div><p>Descends, grain par grain</p><div id="descends" aria-hidden="true"></div></div>
+    <div id="debut" class="plein"><div class="recit"><img data-src="images/grand-D.webp" alt="D" width="420" height="401"><h2>’où vient<br>le chapelet ?</h2></div><p>Descends, grain par grain</p><div id="descends" aria-hidden="true"></div></div>
     <div id="ecrin"><div id="samedi" aria-hidden="true"></div><div id="feuillet">
-      <article class="pas"><div class="recit"><h2>Le mot</h2><h3>Une couronne de roses</h3><p class="pr large2"><b class="ini"><span>C</span><img src="images/ini-C.webp" alt="" width="151" height="100"></b>hapelet veut dire « petit chapeau ». Au Moyen Âge, c’est une couronne de fleurs, comme les roses dont on coiffait les statues de Marie. Rosaire vient du latin <span class="nc">rosarium</span>, le jardin de roses.</p></div></article>
-      <article class="pas"><div class="recit"><h2>IV<sup>e</sup> siècle</h2><h3>Des cailloux dans le désert</h3><p class="pr large2"><b class="ini"><span>D</span><img src="images/ini-D.webp" alt="" width="195" height="100"></b>ans le désert, en Égypte, le moine Paul de Phermé dit trois cents prières par jour. Il ramasse trois cents cailloux, et en jette un à chaque prière. L’idée est déjà là : la main compte, et l’esprit prie.</p></div></article>
-      <article class="pas"><div class="recit"><h2>Moyen Âge</h2><h3>Les 150 prières des pauvres</h3><p class="pr large2"><b class="ini"><span>A</span><img src="images/ini-A.webp" alt="" width="173" height="100"></b>u monastère, les moines récitent les 150 psaumes, des prières de la Bible. Ceux qui ne savent pas lire disent à la place 150 Notre Père, puis des Je vous salue Marie, en suivant une corde.</p></div></article>
-      <article class="pas"><div class="recit"><h2>1208<small>selon la tradition</small></h2><h3>Saint Dominique</h3><p class="pr large2"><b class="ini"><span>O</span><img src="images/ini-O.webp" alt="" width="212" height="100"></b>n raconte que la Vierge lui remit le rosaire à Prouilhe, dans le sud de la France. Les historiens y voient plutôt une légende : le récit n’apparaît qu’au quinzième siècle.</p></div></article>
-      <article class="pas"><div class="recit"><h2>XIII<sup>e</sup> siècle</h2><h3>Les patenôtriers de Paris</h3><p class="pr large2"><b class="ini"><span>P</span><img src="images/ini-P.webp" alt="" width="178" height="100"></b>aris a ses fabricants de chapelets : c’est un vrai métier, avec quatre corporations. On appelle alors les chapelets des patenôtres, du latin Pater noster, « Notre Père ».</p></div></article>
-      <article class="pas"><div class="recit"><h2>XV<sup>e</sup> siècle</h2><h3>Dominique de Prusse</h3><p class="pr large2"><b class="ini"><span>M</span><img src="images/ini-M.webp" alt="" width="203" height="100"></b>oine chartreux à Trèves, il ajoute à chaque Je vous salue Marie quelques mots sur la vie de Jésus. C’est l’ancêtre des mystères, et des mots que le niveau Pro ajoute après le nom de Jésus.</p></div></article>
-      <article class="pas"><div class="recit"><h2>1470</h2><h3>Alain de la Roche</h3><p class="pr large2"><b class="ini"><span>D</span><img src="images/ini-D.webp" alt="" width="195" height="100"></b>ominicain et breton, il fonde à Douai une confrérie du rosaire. Il prêche 150 Je vous salue Marie en trois séries : les mystères <i class="j">joyeux</i>, <i class="d">douloureux</i> et <i class="g">glorieux</i>.</p></div></article>
-      <article class="pas"><div class="recit"><h2>1569</h2><h3>Le pape Pie V</h3><p class="pr large2"><b class="ini"><span>I</span><img src="images/ini-I.webp" alt="" width="183" height="100"></b>l donne au rosaire sa reconnaissance officielle. Au même siècle, la fin du Je vous salue Marie trouve sa place : « Sainte Marie, Mère de Dieu ».</p></div></article>
-      <article class="pas"><div class="recit"><h2>1571<small>7 octobre</small></h2><h3>La bataille de Lépante</h3><p class="pr large2"><b class="ini"><span>S</span><img src="images/ini-S.webp" alt="" width="200" height="100"></b>ur la mer, au large de la Grèce, une flotte chrétienne bat les <span class="nc">Ottomans</span>. Pie V attribue la victoire à la prière du rosaire. Le 7 octobre reste la fête de Notre-Dame du Rosaire.</p></div></article>
-      <article class="pas"><div class="recit"><h2>1858</h2><h3>Lourdes</h3><p class="pr"><b class="ini"><span>J</span><img src="images/ini-J.webp" alt="" width="110" height="100"></b>eune fille de quatorze ans, <span class="nc">Bernadette</span> dit que la Vierge lui est apparue dans une grotte, avec un chapelet. La prière connaît alors un nouvel élan.</p></div></article>
-      <article class="pas"><div class="recit"><h2>1883</h2><h3>Léon XIII</h3><p class="pr large2"><b class="ini"><span>O</span><img src="images/ini-O.webp" alt="" width="212" height="100"></b>ctobre devient le mois du rosaire, à la demande de ce pape. Il écrira ensuite une dizaine d’autres lettres sur cette prière, presque une par an.</p></div></article>
-      <article class="pas"><div class="recit"><h2>1917</h2><h3>Fatima</h3><p class="pr large2"><b class="ini"><span>A</span><img src="images/ini-A.webp" alt="" width="173" height="100"></b>u Portugal, trois jeunes bergers, Lucie, François et <span class="nc">Jacinthe</span>, transmettent une courte prière : « Ô mon Jésus ». On la dit entre les dizaines du chapelet.</p></div></article>
-      <article class="pas"><div class="recit"><h2>2002</h2><h3>Jean-Paul II</h3><p class="pr large2"><b class="ini"><span>C</span><img src="images/ini-C.webp" alt="" width="151" height="100"></b>inq mystères de plus : le pape ajoute les mystères <i class="l">lumineux</i>, sur la mission de Jésus, de son baptême à son dernier repas. Le rosaire passe de 15 à 20 mystères.</p></div></article>
+      <article class="pas"><div class="recit"><h2>Le mot</h2><h3>Une couronne de roses</h3><p class="pr large2"><b class="ini"><span>C</span><img data-src="images/ini-C.webp" alt="" width="151" height="100"></b>hapelet veut dire « petit chapeau ». Au Moyen Âge, c’est une couronne de fleurs, comme les roses dont on coiffait les statues de Marie. Rosaire vient du latin <span class="nc">rosarium</span>, le jardin de roses.</p></div></article>
+      <article class="pas"><div class="recit"><h2>IV<sup>e</sup> siècle</h2><h3>Des cailloux dans le désert</h3><p class="pr large2"><b class="ini"><span>D</span><img data-src="images/ini-D.webp" alt="" width="195" height="100"></b>ans le désert, en Égypte, le moine Paul de Phermé dit trois cents prières par jour. Il ramasse trois cents cailloux, et en jette un à chaque prière. L’idée est déjà là : la main compte, et l’esprit prie.</p></div></article>
+      <article class="pas"><div class="recit"><h2>Moyen Âge</h2><h3>Les 150 prières des pauvres</h3><p class="pr large2"><b class="ini"><span>A</span><img data-src="images/ini-A.webp" alt="" width="173" height="100"></b>u monastère, les moines récitent les 150 psaumes, des prières de la Bible. Ceux qui ne savent pas lire disent à la place 150 Notre Père, puis des Je vous salue Marie, en suivant une corde.</p></div></article>
+      <article class="pas"><div class="recit"><h2>1208<small>selon la tradition</small></h2><h3>Saint Dominique</h3><p class="pr large2"><b class="ini"><span>O</span><img data-src="images/ini-O.webp" alt="" width="212" height="100"></b>n raconte que la Vierge lui remit le rosaire à Prouilhe, dans le sud de la France. Les historiens y voient plutôt une légende : le récit n’apparaît qu’au quinzième siècle.</p></div></article>
+      <article class="pas"><div class="recit"><h2>XIII<sup>e</sup> siècle</h2><h3>Les patenôtriers de Paris</h3><p class="pr large2"><b class="ini"><span>P</span><img data-src="images/ini-P.webp" alt="" width="178" height="100"></b>aris a ses fabricants de chapelets : c’est un vrai métier, avec quatre corporations. On appelle alors les chapelets des patenôtres, du latin Pater noster, « Notre Père ».</p></div></article>
+      <article class="pas"><div class="recit"><h2>XV<sup>e</sup> siècle</h2><h3>Dominique de Prusse</h3><p class="pr large2"><b class="ini"><span>M</span><img data-src="images/ini-M.webp" alt="" width="203" height="100"></b>oine chartreux à Trèves, il ajoute à chaque Je vous salue Marie quelques mots sur la vie de Jésus. C’est l’ancêtre des mystères, et des mots que le niveau Pro ajoute après le nom de Jésus.</p></div></article>
+      <article class="pas"><div class="recit"><h2>1470</h2><h3>Alain de la Roche</h3><p class="pr large2"><b class="ini"><span>D</span><img data-src="images/ini-D.webp" alt="" width="195" height="100"></b>ominicain et breton, il fonde à Douai une confrérie du rosaire. Il prêche 150 Je vous salue Marie en trois séries : les mystères <i class="j">joyeux</i>, <i class="d">douloureux</i> et <i class="g">glorieux</i>.</p></div></article>
+      <article class="pas"><div class="recit"><h2>1569</h2><h3>Le pape Pie V</h3><p class="pr large2"><b class="ini"><span>I</span><img data-src="images/ini-I.webp" alt="" width="183" height="100"></b>l donne au rosaire sa reconnaissance officielle. Au même siècle, la fin du Je vous salue Marie trouve sa place : « Sainte Marie, Mère de Dieu ».</p></div></article>
+      <article class="pas"><div class="recit"><h2>1571<small>7 octobre</small></h2><h3>La bataille de Lépante</h3><p class="pr large2"><b class="ini"><span>S</span><img data-src="images/ini-S.webp" alt="" width="200" height="100"></b>ur la mer, au large de la Grèce, une flotte chrétienne bat les <span class="nc">Ottomans</span>. Pie V attribue la victoire à la prière du rosaire. Le 7 octobre reste la fête de Notre-Dame du Rosaire.</p></div></article>
+      <article class="pas"><div class="recit"><h2>1858</h2><h3>Lourdes</h3><p class="pr"><b class="ini"><span>J</span><img data-src="images/ini-J.webp" alt="" width="110" height="100"></b>eune fille de quatorze ans, <span class="nc">Bernadette</span> dit que la Vierge lui est apparue dans une grotte, avec un chapelet. La prière connaît alors un nouvel élan.</p></div></article>
+      <article class="pas"><div class="recit"><h2>1883</h2><h3>Léon XIII</h3><p class="pr large2"><b class="ini"><span>O</span><img data-src="images/ini-O.webp" alt="" width="212" height="100"></b>ctobre devient le mois du rosaire, à la demande de ce pape. Il écrira ensuite une dizaine d’autres lettres sur cette prière, presque une par an.</p></div></article>
+      <article class="pas"><div class="recit"><h2>1917</h2><h3>Fatima</h3><p class="pr large2"><b class="ini"><span>A</span><img data-src="images/ini-A.webp" alt="" width="173" height="100"></b>u Portugal, trois jeunes bergers, Lucie, François et <span class="nc">Jacinthe</span>, transmettent une courte prière : « Ô mon Jésus ». On la dit entre les dizaines du chapelet.</p></div></article>
+      <article class="pas"><div class="recit"><h2>2002</h2><h3>Jean-Paul II</h3><p class="pr large2"><b class="ini"><span>C</span><img data-src="images/ini-C.webp" alt="" width="151" height="100"></b>inq mystères de plus : le pape ajoute les mystères <i class="l">lumineux</i>, sur la mission de Jésus, de son baptême à son dernier repas. Le rosaire passe de 15 à 20 mystères.</p></div></article>
     </div><div id="frise" aria-hidden="true"></div></div>
     <canvas id="toile" aria-hidden="true"></canvas>
     <p id="legende"></p>
-    <div id="final" class="plein"><div class="recit"><h2>Aujourd’hui</h2><h3>Ce chapelet</h3><p class="pr large2"><b class="ini"><span>C</span><img src="images/ini-C.webp" alt="" width="151" height="100"></b>inquante-trois grains de bois, six petites croix, la médaille de la Vierge à l’Enfant et le crucifix. Un tour fait 5 mystères, quatre tours le rosaire entier. À toi de continuer l’histoire.</p></div><button id="commence">Prier</button></div>
+    <div id="final" class="plein"><div class="recit"><h2>Aujourd’hui</h2><h3>Ce chapelet</h3><p class="pr large2"><b class="ini"><span>C</span><img data-src="images/ini-C.webp" alt="" width="151" height="100"></b>inquante-trois grains de bois, six petites croix, la médaille de la Vierge à l’Enfant et le crucifix. Un tour fait 5 mystères, quatre tours le rosaire entier. À toi de continuer l’histoire.</p></div><button id="commence">Prier</button></div>
   </div></div>
   <section id="biblio" aria-label="La bibliothèque : les sources de cette histoire">
-    <div id="armoire"><img class="noir" src="images/biblio.webp" alt="Une armoire de vieux livres, peinte vers 1725" width="900" height="1002" decoding="async"><img class="clair" src="images/biblio.webp" alt="" aria-hidden="true" decoding="async"><a id="tire" tabindex="-1" aria-hidden="true"></a><canvas aria-hidden="true"></canvas></div>
-    <div id="lecture"><h2>La bibliothèque</h2><p class="just" id="mode6">Toute cette histoire vient de quelque part. <span class="souris">Promène la bougie sur les livres : chacun est une source.</span><span class="doigt">Touche un livre : chacun est une source.</span></p>
-      <div id="fiche6"><h3></h3><p></p><a>Lire cette source</a></div>
-      <ul id="rayon"></ul></div>
-    <p id="cred6">L’armoire est peinte par Giuseppe Maria Crespi (1665-1747), vers 1725. Musée de la Musique, Bologne.</p>
+    <div id="armoire"><img class="noir" fetchpriority="low" data-src="images/biblio.webp" alt="Une armoire de vieux livres, peinte vers 1725" width="900" height="1002" decoding="async"><img class="clair" fetchpriority="low" data-src="images/biblio.webp" alt="" aria-hidden="true" decoding="async"><i id="tire" aria-hidden="true"></i><canvas aria-hidden="true"></canvas></div>
+    <div id="lecture"><h2>La bibliothèque</h2><p id="mode6">Pour les sources, <span class="souris">ouvre un livre</span><span class="doigt">touche un livre</span></p>
+      <a id="fiche6" tabindex="-1"><b></b><span></span></a></div>
+    <p id="cred6">Peinte par Giuseppe Maria Crespi, vers 1725. Bologne</p>
   </section>
 </section>
 </main>
@@ -736,6 +738,32 @@ html[data-p=histoire] body{transition:background-color .9s}html.nuit6{--bg:#0b14
 <script>
 {
 const $ = q => document.querySelector(q);
+
+/* ---------- En coulisse ---------- */
+/* Chaque image à peindre est ouverte d'avance et rangée à plusieurs tailles : la pleine, la moitié, le quart... Pendant un mouvement, il ne reste qu'à peindre : rien ne se charge, rien ne se décode, rien ne saccade. */
+document.documentElement.classList.remove("leve");                 // une copie enregistrée de la page garde cette marque
+const PAUME = matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 600;      // un téléphone : on garde moins d'images ouvertes
+const delai = ms => new Promise(f => setTimeout(f, ms)), oisif = f => window.requestIdleCallback ? requestIdleCallback(f, {timeout: 900}) : setTimeout(f, 30);
+const vierge = (w, h) => Object.assign(document.createElement("canvas"), {width: Math.max(1, Math.round(w)), height: Math.max(1, Math.round(h))});
+const TEMOIN = vierge(1, 1).getContext("2d", {willReadFrequently: true}), force = c => { try { TEMOIN.drawImage(c, 0, 0, 1, 1); TEMOIN.getImageData(0, 0, 1, 1); } catch(e){} };      // oblige la carte graphique à finir tout de suite
+const POT = {}, VOIT = {}; let presse = 0;                          // presse : quelqu'un attend, on ne remet rien à plus tard
+function pyramide(a){ const N = [a]; while (N.length < 6 && Math.max(a.width, a.height) > 240){ const b = vierge(a.width / 2, a.height / 2); b.getContext("2d").drawImage(a, 0, 0, b.width, b.height); N.push(a = b); } force(a); N[0].n = N; return N[0]; }
+function prepare(f){
+  if (POT[f]) return POT[f].fini; const q = POT[f] = {toile: null};
+  return q.fini = fetch(f).then(x => x.ok ? x.blob() : Promise.reject()).then(b => createImageBitmap(b)).catch(() => { const i = new Image(); i.src = f; return i.decode().then(() => i); })
+    .then(i => new Promise(bon => { const range = () => { if (POT[f] === q){ const c = vierge(i.width, i.height); c.getContext("2d").drawImage(i, 0, 0); q.toile = pyramide(c); } if (i.close) i.close(); bon(q.toile); if (q.toile) arrive(); }; presse ? range() : oisif(range); }))
+    .catch(() => { setTimeout(() => { if (POT[f] === q) delete POT[f]; }, 4000); return null; });
+}
+const pot = f => { const q = POT[f]; if (q) return q.toile; prepare(f); return null; };
+const jette = f => { const q = POT[f]; if (!q || !q.toile) return; for (const c of q.toile.n) c.width = c.height = 1; delete POT[f]; };
+const differees = () => { document.querySelectorAll("[data-srcset]").forEach(i => { i.srcset = i.dataset.srcset; i.removeAttribute("data-srcset"); }); document.querySelectorAll("[data-src]").forEach(i => { i.src = i.dataset.src; i.removeAttribute("data-src"); }); };      // les images des autres onglets laissent passer celles qu'on voit d'abord
+const voit = f => (VOIT[f] || (() => { const i = Object.assign(new Image(), {src: f}); return VOIT[f] = {i, fini: i.decode().catch(() => { delete VOIT[f]; })}; })()).fini;
+/* peint une image préparée avec la plus petite de ses tailles qui reste nette. E : points d'écran par unité ; sx, sy, sw, sh : le morceau, en points de l'image entière */
+function tire(c, P, E, sx, sy, sw, sh, x, y, l, m){
+  const N = P.n; if (!N) return c.drawImage(P, sx, sy, sw, sh, x, y, l, m);
+  const W = P.ref || P.width, H = P.refH || P.height, voulu = l * E / sw * W; let k = 0; while (k < N.length - 1 && voulu <= N[k + 1].width * 1.02) k++;
+  const i = N[k], u = i.width / W, v = i.height / H; c.drawImage(i, sx * u, sy * v, sw * u, sh * v, x, y, l, m);
+}
 
 /* ---------- Textes ---------- */
 const FR = {
@@ -951,7 +979,7 @@ L.forEach((o, n) => {                                    // c : centre de l'él�
 
 $("#ros").innerHTML = `<defs><mask id="mk" maskUnits="userSpaceOnUse" x="0" y="0" width="390" height="652"><rect x="12" y="538" width="70" height="114" fill="#fff"/><path id="fil" d="${GEO.path}" fill="none" stroke="#fff" stroke-width="34" pathLength="1000"/></mask></defs>
   <image href="images/velin-boucle.webp" width="390" height="540"/><image id="loin" href="images/chapelet-eteint.webp" width="390" height="652"/><path id="halo"/>
-  <image href="images/chapelet-hd.webp" width="390" height="652" mask="url(#mk)"/><g id="ring"><ellipse/></g><path id="fleche"/>`;
+  <image href="images/chapelet-md.webp" width="390" height="652" mask="url(#mk)"/><g id="ring"><ellipse/></g><path id="fleche"/>`;
 const FLECHE = (() => {
   const q = [7, 8, 9, 10].map(n => { const o = L[n], t = o.an * Math.PI / 180; return [o.x + 23 * Math.sin(t), o.y - 23 * Math.cos(t)]; });
   const [a, b, c, d] = q, t = Math.atan2(d[1] - c[1], d[0] - c[0]), bec = u => `L${d[0] - 10 * Math.cos(t + u)} ${d[1] - 10 * Math.sin(t + u)}`;
@@ -1229,12 +1257,12 @@ const TEL = [
 ];
 const GLISSE = {0: 5, 7: 10, 9: 5, 10: 5, 11: 5, 12: 6};                                                       // de combien le tableau remonte pendant la lecture (en %, 21.8 par défaut) : moins quand le visage est tout en haut
 const QUEUE = [[-20, 480], [60, 480], [100, 492], [140, 508], [172, 523], [184, 529.5], [206, 529.5], [214, 540], [214, 700], [-20, 700]];      // contour de la queue : croix, grains et corde sous la médaille
-let sc = null, hs = 0, hr = 0, ht = 0;
+let sc = null, hs = 0, hr = 0, ht = 0, montreT = 0, enCoulisse = false;
 const ombre = f => { const c = document.createElement("canvas"), W = c.width = 72, H = c.height = 96, x = c.getContext("2d"), d = x.createImageData(W, H); for (let j = 0, p = 0; j < H; j++) for (let i = 0; i < W; i++, p += 4){ d.data[p] = 6; d.data[p + 1] = 16; d.data[p + 2] = 56; d.data[p + 3] = 255 * f((i + .5) / W * 2 - 1, (j + .5) / H * 2 - 1); } x.putImageData(d, 0, 0); return c; };
 const OMBRE = {grain: ombre((x, y) => .66 * (1 - lis(.46, 1, Math.hypot(x, y)))), corde: ombre((x, y) => .50 * (1 - lis(.18, 1, Math.abs(x))) * (1 - lis(.62, 1, Math.abs(y))))};
 /* même fondu que les bords des deux gros plans de la médaille (2,6 unités) : le chapelet s'efface dessous, le gros plan prend sa place */
 const TROU = [[112, 99], [164, 108]].map(([l, m]) => { const c = document.createElement("canvas"), W = c.width = l * 5, H = c.height = m * 5, x = c.getContext("2d"), d = x.createImageData(W, H), b = (i, n) => lis(0, 13, Math.min(i, n - 1 - i) + .5); for (let j = 0, p = 3; j < H; j++) for (let i = 0; i < W; i++, p += 4) d.data[p] = 255 * b(i, W) * b(j, H); x.putImageData(d, 0, 0); return c; });
-const IM = {}, VU = {}, charge = (n, f) => { if (VU[n] === f) return; VU[n] = f; const i = new Image(); i.decoding = "async"; i.src = f; i.decode().then(() => { if (VU[n] === f){ IM[n] = i; if (sc && !hr) peint(); } }, () => { delete VU[n]; }); };
+const IM = {}, VU = {}, charge = (n, f) => { if (VU[n] === f) return; VU[n] = f; prepare(f).then(i => { if (VU[n] !== f) return; if (!i) return void delete VU[n]; IM[n] = i; if (page === "histoire" && sc && !hr) peint(); }); };
 /* ---------- La page du samedi : 1482 x 2164 unités, et la place du texte au milieu ---------- */
 const PAGE = {l: 1482, h: 2164, x: 150, y: 242, tl: 904, th: 1342};
 const TEXTES = [$("#debut .recit"), ...PAS.map(p => p.querySelector(".recit")), $("#final .recit")];
@@ -1291,13 +1319,15 @@ function regle(e){
 }
 function peintTexte(e){
   let c = e.querySelector(".encre"); if (!c) e.append(c = Object.assign(document.createElement("canvas"), {className: "encre", ariaHidden: "true"}));
-  e.classList.remove("peint"); regle(e); const r = e.getBoundingClientRect(), m = 10; if (!r.width) return;
+  const cle = sc ? sc.cle : "calme" + e.clientWidth; if (e.dataset.encre === cle && e.classList.contains("peint")) return; e.classList.remove("peint"); regle(e); const r = e.getBoundingClientRect(), m = 10; if (!r.width) return; e.dataset.encre = cle;
   pose4(c, -m, -m, r.width + 2 * m, r.height + 2 * m); trace(e, c, {left: r.left - m, top: r.top - m, width: r.width + 2 * m, height: r.height + 2 * m}); e.classList.add("peint");
 }
 function encre(){
-  const t = ++tour; if (!plume.pret || page !== "histoire") return;
-  const s = sc ? etat(hs) : 0, L = TEXTES.map((e, n) => [e, Math.abs(n - s)]).sort((a, b) => a[1] - b[1]).map(e => e[0]);
-  const suite = () => { if (t !== tour || page !== "histoire" || !L.length) return; peintTexte(L.shift()); setTimeout(suite, 12); }; suite();
+  const t = ++tour, la = () => page === "histoire" || enCoulisse; if (!plume.pret || !la()) return;
+  const L = TEXTES.map((e, n) => [e, n]), loin = e => Math.abs(e[1] - (sc ? etat(hs) : 0));
+  const suite = () => {                                      // pendant un mouvement, on ne peint que le texte qui arrive ; les autres attendent le calme
+    if (t !== tour || !la()) return; if (!L.length){ if (enCoulisse) rentre(); return; } L.sort((a, b) => loin(a) - loin(b)); if (hr && loin(L[0]) > 1.6) return void setTimeout(suite, 140); peintTexte(L.shift()[0]); L.length > 11 ? suite() : oisif(suite);
+  }; suite();
 }
 document.fonts.ready.then(() => { if (page === "histoire") sc ? monteHist() : encre(); });
 /* le parchemin de la boucle, un ton plus bas la nuit */
@@ -1313,11 +1343,12 @@ function monteHist(){
     sc = null; PAS.forEach((p, n) => p.querySelector(".vue") || p.insertAdjacentHTML("afterbegin", `<img class="vue t" loading="lazy" src="images/tableau-${n}.webp" alt=""><p class="cap"><b>${TABLEAUX[n][0]}</b><br>${TABLEAUX[n][1]}</p>`)); encre(); return;
   }
   charge("tout", "images/chapelet-hd.webp"); charge("velin", "images/velin-boucle.webp"); charge("brin", "images/brin.webp"); charge("croix", "images/croix-hd.webp");
+  const cle = [$("#scene").clientWidth, $("#scene").clientHeight, devicePixelRatio, plume.pret, document.fonts ? document.fonts.status : ""] + ""; if (sc && sc.cle === cle){ hs = cibleH(); hv = 0; peint(); encre(); if (page === "histoire") attend(); return; }
   const F = $("#fonds"); if (!F.firstChild) for (let n = 0; n <= NP; n++) F.append(Object.assign(new Image(), {decoding: "async", alt: ""}));
   const ici = sc && page === "histoire" ? scrollY / sc.pas : -1, w = $("#scene").clientWidth, h = $("#scene").clientHeight, large = w >= 560 && w / h > 1.3, f = Math.min(w / 390, (h - 76) / 652, 1.35);
   const R = large ? Math.min(100, h * .105) : Math.min(84, w * .172, h * .094), Z = R / (14.6 * BR.k), D = Math.min(devicePixelRatio || 1, 3, Math.sqrt(6e6 / (w * h)));
   const bord = 12.4 * Z + 20, bx = large ? Math.min(w * .5, Math.max(w * .42, 370 + bord)) : w * .25, g = large ? Math.max(36, bx - bord - Math.max(470, w * .28)) : 0;      // bord : demi-largeur de la médaille, plus une marge
-  sc = {w, h, large, f, Z, D, R, ox: (w - 390 * f) / 2, oy: 66 + (h - 72 - 652 * f) / 2, ax: large ? bx : w / 2, ay: large ? h * .52 : (64 + h * .452) / 2, bx, pas: h * .72};
+  sc = {cle, w, h, large, f, Z, D, R, ox: (w - 390 * f) / 2, oy: 66 + (h - 72 - 652 * f) / 2, ax: large ? bx : w / 2, ay: large ? h * .52 : (64 + h * .452) / 2, bx, pas: h * .72};
   const S = $("#scene"); S.classList.toggle("cote", large); for (const [n, v] of [["--fil", bx], ["--g", g], ["--l", bx - bord - g]]) S.style.setProperty(n, v + "px");
   charge("med", large ? "images/medaille-large.webp" : "images/medaille-hd.webp");
   [...F.children].forEach((m, n) => {
@@ -1328,9 +1359,9 @@ function monteHist(){
   $("#rail").style.height = h + ARRETS[FIN] * sc.pas + "px";
   for (const e of document.querySelectorAll(".plein")) Object.assign(e.style, {left: sc.ox + 195 * f + "px", top: sc.oy + 246 * f + "px", width: 262 * f + "px", fontSize: 17 * f + "px"});
   if (ici > 0) scrollTo(0, ici * sc.pas);                                                  // écran tourné ou redimensionné : on reste à la même époque
-  hs = cibleH(); hv = 0; miseEnPage(); peint(); encre(); attend();
+  hs = cibleH(); hv = 0; miseEnPage(); peint(); encre(); if (page === "histoire") attend();
 }
-const cibleH = () => Math.max(0, Math.min(ARRETS[FIN], scrollY / sc.pas));
+const cibleH = () => page === "histoire" ? Math.max(0, Math.min(ARRETS[FIN], scrollY / sc.pas)) : 0;
 /* position 0 à FIN : un entier à chaque arrêt */
 const etat = p => { let j = 0; while (j < FIN - 1 && p >= ARRETS[j + 1]) j++; return j + (p - ARRETS[j]) / (ARRETS[j + 1] - ARRETS[j]); };
 function peint(){
@@ -1340,9 +1371,9 @@ function peint(){
   if (s < 1){ z = f * Math.pow(Z / f, s); tx = mel(ox + 195 * f, ax, s) - (MED[0] + DX) * z; ty = mel(oy + MED[1] * f, ay, s) - (MED[1] + DY) * z; dx = DX; dy = DY; tout = 1; queue = 1 - lis(.34, .62, s); gros = lis(.36, .60, s); brin = lis(.66, .90, s); bas = lis(.25, .85, s); }
   else if (s <= FIN - 1){ const n = Math.min(NP - 1, Math.floor(s - 1)), t = s - 1 - n; tx = mel(ax - (MED[0] + DX - X12) * Z, bx, Math.min(1, s - 1)) - X12 * z; ty = ay - mel(YG[n], YG[n + 1], t) * z; if (!n){ dx = DX; dy = DY; tout = 1; } }
   else { const e = s - FIN + 1; gros = 0; z = Z * Math.pow(f / Z, e); tx = mel(bx, ox + X12 * f, e) - X12 * z; ty = mel(ay, oy + Y12 * f, e) - Y12 * z; tout = queue = lis(.06, .26, e); haut = 1 - lis(.02, .20, e); brin = 1 - lis(.36, .62, e); bas = 1 - lis(.05, .6, e); }
-  const pose = (i, x, y, l, m, ...q) => { if (i && ty + (y + m) * z > -9 && ty + y * z < h + 9) c.drawImage(i, ...q, tx + x * z, ty + y * z, l * z, m * z); };
-  const {width: L, height: H} = c.canvas; c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = "source-over"; c.clearRect(0, 0, L, H);      // tout effacer, dernière rangée de pixels comprise
-  c.setTransform(L / w, 0, 0, H / h, 0, 0); c.imageSmoothingQuality = "high";
+  const {width: L, height: H} = c.canvas, E = L / w;
+  const pose = (i, x, y, l, m, ...q) => { if (i && ty + (y + m) * z > -9 && ty + y * z < h + 9) tire(c, i, E, ...(q.length ? q : [0, 0, i.width, i.height]), tx + x * z, ty + y * z, l * z, m * z); }; c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = "source-over"; c.clearRect(0, 0, L, H);      // tout effacer, dernière rangée de pixels comprise
+  c.setTransform(L / w, 0, 0, H / h, 0, 0); c.imageSmoothingQuality = "low";
   /* le chapelet vu de loin, en deux parties : la boucle reste, la queue s'efface pour laisser la place au brin */
   const partie = (queue, a) => { if (!a) return; c.save(); c.beginPath(); if (!queue) c.rect(-9, -9, w + 18, h + 18); QUEUE.forEach(([x, y], i) => c[i ? "lineTo" : "moveTo"](tx + (x + dx) * z, ty + (y + dy) * z)); c.closePath(); c.clip("evenodd"); c.globalAlpha = a; pose(IM.tout, dx, dy, 390, 652); c.restore(); };
   partie(false, tout);
@@ -1369,13 +1400,13 @@ function peint(){
   /* textes et images de fond */
   PAS.forEach((p, i) => { const d = i + 1 - s, o = 1 - lis(.1, .46, Math.abs(d)); p.style.opacity = o; p.style.visibility = o ? "visible" : "hidden"; p.style.transform = `translateY(${d * 70}px)`; });
   const pr = s < 1 ? lis(0, .56, s) : s > FIN - 1 ? 1 - lis(FIN - .56, FIN, s) : 1, V = $("#ecrin").style;      // la page glisse sous le chapelet : par la gauche sur ordinateur, par le bas sur téléphone
-  V.visibility = la ? "visible" : "hidden"; V.transform = la === 1 ? "none" : large ? `translateX(${(la - 1) * (sc.bx + 20)}px)` : `translateY(${(1 - la) * (h - sc.haut + 24)}px)`;
+  V.visibility = la || montreT ? "visible" : "hidden"; V.opacity = la ? 1 : .002; V.transform = la === 1 || montreT && !la ? "none" : large ? `translateX(${(la - 1) * (sc.bx + 20)}px)` : `translateY(${(1 - la) * (h - sc.haut + 24)}px)`;
   for (const [q, u] of [["#cg", large ? -1 : 1], ["#cd", 1]]){ const e = $(q).style; e.visibility = pr < 1 ? "visible" : "hidden"; e.opacity = 1 - pr; e.transform = `translate(${u * pr * 34}%,${q === "#cd" ? pr * 22 : large ? 0 : -pr * 22}%) scale(${1 + pr * .4})`; }
   let leg = -1, vue = 0;
   [...$("#fonds").children].forEach((m, i) => {                                            // 0 : la médaille, 1 à 12 : les époques
     const d = i + 1 - s, o = 1 - lis(.14, .86, Math.abs(d)), f = "images/" + "tableau-" + i + ((i === 10 || i === 12) && !large ? "t" : "") + ".webp";
     if (Math.abs(d) < 2.6 && m.dataset.f !== f) m.src = m.dataset.f = f;
-    m.style.visibility = o ? "visible" : "hidden"; if (!o) return;
+    const voisin9 = Math.abs(d) < 1.7; m.style.visibility = voisin9 ? "visible" : "hidden"; if (!o){ if (voisin9) m.style.opacity = .002; return; }
     m.style.opacity = i || large ? o : o * .8; if (large) m.style.height = i > 8 && i < 12 ? "106%" : ""; if (o > vue){ vue = o; leg = i; }
     m.style.transform = large ? `translateY(${-(GLISSE[i] || 21.8) * Math.max(0, Math.min(1, hs - ARRETS[i + 1] + .5))}%)` : `translateY(${d * 3}%) scale(${1.06 - .03 * Math.abs(d)})`;      // sur ordinateur, le tableau glisse pendant la lecture
   });
@@ -1433,9 +1464,8 @@ function amorti(x, c, v, tau, vmax, dt){
 }
 const doux = t => (t = Math.max(0, Math.min(1, t)), .35 * t + .65 * t * t * (3 - 2 * t));
 const vole = T => { const t = Math.max(0, Math.min(1, (T - .1) / .8)); return .5 - .5 * Math.cos(Math.PI * t); };      // le vol de la flamme : départ et arrivée en douceur
-const IB = {}, NUIT = "12 23 62";
+const NUIT = "12 23 62", chargeB = f => pot("images/" + f + ".webp");
 let vb = null, bs = 0, bv = 0, br = 0, bt = 0, allume = 0, saut = null, tenu = 0, bougeB = 0, sensB = 1, dernY = 0, attente = 0, BOIS = null, versB = 0, versBt = 0, penche = 0, dernX = null;
-function chargeB(f){ const i = IB[f]; if (i) return i.ok ? i : null; const n = IB[f] = new Image(); n.decoding = "async"; n.src = "images/" + f + ".webp"; n.decode().then(() => { n.ok = 1; if (vb && !br) reveil(); }, () => { delete IB[f]; }); return null; }
 const prete = n => { const q = SCENES[n]; return (q.k ? ["chapelet-hd", "chapelet-ombre", "table", "brin", "croix-hd"] : [q.f, q.vol && q.vol[0], n === 6 && GROS, "flammes"]).filter(Boolean).map(chargeB).every(Boolean); };
 const reveil = () => { if (!br && vb){ bt = performance.now(); br = requestAnimationFrame(suitB); } };
 function monteBien(){
@@ -1475,7 +1505,7 @@ const degrade = (g, L) => { for (const [p, a] of L) g.addColorStop(p, `rgb(${NUI
 /* du chapelet entier (e = 0) à un seul grain (e = 1), comme dans Histoire */
 function oeil(n, e){ const A = rosaire(n), G = grainVu(), Z = G.r / (14.6 * BR.k), z = A.f * Math.pow(Z / A.f, e); return {z, k: z / A.f, tx: mel(A.x + X12 * A.f, G.x, e) - X12 * z, ty: mel(A.y + Y12 * A.f, G.y, e) - Y12 * z}; }
 function plongee(c, O, e, a){
-  const k = BR.k, q = BR.q, {z, tx, ty} = O, pose = (i, x, y, l, m, ...s) => { if (i) c.drawImage(i, ...s, tx + x * z, ty + y * z, l * z, m * z); }, tout = 1 - lis(.74, .94, e), brin = lis(.38, .64, e), haut = lis(.8, .98, e);
+  const k = BR.k, q = BR.q, {z, tx, ty} = O, pose = (i, x, y, l, m, ...s) => { if (i) tire(c, i, vb.E, ...(s.length ? s : [0, 0, i.width, i.height]), tx + x * z, ty + y * z, l * z, m * z); }, tout = 1 - lis(.74, .94, e), brin = lis(.38, .64, e), haut = lis(.8, .98, e);
   if (tout){ c.globalAlpha = tout * a; pose(chargeB("chapelet-ombre"), 6, 9, 390, 652); pose(chargeB("chapelet-hd"), 0, 0, 390, 652); }
   const B = brin && chargeB("brin"); if (B){
     const T = [NP - 2, NP - 1, NP]; c.globalAlpha = brin * a; pose(chargeB("croix-hd"), -3, 277.625, 50, 72);
@@ -1487,11 +1517,11 @@ function plongee(c, O, e, a){
 }
 /* la table : une matière peinte par La Tour, en miroir pour se répéter sans couture. Deux échelles fondues : on peut plonger dedans sans fin */
 function bois(c){
-  const I = chargeB("table"); if (I && !BOIS){ const n = 900, k = Object.assign(document.createElement("canvas"), {width: 2 * n, height: 2 * n}), x = k.getContext("2d"); for (const [a, b] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]){ x.setTransform(a, 0, 0, b, a < 0 ? 2 * n : 0, b < 0 ? 2 * n : 0); x.drawImage(I, 0, 0, n, n, 0, 0, n, n); } BOIS = c.createPattern(k, "repeat"); } return BOIS;
+  const I = chargeB("table"); if (I && !BOIS){ const n = 900, k = Object.assign(document.createElement("canvas"), {width: 2 * n, height: 2 * n}), x = k.getContext("2d"); for (const [a, b] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]){ x.setTransform(a, 0, 0, b, a < 0 ? 2 * n : 0, b < 0 ? 2 * n : 0); x.drawImage(I, 0, 0, n, n, 0, 0, n, n); } BOIS = pyramide(k).n.slice(0, 3).map(t => c.createPattern(t, "repeat")); } return BOIS;
 }
 function nappe(c, X, L, M, ax, ay, z){
   if (!bois(c)) return; const o = Math.log2(z), f = o - Math.floor(o + 1e-9), b = .56 * 2 ** f;
-  for (const [s, a] of [[b, 1], [b / 2, lis(0, 1, f)]]) if (a > .003){ c.save(); c.beginPath(); c.rect(X, 0, L, M); c.clip(); c.globalAlpha = a; c.translate(ax, ay); c.scale(s, s); c.fillStyle = BOIS; c.fillRect((X - ax) / s, -ay / s, L / s, M / s); c.restore(); }
+  for (const [s, a] of [[b, 1], [b / 2, lis(0, 1, f)]]) if (a > .003){ c.save(); c.beginPath(); c.rect(X, 0, L, M); c.clip(); c.globalAlpha = a; let k = 0; while (k < 2 && s * vb.E * 2 ** k <= .51) k++; const t = s * 2 ** k; c.translate(ax, ay); c.scale(t, t); c.fillStyle = BOIS[k]; c.fillRect((X - ax) / t, -ay / t, L / t, M / t); c.restore(); }
 }
 /* le chapelet posé, éclairé à la bougie. q : 0 en pleine lumière, 1 à la bougie ; ros : le chapelet apparaît ; entre : ce qui passe entre la table et lui */
 function table(c, n, e, q, ros, entre){
@@ -1501,12 +1531,12 @@ function table(c, n, e, q, ros, entre){
   g.addColorStop(0, k(255, 236, 196)); g.addColorStop(.2, k(246, 206, 156)); g.addColorStop(.48, k(170, 118, 84)); g.addColorStop(.76, k(82, 52, 46)); g.addColorStop(1, k(34, 24, 36));
   c.globalCompositeOperation = "multiply"; c.fillStyle = g; c.fillRect(Z[0], 0, Z[1], Z[2]); c.globalCompositeOperation = "source-over"; return {X, L, M, T: 0, table: 1};
 }
-const cellule = (c, r, q, k) => { const V = chargeB(q.vol[0]); if (V) c.drawImage(V, k * V.naturalWidth / 2, 0, V.naturalWidth / 2, V.naturalHeight, r.x + q.vol[1] * r.s, r.y + q.vol[2] * r.s, q.vol[3] * r.s, q.vol[4] * r.s); };
+const cellule = (c, r, q, k) => { const V = chargeB(q.vol[0]); if (V) tire(c, V, vb.E, k * V.width / 2, 0, V.width / 2, V.height, r.x + q.vol[1] * r.s, r.y + q.vol[2] * r.s, q.vol[3] * r.s, q.vol[4] * r.s); };
 /* un tableau ; sans : 1 quand sa flamme est partie ; gros : le miroir en gros plan, plus net */
 function peinture(c, n, m, z, sans, gros){
   const q = SCENES[n], f = flammeDe(n, m), s = m.s * z, r = {x: f.x + (m.x - f.x) * z, y: f.y + (m.y - f.y) * z, s}, I = chargeB(q.f); if (!I) return r;
-  c.save(); c.beginPath(); c.rect(m.X, m.T, m.L, m.M - m.T); c.clip(); c.drawImage(I, r.x, r.y, m.W * s, m.H * s);
-  if (gros && chargeB(GROS)){ c.globalAlpha = gros; c.drawImage(IB[GROS], r.x + .5 * m.W * s, r.y + .2 * m.H * s, .5 * m.W * s, .46 * m.H * s); }
+  c.save(); c.beginPath(); c.rect(m.X, m.T, m.L, m.M - m.T); c.clip(); tire(c, I, vb.E, 0, 0, I.width, I.height, r.x, r.y, m.W * s, m.H * s);
+  const J = gros && chargeB(GROS); if (J){ c.globalAlpha = gros; tire(c, J, vb.E, 0, 0, J.width, J.height, r.x + .5 * m.W * s, r.y + .2 * m.H * s, .5 * m.W * s, .46 * m.H * s); }
   if (sans && q.vol){ c.globalAlpha = sans; cellule(c, r, q, 0); }
   c.restore(); return r;
 }
@@ -1526,11 +1556,11 @@ function inonde(c, x, y, k, o){
 }
 /* la flamme en vol : elle passe de la couleur d'un tableau à celle du suivant, se penche en avançant, et danse */
 const FLA = Object.assign(document.createElement("canvas"), {width: 280, height: 560}), LUEURS = [[255, 186, 96], [255, 190, 122], [255, 204, 120], [255, 220, 178], [255, 190, 104]];
-function flammeC(c, F, o){
+function flammeC(c, F, o, meme){                            // meme : la même flamme que juste avant, posée ailleurs
   const I = chargeB("flammes"); if (!I) return; const x = FLA.getContext("2d"), t = performance.now() / 1000, v = F.vie, p = penche * v + v * (10 * Math.sin(t * 4.3) + 6 * Math.sin(t * 9.1 + 1)), H = F.t * (1 + v * (.03 * Math.sin(t * 5.7 + 2) + .02 * Math.sin(t * 12.3))) * 544 / 528, W = F.t * F.g / 528 * 280;
-  x.clearRect(0, 0, 280, 560);
-  for (let y = 0; y < 528; y += 6){ const r = 1 - y / 528, d = 80 + p * r * r + v * 4 * Math.sin(t * 10 + r * 9) * r; x.globalAlpha = F.i === F.j ? 1 : 1 - lis(.6, 1, F.m); x.drawImage(I, F.i * 120, y, 120, 6, d, y + 16, 120, 6); if (F.i !== F.j){ x.globalAlpha = lis(0, .6, F.m); x.drawImage(I, F.j * 120, y, 120, 6, d, y + 16, 120, 6); } }
-  c.globalAlpha = o; c.drawImage(FLA, 0, 0, 280, 544, F.x - W / 2, F.y - H, W, H); c.globalAlpha = 1;
+  if (!meme) x.clearRect(0, 0, 280, 560);
+  if (!meme) for (let y = 0; y < 528; y += 6){ const r = 1 - y / 528, d = 80 + p * r * r + v * 4 * Math.sin(t * 10 + r * 9) * r; x.globalAlpha = F.i === F.j ? 1 : 1 - lis(.6, 1, F.m); x.drawImage(I, F.i * 120, y, 120, 6, d, y + 16, 120, 6); if (F.i !== F.j){ x.globalAlpha = lis(0, .6, F.m); x.drawImage(I, F.j * 120, y, 120, 6, d, y + 16, 120, 6); } }
+  c.globalAlpha = o; c.imageSmoothingQuality = "high"; c.drawImage(FLA, 0, 0, 280, 544, F.x - W / 2, F.y - H, W, H); c.imageSmoothingQuality = "low"; c.globalAlpha = 1;
 }
 let AMBRE = null;
 function ambre(){                                                                          // l'air s'ambre autour de la flamme, comme dans les tableaux ; un grain très fin évite les cercles dans le noir
@@ -1558,7 +1588,8 @@ function peintB(neuf, vite){
     if (dernX !== null) penche = mel(penche, Math.max(-40, Math.min(40, (dernX - F.x) * 5.5)), .12); dernX = F.x;
     o = (SCENES[A].vol ? lis(.04, .15, T) : lis(.15, .32, T)) * (1 - (SCENES[B].vol ? lis(.85, .96, T) : lis(.72, .86, T)));
   }
-  c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = "source-over"; c.globalAlpha = 1; c.clearRect(0, 0, C.width, C.height); c.setTransform(C.width / w, 0, 0, C.height / h, 0, 0); c.imageSmoothingQuality = "high";
+  c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = "source-over"; c.globalAlpha = 1; c.clearRect(0, 0, C.width, C.height); c.setTransform(C.width / w, 0, 0, C.height / h, 0, 0); c.imageSmoothingQuality = "low"; vb.E = C.width / w;
+  if (PAUME && vb.fen !== p){ vb.fen = p; const g = new Set(RESTE); SCENES.forEach((q, n) => { if (Math.abs(n - p) < 3 && q.f) for (const f of [q.f, q.vol && q.vol[0], n === 6 && GROS]) if (f) g.add("images/" + f + ".webp"); }); for (const f of Object.keys(POT)) if (/(veillee|volee)-/.test(f) && !g.has(f)) jette(f); }      // sur téléphone, on ne garde que les tableaux voisins
   const a = lis(0, .22, L), ici = F || flammeDe(p); let m, r;
   if (a > 0){
     if (aube){                                                                              // la lumière monte, remplit tout, et le chapelet apparaît
@@ -1570,7 +1601,7 @@ function peintB(neuf, vite){
     else { m = cadre(p); r = peinture(c, p, m, 1 + .05 * d, SCENES[p].vol ? lis(.07, .19, d) : 0, p === 6 ? 1 : 0); bordsB(c, m, 1); }
     if (a < 1){ c.globalCompositeOperation = "destination-out"; c.globalAlpha = 1 - a; c.fillStyle = "#000"; c.fillRect(0, 0, w, h); c.globalCompositeOperation = "source-over"; c.globalAlpha = 1; }
   }
-  if (o > .002){ halo(c, F, o * lis(.03, .32, bout)); const z = Math.sin(Math.PI * F.m); if (z > .05){ const a = flammeDe(A), b = flammeDe(B); for (let k = 5; k; k--){ const e = Math.max(0, F.m - k * .011); flammeC(c, {...F, x: mel(a.x, b.x, e), y: mel(a.y, b.y, e) - Math.sin(Math.PI * e) * h * .05, t: F.t * (1 - k * .035)}, o * z * .10 * (6 - k) / 5); } } flammeC(c, F, o); }
+  if (o > .002){ halo(c, F, o * lis(.03, .32, bout)); const z = Math.sin(Math.PI * F.m); if (z > .05){ const a = flammeDe(A), b = flammeDe(B); for (let k = 5; k; k--){ const e = Math.max(0, F.m - k * .011); flammeC(c, {...F, x: mel(a.x, b.x, e), y: mel(a.y, b.y, e) - Math.sin(Math.PI * e) * h * .05, t: F.t * (1 - k * .035)}, o * z * .10 * (6 - k) / 5, k < 5); } } flammeC(c, F, o, z > .05); }
   if (r && o > .002 && q.vol){ c.save(); c.beginPath(); c.rect(m.X, m.T, m.L, m.M - m.T); c.clip(); c.globalAlpha = a; cellule(c, r, q, 1); c.restore(); }      // la main repasse devant
   if (L < 1){ const y = ici.y - ici.t * .45, r0 = Math.max(110, ici.t * 2.3), R = r0 * Math.pow(3.8 * Math.hypot(w, h) / r0, Math.pow(L, 1.2)); c.fillStyle = degrade(c.createRadialGradient(ici.x, y, 0, ici.x, y, R), [[0, 0], [.26, 0], [.5, .30], [.74, .76], [1, 1]]); c.fillRect(0, 0, w, h); }
   /* textes, grains et petits effets */
@@ -1690,6 +1721,7 @@ const LEON = [
 $("#lettres").innerHTML = LEON.map(l => `<div><dt>${l[0]}</dt><dd><b lang="la">${l[1]}</b></dd><dd class="just">${typo("« " + l[3] + " »")} <a href="https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_${l[2]}.html">Lire la lettre, en anglais</a></dd></div>`).join("");
 $("#fildix").insertAdjacentHTML("beforeend", MOTS.slice(1).map((m, n) => `<button style="left:${.75 + 9.85 * n}%" aria-label="Grain ${n + 1} : ${m.querySelector("h3").textContent}"></button>`).join(""));
 $("#fildix").onclick = e => { const n = [...document.querySelectorAll("#fildix button")].indexOf(e.target.closest("button")); if (n >= 0 && vb) vaB(n + 1); };
+$("#fildix").addEventListener("focusin", e => { const n = [...document.querySelectorAll("#fildix button")].indexOf(e.target); if (vb && n >= 0 && e.target.matches(":focus-visible")) vaB(n + 1); });
 $("#mots").addEventListener("focusin", e => { const n = MOTS.indexOf(e.target.closest(".mot")); if (vb && n >= 0 && e.target.matches(":focus-visible") && Math.abs(PB.etat(Math.min(PB.fin, scrollY / vb.pas)) - n) > .3) vaB(n); });
 /* Du bienfait à la prière : la bonne série, au début ou à la bonne dizaine */
 $("#bien").addEventListener("click", e => {
@@ -1704,7 +1736,7 @@ const Maj = t => t[0].toUpperCase() + t.slice(1), meme = (a, b) => a.toDateStrin
 const dateFr = d => `${JOURS[d.getDay()]} ${d.getDate() === 1 ? "1er" : d.getDate()} ${MOIS[d.getMonth()]}`;
 /* la boucle du vrai chapelet, de la médaille à la médaille, dans le sens des aiguilles d'une montre (le fil vient de la prière) */
 const TOUR = FIL.slice(FIL.findIndex(q => q[0] === 195 && q[1] === 510.9)).reverse(), GR = [0, 3, 9, 6, 2, 5, 11, 4, 7, 8, 1, 10];
-const IC = {}, imageC = f => { const i = IC[f]; if (i) return i.ok ? i : null; const n = IC[f] = new Image(); n.decoding = "async"; n.src = "images/" + f + ".webp"; n.decode().then(() => { n.ok = 1; if (page === "calendrier" && ro){ animeC(); if (glisse) peintS(); LIVRE.reveille(); } }, () => { delete IC[f]; }); return null; };
+const imageC = f => pot("images/" + f + ".webp");
 /* cadrage de chaque mois dans la boucle : agrandissement, décalage, remontée */
 const CADRE = {2: [1.36, .5, 104], 3: [1, 0, -20], 4: [1, 0, -12], 6: [1, 0, -28], 7: [1, 0, -8], 9: [1, 0, -14], 11: [1, 0, -16], 12: [1, 0, 30, 1]};
 let ro = null, posC = -1, rafC = 0, avC = 0, fondu = 1, sombre = null, moisVu = 0;
@@ -1719,15 +1751,15 @@ function monteCal(){
   const c = $("#perles"); c.width = Math.ceil(W * D); c.height = Math.ceil(H * D);
   ro = {W, H, P, T, L: T[T.length - 1], D, duo, marge: 27 * Math.sqrt(fx * fy) + 4, f: Math.sqrt(fx * fy), bas: [W / 2, haut + 491.5 * fy], haut};
   $("#anneau").setAttribute("viewBox", `0 0 ${W} ${H}`); const M = $("#mois"), corps = Math.min(90, 47 * fx); M.style.fontSize = corps + "px"; M.style.width = 280 * fx + (duo ? -28 : 16) + "px"; M.style.top = haut + 492 * fy * .165 - corps * .88 + "px";
-  duo ? $("#aller").after($("#mauj")) : R.append($("#mauj"));
+  duo ? $("#quand").after($("#mauj")) : R.append($("#mauj"));
   $("#bas").style.setProperty("--c1", W + "px");      // le bas de la page reprend la colonne du mois
-  calendrier(); LIVRE.monte();
+  calendrier(); scenesY(); monteFetes(); LIVRE.monte();
 }
 function surTour(u){ const {P, T, L} = ro; u = Math.max(0, Math.min(L, u)); let a = 0, b = T.length - 1; while (b - a > 1){ const m = a + b >> 1; T[m] <= u ? a = m : b = m; } const k = (u - T[a]) / (T[b] - T[a] || 1); return [mel(P[a][0], P[b][0], k), mel(P[a][1], P[b][1], k)]; }
 function grainJour(n){ const nb = nbJours(mois), p = (ro.L - 2 * ro.marge) / nb, u = ro.marge + (n + .5) * p, a = surTour(u - p * .4), b = surTour(u + p * .4), [x, y] = surTour(u); return {x, y, p, a: Math.atan2(b[1] - a[1], b[0] - a[0])}; }
 /* la lumière vient d'en haut à gauche, comme sur les photos : on choisit le sens du grain qui la garde de ce côté */
 const sens = a => { const f = a - Math.PI / 2; return -Math.cos(f) - Math.sin(f) < 0 ? f : f + Math.PI; };
-const poseC = (c, i, sx, sy, sw, sh, x, y, a, k, al = 1) => { if (al <= 0) return; c.save(); c.translate(x, y); c.rotate(a); c.globalAlpha *= al; c.drawImage(i, sx, sy, sw, sh, -sw * k / 2, -sh * k / 2, sw * k, sh * k); c.restore(); };
+const poseC = (c, i, sx, sy, sw, sh, x, y, a, k, al = 1) => { if (al <= 0) return; c.save(); c.translate(x, y); c.rotate(a); c.globalAlpha *= al; tire(c, i, ro.D, sx, sy, sw, sh, -sw * k / 2, -sh * k / 2, sw * k, sh * k); c.restore(); };
 /* dessine un morceau du fil : allumé (l = 1) ou éteint (l = 0) */
 function morceaux(c, B, X, nb, l){
   const {f, marge, L} = ro, q = BR.q, p = (L - 2 * marge) / nb, e = .84 * p / 565, src = l ? B : sombre;
@@ -1761,7 +1793,7 @@ function decor(){
   }
   c.lineJoin = "round"; c.strokeStyle = "rgb(8 18 60/.05)"; tour(); for (let l = 44; l > 8; l -= 4){ c.lineWidth = l * f; c.stroke(); }
   c.restore(); if (!B || !X) return;
-  if (!sombre){ sombre = document.createElement("canvas"); sombre.width = B.width; sombre.height = B.height; const o = sombre.getContext("2d"); o.drawImage(B, 0, 0); o.globalCompositeOperation = "source-atop"; o.fillStyle = "rgb(13 28 84/.44)"; o.fillRect(0, 0, B.width, B.height); }
+  if (!sombre){ const b = B.n[1], k = vierge(b.width, b.height), o = k.getContext("2d"); o.drawImage(b, 0, 0); o.globalCompositeOperation = "source-atop"; o.fillStyle = "rgb(13 28 84/.44)"; o.fillRect(0, 0, k.width, k.height); sombre = pyramide(k); sombre.ref = B.width; sombre.refH = B.height; }
   for (let n = 0; n < nb; n++){ const o = grainJour(n); poseC(c, OMBRE.grain, 0, 0, 72, 96, o.x + 1.5 * f, o.y + 3 * f, sens(o.a), o.p * 1.32 / 96, .8); }
   morceaux(c, B, X, nb, 0);
 }
@@ -1771,7 +1803,7 @@ function peintC(){
   c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, C.width, C.height);
   if (t < 1){ c.globalAlpha = 1 - t; c.drawImage(VUE, 0, 0); c.globalCompositeOperation = "lighter"; } c.globalAlpha = t; c.drawImage(DECOR, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = "source-over";
   VUE.pret = 1; if (!B || !X){ E.style.opacity = 0; return; }
-  c.scale(C.width / W, C.height / H); c.imageSmoothingQuality = "high"; morceaux(c, B, X, nb, 1); poseC(c, X, 320, 0, 320, 440, bas[0], bas[1] + 2 * f, 0, 46 * f / 367);
+  c.scale(C.width / W, C.height / H); c.imageSmoothingQuality = "low"; morceaux(c, B, X, nb, 1); poseC(c, X, 320, 0, 320, 440, bas[0], bas[1] + 2 * f, 0, 46 * f / 367);
   const p = (L - 2 * marge) / nb, u = marge + (posC + .5) * p, a = surTour(u - p * .4), b = surTour(u + p * .4), [x, y] = surTour(u); E.style.opacity = posC > -.6 ? 1 : 0;
   E.setAttribute("rx", p * .56); E.setAttribute("ry", p * .47); E.setAttribute("transform", `translate(${x} ${y}) rotate(${Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI})`);
 }
@@ -1786,6 +1818,13 @@ function pasC(t){
 const butC = () => choisi.getDate() - 1;
 const SUJET = {joyeux: "la naissance et l'enfance de Jésus", lumineux: "la vie de Jésus au milieu des hommes", douloureux: "la Passion de Jésus, jusqu'à la croix", glorieux: "la Résurrection et l'entrée au Ciel"};
 const MYST = {joyeux: "j", lumineux: "l", douloureux: "d", glorieux: "g"};
+/* chaque scène en une phrase, la plus courte possible */
+const COURT = {
+  joyeux: ["Un ange demande à Marie d'être la mère de Jésus. Elle dit oui.", "Enceinte, Marie part aider sa cousine Élisabeth.", "Jésus naît, couché dans une mangeoire. Les bergers accourent.", "Dans ce bébé, le vieux Syméon reconnaît le Sauveur.", "Il a douze ans. On le cherche trois jours : il était au Temple."],
+  lumineux: ["Dans le Jourdain, une voix du ciel dit : « C'est mon Fils. »", "Le vin manque à la noce. Jésus change l'eau en vin.", "Il parcourt la Galilée et appelle à changer de vie.", "Sur la montagne, son visage brille comme le soleil.", "À son dernier repas, il donne son corps et son sang."],
+  douloureux: ["La nuit, au jardin des Oliviers, il a peur. Et il accepte.", "Pilate le fait fouetter par ses soldats.", "On se moque de lui, on lui met des épines sur la tête.", "Il porte sa croix. Un passant, Simon, doit l'aider.", "Il pardonne, et il meurt. Marie est là, debout."],
+  glorieux: ["Le troisième jour, le tombeau est vide.", "Quarante jours après Pâques, il monte au ciel.", "L'Esprit descend sur les Apôtres, comme des langues de feu.", "Marie est élevée au ciel, corps et âme.", "Auprès de son Fils, Marie est couronnée Reine."]
+};
 let montre = "";
 function calendrier(){
   if (!ro) return monteCal();
@@ -1803,28 +1842,28 @@ function calendrier(){
   const auj = meme(choisi, now);
   $("#quand").innerHTML = `<span>${Maj(dateFr(choisi)).replace("1er", "1<sup>er</sup>")}${choisi.getFullYear() === now.getFullYear() ? "" : " " + choisi.getFullYear()}</span>${q.fete ? ` <b>${typo(q.fete)}</b>` : ""}`; $("#mauj").hidden = auj;
   $("#jour h2").textContent = "Mystères " + q.set;
-  $("#raison").innerHTML = typo((FETE[q.fete] ? FETE[q.fete] + " " : "") + (q.set !== q.sem ? `Pour cette fête, on peut méditer ${SUJET[q.set]}, à la place des mystères ${q.sem} du ${JOURS[choisi.getDay()]}.` : `Le ${JOURS[choisi.getDay()]}, on médite ${SUJET[q.set]}, en cinq scènes.`));
-  if (montre !== q.set){ montre = q.set; const s = $("#scenes"); s.innerHTML = M[q.set].slice(1).map((x, n) => `<li><button data-d="${n}"><span class="vitrail"><img src="images/scene-${MYST[q.set]}${n + 1}.webp" alt="" loading="lazy" decoding="async"></span><b><i>${n + 1}</i>${typo(x[1])}</b><small>${typo(x[3])}</small></button></li>`).join(""); s.scrollLeft = 0; s.dispatchEvent(new Event("scroll")); s.classList.remove("change"); void s.offsetWidth; s.classList.add("change"); }
+  $("#sujet").textContent = typo(SUJET[q.set]); $("#raison").innerHTML = typo(FETE[q.fete] || "");      // une fête s'explique en une phrase ; un jour ordinaire n'en a pas besoin
+  if (montre !== q.set){ montre = q.set; const s = $("#scenes"); s.innerHTML = M[q.set].slice(1).map((x, n) => `<li style="--i:${n}"><button data-d="${n}"><span class="vitrail"><img src="images/scene-${MYST[q.set]}${n + 1}.webp" alt="" loading="lazy" decoding="async"></span><b><i>${n + 1}</i>${typo(x[1])}</b><small>${typo(COURT[q.set][n])}</small></button></li>`).join(""); s.scrollLeft = 0; s.dispatchEvent(new Event("scroll")); s.classList.remove("change"); void s.offsetWidth; s.classList.add("change"); LUEUR.unobserve(s); if (s.getBoundingClientRect().top > innerHeight * .5 && !calme.matches) s.classList.add("nuit"); LUEUR.observe(s); }
   const F = Object.keys(f).map(Number).filter(k => (k / 100 | 0) === m).sort((a, b) => a - b), U = $("#fetes ul"); $("#fetes").hidden = !F.length;
   if (U.dataset.m !== "" + (y * 12 + m)){
     U.dataset.m = y * 12 + m; $("#fetes h3").textContent = (/^[aeiouyéè]/.test(MOIS[m]) ? "Les fêtes d’" : "Les fêtes de ") + MOIS[m];
-    U.innerHTML = F.map(k => { const [i, py] = IMAGE_FETE[f[k].nom] || ["scene-g5", 30]; return `<li><button data-j="${k % 100}" class="${duJour(new Date(y, m, k % 100)).set}"><span class="medaille" style="--py:${py}%"><img src="images/${i}.webp" alt="" loading="lazy" decoding="async"></span><b>${k % 100 === 1 ? "1<sup>er</sup>" : k % 100}</b>${typo(f[k].nom)}</button></li>`; }).join("");
+    U.innerHTML = F.map(k => { const [i, py] = IMAGE_FETE[f[k].nom] || ["scene-g5", 30]; return `<li><button data-j="${k % 100}" class="${duJour(new Date(y, m, k % 100)).set}"><span class="medaille" style="--py:${py}%"><img src="images/${i}.webp" alt="" loading="lazy" decoding="async"></span><span class="dit"><b><i>${k % 100 === 1 ? "1<sup>er</sup>" : k % 100}</i>${typo(f[k].nom)}</b><small>${typo(FETE[f[k].nom] || "")}</small></span></button></li>`; }).join(""); monteFetes(true);
   }
   semaine(q); LIVRE.ouvreAu(m);
   animeC();
 }
 /* chaque fête en une phrase, pour qui n'y connaît rien */
-const FETE = {"Sainte Marie, Mère de Dieu": "L'année commence avec Marie, la mère de Jésus.", "Épiphanie": "Des mages venus d'Orient trouvent l'Enfant Jésus et lui offrent de l'or, de l'encens et de la myrrhe.", "Baptême du Seigneur": "Jésus, adulte, est baptisé par Jean dans le Jourdain.", "Présentation du Seigneur": "Quarante jours après Noël, Marie et Joseph présentent Jésus au Temple. On l'appelle aussi la Chandeleur.", "Notre-Dame de Lourdes": "Le 11 février 1858, à Lourdes, Bernadette raconte la première apparition de Marie.", "Annonciation": "L'ange Gabriel annonce à Marie qu'elle sera la mère de Jésus.", "Jeudi saint": "Jésus prend son dernier repas avec les Apôtres et leur lave les pieds.", "Vendredi saint": "Jésus meurt sur la croix.", "Pâques": "Jésus est ressuscité. C'est la plus grande fête de l'année.", "Ascension": "Quarante jours après Pâques, Jésus monte au ciel.", "Pentecôte": "Cinquante jours après Pâques, l'Esprit Saint descend sur les Apôtres.", "Saint-Sacrement": "On fête Jésus présent dans le pain et le vin de la messe.", "Notre-Dame de Fatima": "Le 13 mai 1917, au Portugal, trois enfants racontent la première apparition de Marie.", "Visitation": "Marie, enceinte, va voir sa cousine Élisabeth.", "Transfiguration": "Sur une montagne, le visage de Jésus brille comme le soleil.", "Assomption": "À la fin de sa vie, Marie est élevée au ciel.", "Vierge Marie Reine": "Une semaine après l'Assomption, on fête Marie, Reine du ciel.", "Nativité de Marie": "On fête la naissance de Marie.", "Croix glorieuse": "On fête la croix, parce que Jésus y a vaincu la mort.", "Notre-Dame du Rosaire": "C'est la fête de cette prière, née après la victoire de Lépante, en 1571.", "Toussaint": "On fête tous les saints, connus et inconnus.", "Immaculée Conception": "On fête Marie, gardée du péché dès le premier instant de sa vie.", "Noël": "Jésus naît à Bethléem.", "Sainte Famille": "On fête Jésus, Marie et Joseph, et toutes les familles."};
+const FETE = {"Sainte Marie, Mère de Dieu": "L'année commence avec Marie, la mère de Jésus.", "Épiphanie": "Des mages venus d'Orient trouvent l'Enfant Jésus et lui offrent de l'or, de l'encens et de la myrrhe.", "Baptême du Seigneur": "Jésus, adulte, est baptisé par Jean dans le Jourdain.", "Présentation du Seigneur": "Quarante jours après Noël, Marie et Joseph présentent Jésus au Temple. On l'appelle aussi la Chandeleur.", "Notre-Dame de Lourdes": "Le 11 février 1858, à Lourdes, Bernadette raconte la première apparition de Marie.", "Annonciation": "L'ange Gabriel annonce à Marie qu'elle sera la mère de Jésus.", "Jeudi saint": "Jésus prend son dernier repas avec les Apôtres et leur lave les pieds.", "Vendredi saint": "Jésus meurt sur la croix.", "Pâques": "Jésus est ressuscité. C'est la plus grande fête de l'année.", "Ascension": "Quarante jours après Pâques, Jésus monte au ciel.", "Pentecôte": "Cinquante jours après Pâques, l'Esprit Saint descend sur les Apôtres.", "Saint-Sacrement": "On fête Jésus présent dans le pain et le vin de la messe.", "Notre-Dame de Fatima": "Le 13 mai 1917, au Portugal, trois enfants racontent la première apparition de Marie.", "Visitation": "Marie, enceinte, va voir sa cousine Élisabeth.", "Transfiguration": "Sur une montagne, le visage de Jésus brille comme le soleil.", "Assomption": "À la fin de sa vie, Marie est élevée au ciel.", "Vierge Marie Reine": "Une semaine après l'Assomption, on fête Marie, Reine du ciel.", "Nativité de Marie": "Marie naît, neuf mois jour pour jour après le 8 décembre, fête de sa conception.", "Croix glorieuse": "On fête la croix, parce que Jésus y a vaincu la mort.", "Notre-Dame du Rosaire": "C'est la fête de cette prière, née après la victoire de Lépante, en 1571.", "Toussaint": "On fête tous les saints, connus et inconnus.", "Immaculée Conception": "On fête Marie, gardée du péché dès le premier instant de sa vie.", "Noël": "Jésus naît à Bethléem.", "Sainte Famille": "On fête Jésus, Marie et Joseph, et toutes les familles."};
 /* l'image de chaque fête : la scène du mystère, ou une Vierge */
 const IMAGE_FETE = {"Sainte Marie, Mère de Dieu": ["porte-promesses", 18], "Épiphanie": ["fete-mages", 40], "Baptême du Seigneur": ["scene-l1", 72], "Notre-Dame de Lourdes": ["porte-marie", 20], "Présentation du Seigneur": ["scene-j4", 62], "Annonciation": ["scene-j1", 66], "Notre-Dame de Fatima": ["porte-promesses", 18], "Visitation": ["scene-j2", 30], "Jeudi saint": ["scene-l5", 60], "Vendredi saint": ["scene-d5", 12], "Pâques": ["scene-g1", 22], "Ascension": ["scene-g2", 4], "Pentecôte": ["scene-g3", 60], "Saint-Sacrement": ["scene-l5", 60], "Transfiguration": ["scene-l4", 4], "Assomption": ["scene-g4", 60], "Vierge Marie Reine": ["scene-g5", 52], "Nativité de Marie": ["porte-marie", 20], "Croix glorieuse": ["scene-d4", 38], "Notre-Dame du Rosaire": ["porte-peines", 14], "Toussaint": ["scene-g5", 52], "Immaculée Conception": ["porte-marie", 20], "Noël": ["scene-j3", 66], "Sainte Famille": ["scene-j5", 30]};
 /* la semaine : un boulier de vrais grains, quatre cordes, sept jours */
 const RANGS = ["joyeux", "lumineux", "douloureux", "glorieux"], LMM = [1, 2, 3, 4, 5, 6, 0];
 let sm = null, glisse = 0, glisseT = 0, rafS = 0, etatS = "";
 function monteSem(){
-  const B = $("#boulier"), W = B.clientWidth; if (!W) return; const n = Math.max(122, Math.min(236, W * .352)), p = (W - n) / 7, t = 36, rh = Math.max(54, Math.min(92, p * 1.12), B.querySelector("p").offsetHeight + 15), D = Math.min(devicePixelRatio || 1, 3), H = t + 4 * rh, c = B.querySelector("canvas"), pb = Math.min(p * 1.04, rh * .92, 62), b = Math.ceil(pb * .34);
+  const B = $("#boulier"), W = B.clientWidth; if (!W) return; const grand = ro && ro.duo, n = grand ? Math.max(170, Math.min(520, W * .205)) : Math.max(133, Math.min(236, W * .352)), p = (W - n) / 7, t = grand ? Math.max(38, innerHeight * .088) : 38, mini = B.querySelector("p").offsetHeight + 15, rh = grand ? Math.max(mini, Math.min(p * .82, (innerHeight - $("#semaine h3").getBoundingClientRect().bottom + $("#semaine").getBoundingClientRect().top - innerHeight * .12 - t) / 4)) : Math.max(56, Math.min(92, p * 1.12), mini), D = Math.min(devicePixelRatio || 1, 3), H = t + 4 * rh, c = B.querySelector("canvas"), pb = grand ? Math.min(p * .74, rh * .96) : Math.min(p * 1.04, rh * .92, 62), b = Math.ceil(pb * .34);
   sm = {W, H, n, p, t, rh, pb, b}; B.style.height = H + "px"; c.style.width = W + b + "px"; c.style.height = H + "px"; c.width = Math.ceil((W + b) * D); c.height = Math.ceil(H * D);
   B.querySelectorAll("p").forEach((x, k) => { x.style.top = t + rh * (k + .5) + "px"; });
-  if (!B.querySelector("button")) c.insertAdjacentHTML("beforebegin", LMM.map(j => `<button data-s="${j}" aria-label="${JOURS[j]}, mystères ${SEM[j]}"><span>${"DLMMJVS"[j]}</span></button>`).join(""));
+  if (!B.querySelector("button")) c.insertAdjacentHTML("beforebegin", LMM.map(j => `<button data-s="${j}" aria-label="${JOURS[j]}, mystères ${SEM[j]}"><span>${"DLMMJVS"[j]}<em>${JOURS[j].slice(1)}</em></span></button>`).join(""));
   B.querySelectorAll("button").forEach((x, k) => { x.style.left = n + k * p + "px"; x.style.width = p + "px"; });
   const R = $("#rond"); R.style.width = sm.pb * 1.24 + "px"; R.style.height = sm.pb * 1.02 + "px"; etatS = "";
 }
@@ -1836,7 +1875,7 @@ function semaine(q){
 }
 function peintS(){
   const B = imageC("brin"); if (!sm || !B) return; if (!sombre) return void requestAnimationFrame(peintS);
-  const c = $("#boulier canvas").getContext("2d"), {W, H, n, p, t, rh, pb, b, fete} = sm, q = BR.q, e = .84 * pb / 565, s = sens(0); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, c.canvas.width, c.canvas.height); c.scale(c.canvas.width / (W + b), c.canvas.height / H); c.imageSmoothingQuality = "high";
+  const c = $("#boulier canvas").getContext("2d"), {W, H, n, p, t, rh, pb, b, fete} = sm, q = BR.q, e = .84 * pb / 565, s = sens(0); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, c.canvas.width, c.canvas.height); c.scale(c.canvas.width / (W + b), c.canvas.height / H); c.imageSmoothingQuality = "low";
   RANGS.forEach((g, l) => {
     const y = t + rh * (l + .5), G = LMM.map((j, k) => SEM[j] === g ? k : -1).filter(k => k >= 0), plus = fete && fete[1] === l;
     const x0 = n - pb * .32 + pb * .534, x1 = W + pb * .32 - pb * .534, nc = Math.ceil((x1 - x0) / (pb * .56)); for (let i = 0; i <= nc; i++) poseC(c, B, (i % 4) * 20 * q, 96 * q, 20 * q, 57 * q, x0 + (x1 - x0) * i / nc, y, s, e * .9, .8);
@@ -1849,15 +1888,41 @@ function peintS(){
 const glisseS = T => { glisse = calme.matches ? 1 : Math.min(1, glisse + Math.min(50, T - glisseT) / 1150); glisseT = T; peintS(); $("#rond").style.opacity = lis(.8, 1, glisse); rafS = glisse < 1 ? requestAnimationFrame(glisseS) : 0; };
 new IntersectionObserver(L => { if (L[0].isIntersecting && !glisse && !rafS){ glisseT = performance.now(); rafS = requestAnimationFrame(glisseS); } }, {rootMargin: "0px 0px -22% 0px"}).observe($("#boulier"));
 $("#boulier").onclick = e => { const b = e.target.closest("button"); if (b){ e.stopPropagation(); const d = (+b.dataset.s + 6) % 7 - (choisi.getDay() + 6) % 7; choisit(new Date(choisi.getFullYear(), choisi.getMonth(), choisi.getDate() + d)); } };
-/* le livre, posé sur son lutrin. Le chapelet lui sert de signet : quand on descend, la corde remonte entre les pages, et chaque grain ouvre le livre à une page de ce temps-là */
+/* les fêtes : la corde passe dans l'anneau de chaque médaille. Sur un écran large elle traverse la page, ailleurs elle descend */
+function monteFetes(neuf){
+  const Z = $("#fetes"), L = [...Z.querySelectorAll("li")], C = Z.querySelector("canvas"); if (Z.hidden || !ro || !L.length) return; if (neuf){ Z.classList.remove("vu9"); FETE9.unobserve(Z); FETE9.observe(Z); }
+  const w = Z.clientWidth; if (!w) return; let P; const D = ro.D, o = Z.getBoundingClientRect();
+  if (ro.duo){
+    const H = Math.max(Z.clientHeight, innerHeight), n = L.length, g = parseFloat(getComputedStyle(Z).paddingLeft), paon = $("#paon"), bord = (getComputedStyle(paon).display === "none" ? w - 20 : paon.offsetLeft) - 16, l = Math.min((bord - g) / n, w * .26), t = Z.querySelector("h3"), haut = t.offsetTop + t.offsetHeight, a = haut + H * .055, b = Math.min(a, H * .2), y = x => a + (b - a) * x / w + H * .11 * 4 * (x / w) * (1 - x / w), d = Math.min(l * .66, H * .28, 280);
+    L.forEach((e, i) => { const x = g + l * (i + .5); for (const [k, v] of [["--x", x - l / 2 + "px"], ["--y", y(x) + "px"], ["--l", l + "px"], ["--d", d + "px"], ["--r", i * .14 + "s"]]) e.style.setProperty(k, v); });
+    P = []; for (let x = -30; x < w + 40; x += 6) P.push([x, y(x)]);
+  } else {
+    L.forEach((e, i) => { for (const k of ["--x", "--y", "--l", "--d"]) e.style.removeProperty(k); e.style.setProperty("--r", i * .14 + "s"); }); const r = L[0].querySelector(".medaille").getBoundingClientRect(), x = r.left - o.left + r.width / 2, U = Z.querySelector("ul"); P = []; for (let y = r.top - o.top - 46; y < U.offsetTop + U.offsetHeight + 46; y += 6) P.push([x + 1.6 * Math.sin(y / 47), y]);
+  }
+  C.style.width = w + "px"; C.style.height = Z.clientHeight + "px"; C.width = Math.ceil(w * D); C.height = Math.ceil(Z.clientHeight * D); Z.fil9 = P; peintFetes();
+}
+function peintFetes(){                                       // la même corde que le chapelet, bout à bout
+  const Z = $("#fetes"), P = Z.fil9, B = imageC("brin"), C = Z.querySelector("canvas"); if (!P || !B || !ro || Z.hidden) return; const c = C.getContext("2d"), q = BR.q, k = ro.duo ? Math.max(.075, Math.min(.15, innerWidth / 17500)) : .068, pas = 34 * q * k; let reste = 0, n = 0;
+  c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, C.width, C.height); c.setTransform(ro.D, 0, 0, ro.D, 0, 0); c.imageSmoothingQuality = "low";
+  c.lineCap = c.lineJoin = "round"; for (const [l, a] of [[9, .1], [6, .16]]){ c.beginPath(); P.forEach(([x, y], i) => c[i ? "lineTo" : "moveTo"](x + 2, y + 4)); c.lineWidth = l * k / .1; c.strokeStyle = `rgb(6 16 56/${a})`; c.stroke(); }
+  for (let i = 1; i < P.length; i++){ const [ax, ay] = P[i - 1], [bx, by] = P[i], l = Math.hypot(bx - ax, by - ay); reste += l; if (reste >= pas){ reste -= pas; poseC(c, B, (n++ % 4) * 20 * q, 96 * q, 20 * q, 57 * q, bx, by, sens(Math.atan2(by - ay, bx - ax)), k); } }
+}
+/* au bas du premier écran, le haut des cinq images dépasse un peu : on sait qu'il y a une suite. En descendant, elles prennent leur place */
+function scenesY(){ const s = $("#scenes"); if (!ro || !ro.duo){ s.style.translate = ""; return; } const h = s.offsetTop + $("#cal").offsetTop, v = s.querySelector(".vitrail"); if (!v) return; const trop = h + v.getBoundingClientRect().top - s.getBoundingClientRect().top - (innerHeight - Math.min(76, innerHeight * .085)), p = Math.max(0, Math.min(1, scrollY / Math.max(1, h))); s.style.translate = trop > 0 && trop < 190 && !calme.matches ? `0 ${(-trop * (1 - p)).toFixed(1)}px` : ""; }
+addEventListener("scroll", () => { if (page === "calendrier" && scrollY < innerHeight * 1.6) scenesY(); }, {passive: true});
+const LUEUR = new IntersectionObserver(E => E.forEach(e => { if (e.isIntersecting) e.target.classList.remove("nuit"); }), {threshold: .5});
+const FETE9 = new IntersectionObserver(E => E.forEach(e => { if (e.isIntersecting){ e.target.classList.add("vu9"); FETE9.unobserve(e.target); } }), {threshold: .45});
+/* le livre, posé sur son lutrin. Le chapelet lui sert de signet : à chaque geste, la corde remonte d'un grain et une page se tourne. On fait le tour de l'année, du mois affiché en haut jusqu'à lui */
+const MINIATURES = ["Le duc de Berry est à table. En lettres d'or, près de lui : « approche, approche ».", "Dehors, la neige, une des premières jamais peintes. Dedans, on se chauffe au feu.", "Les premiers labours. Au-dessus de la tour vole un dragon d'or : la fée Mélusine.", "Deux fiancés échangent leurs anneaux. À côté, on cueille des fleurs.", "Le premier mai, on part à cheval, la tête couronnée de feuilles.", "On fait les foins aux portes de Paris. À droite, la Sainte Chapelle.", "On moissonne d'un côté, on tond les moutons de l'autre.", "Les seigneurs partent chasser au faucon. Derrière eux, on se baigne.", "Les vendanges, au pied du château de Saumur.", "On sème devant le Louvre. L'archer, au milieu du champ, est un épouvantail.", "Le porcher lance son bâton dans les chênes : ses cochons attendent les glands.", "En pleine nuit, des anges appellent les bergers : Jésus est né."];
 let feuille = -1;
 const LIVRE = (() => {
-  const Z = $("#livre"), K = $("#course-livre"), T = $("#lutrin"), F = $("#feuille"), DOS = F.querySelector(".dos"), CORPS = F.querySelector(".corps"), I = F.querySelector(".face img"), SI = $("#signet"), SEUIL = $("#seuil-livre"), TITRE = Z.querySelector("h3"), DA = [...Z.querySelectorAll(".dates li")], MUR = [...Z.querySelectorAll(".peintres li")], NB = DA.length;
-  const OUVRE = [null, 0, 9, 10, null];      // janvier : les Limbourg ; octobre : donné par plusieurs historiens au peintre des années 1440 (discuté) ; novembre : Colombe ; au début et à la fin, le mois du calendrier
+  const Z = $("#livre"), K = $("#course-livre"), T = $("#lutrin"), F = $("#feuille"), DOS = F.querySelector(".dos"), CORPS = F.querySelector(".corps"), I = F.querySelector(".face img"), SI = $("#signet"), SEUIL = $("#seuil-livre"), TITRE = Z.querySelector("h3"), NB = 12;
+  Z.querySelector(".dates").innerHTML = "<li><b></b><span></span></li>".repeat(NB); const DA = [...Z.querySelectorAll(".dates li")];
   const BOUTS = [[9, 35], [6, 44], [9, 34], [6, 45]], PER = 134;      // le milieu des quatre bouts de corde de brin.webp (début, longueur), et la longueur du motif quand ils se suivent
-  const GRS = [0, 2, 9, 11], borne = (a, b, x) => Math.max(a, Math.min(b, x)), src = k => `images/page-${(k + 12) % 12 + 1}.webp`;
+  const GRS = [0, 2, 9, 11, 3, 6, 5, 4, 7, 8, 1, 10], borne = (a, b, x) => Math.max(a, Math.min(b, x)), src = k => `images/page-${(k + 12) % 12 + 1}.webp`;
   let g = null, s = 0, vs = 0, cran = 0, etape = 0, raf = 0, t0 = 0, haut = 0, penche = 0, jeu = null, peint = "", ecran = 1, pret = 0;
-  const suitMois = () => etape === NB ? now.getMonth() : mois.getMonth();
+  let m0 = -1; const moisDe = e => (m0 + e) % 12;             // m0 : le mois affiché en haut de la page
+  const ecris = () => DA.forEach((l, k) => { const n = moisDe(k + 1); l.firstElementChild.textContent = Maj(MOIS[n]); l.lastElementChild.textContent = typo(MINIATURES[n]).replace(/<[^>]+>/g, ""); });
 
   /* ---- les mesures ---- */
   function monte(){
@@ -1868,29 +1933,29 @@ const LIVRE = (() => {
     const m = {cle, w, H, D, duo, tient: !fige}, V = (n, v) => T.style.setProperty(n, v + "px");
     const pince = () => { m.zoom = borne(1.7, 2.3, 1250 / m.bw); m.vue = Math.round(m.bw * 3.5); V("--vue", m.vue); };
     if (fige){
-      K.style.height = $("#mur-livre").style.marginTop = ""; T.style.setProperty("--cg", getComputedStyle($("#cal")).columnGap); for (const e of [SEUIL, ...DA, ...Z.querySelectorAll("#lutrin .just")]) e.style.cssText = ""; for (const e of Z.querySelectorAll("#lutrin .just")) serre(e, Math.floor(e.getBoundingClientRect().width));
-      const o = T.getBoundingClientRect(), b = F.getBoundingClientRect(), p = DA.map(e => { const r = e.firstElementChild.getBoundingClientRect(); return [r.left - o.left, r.top - o.top + r.height / 2]; }), x = p[0][0]; m.G = p.map(q => q[1]); m.bx = b.left - o.left; m.by = b.top - o.top; m.bw = b.width; m.bh = b.height; m.e = duo ? 1.2 : 1.02;
-      const xd = m.bx + m.bw, yb = m.by + m.bh, x0 = m.bx + 24, y = duo ? m.G[0] - 30 : yb + 84, ye = Math.min(m.by + m.bh * .2, y - 90); m.xr = duo ? xd + (x - xd) * .48 : x - 42;
-      trace(m, duo ? [[xd - 80, ye - 6], [m.xr + 4, ye - 12], [m.xr, ye + (y - ye) * .3], [m.xr, y]] : [[x0, yb - 80], [x0, yb + 44], [m.xr, y - 54], [m.xr, y]], y);
-      pince(); g = m; s = NB; etape = 0; peint = ""; return reveille();
+      K.style.height = ""; T.style.setProperty("--cg", getComputedStyle($("#cal")).columnGap); T.style.setProperty("--c1", $("#roue").offsetWidth + "px"); for (const e of [SEUIL, ...DA, ...TXT]) e.style.cssText = "";
+      const b = F.getBoundingClientRect(); m.bw = b.width; m.bh = b.height;
+      pince(); g = m; s = etape = 0; marque12(); return reveille();
     }
     if (duo){
-      const c1 = $("#roue").offsetWidth, tx = c1 + (parseFloat(getComputedStyle($("#cal")).columnGap) || 20), h0 = $("#cal").classList.contains("ample") ? 10 : 64, place = H - h0 - 50 - 30;
-      m.bh = Math.min(place, c1 * .73 * 22 / 15); m.bw = m.bh * 15 / 22; m.bx = (c1 - m.bw) / 2; m.by = h0 + 50 + (place - m.bh) * .4; m.e = borne(1, 1.9, m.bw / 280); m.tx = tx; m.tw = w - tx; m.ys = 0;
-      m.yl = m.by + m.bh * .44; m.fd = Math.min(w * .12, H * .23, 240); m.gap = borne(120, 250, H * .235); m.pas = borne(230, 380, H * .5);
+      const c1 = $("#roue").offsetWidth, tx = c1 + (parseFloat(getComputedStyle($("#cal")).columnGap) || 20), h0 = $("#cal").classList.contains("ample") ? 30 : 74, place = H - h0 - 40;
+      m.bh = Math.min(place, c1 * .86 * 22 / 15); m.bw = m.bh * 15 / 22; m.bx = Math.max(14, (c1 - m.bw) * .42); m.by = h0 + (place - m.bh) * .5; m.e = borne(1, 1.9, m.bw / 280); m.tx = tx; m.tw = w - tx; m.ys = 0;
+      m.yl = m.by + m.bh * .43; m.fd = Math.min(m.tw / 4.5, H * .26, 270); m.gap = borne(120, 250, H * .235); m.pas = borne(210, 340, H * .44);
       const xd = m.bx + m.bw, ye = m.yl - borne(60, 130, m.bh * .17), x = m.xr = Math.min(xd + (tx - xd) * .5, tx - 38 * m.e), yv = m.yl - 14 * m.e; trace(m, [[xd - 80, ye - 6], [xd + (x - xd) * 1.08, ye - 12], [x, ye + (yv - ye) * .3], [x, yv]], yv);
     } else {
-      const L = Math.min(w - 48, 512), xc = (w - L) / 2, zone = borne(206, 320, H * .31), h0 = 64 + 50, place = H - h0 - zone;
+      const L = Math.min(w - 48, 512), xc = (w - L) / 2, zone = borne(206, 320, H * .31), h0 = 64 + 14, place = H - h0 - zone;
       m.bh = Math.min(place, L * .9 * 22 / 15); m.bw = m.bh * 15 / 22; m.bx = (w - m.bw) / 2; m.by = h0 + (place - m.bh) * .5; m.e = borne(.98, 1.6, H / 720); m.xr = xc + 19 * m.e; m.tx = xc + 60 * m.e; m.tw = xc + L - m.tx;
-      const yb = m.by + m.bh, x0 = Math.max(m.bx + 24, m.xr + 6); m.ys = yb + 26; m.fd = borne(46, 88, Math.min(w * .13, zone * .3)); m.yl = yb + 34 + m.fd * .56; m.gap = borne(84, 160, zone * .47); m.pas = borne(230, 360, H * .44);
+      const yb = m.by + m.bh, x0 = Math.max(m.bx + 24, m.xr + 6); m.ys = yb + 26; m.fd = borne(46, 88, Math.min(w * .13, zone * .3)); m.yl = yb + 34 + m.fd * .56; m.gap = borne(84, 160, zone * .47); m.pas = borne(210, 330, H * .4);
       const yv = m.yl - 6; trace(m, [[x0, yb - 80], [x0, yb + (yv - yb) * .55], [m.xr, yv - (yv - yb) * .62], [m.xr, yv]], yv);
     }
-    for (const k of ["bx", "by", "bw", "bh", "tx", "tw", "ys", "yl", "fd"]) V("--" + k, m[k] = Math.round(m[k])); K.style.height = H + (NB + .4) * m.pas + "px"; $("#mur-livre").style.marginTop = -Math.round(Math.max(0, H - Math.max(m.by + m.bh, m.yl + 156 * m.e) - 46) * .8) + "px";      // le mur remonte dans le vide laissé sous le livre
+    for (const k of ["bx", "by", "bw", "bh", "tx", "tw", "ys", "yl", "fd"]) V("--" + k, m[k] = Math.round(m[k])); K.style.height = H + NB * m.pas + "px";
     m.gap = Math.max(m.gap, m.ul - 80 + 27 * m.e);      // au repos, le grain d'avant est tout entier rentré dans le livre
-    pince(); for (const e of Z.querySelectorAll("#lutrin .just")) serre(e, Math.min(m.tw, parseFloat(getComputedStyle(e).maxWidth) || 1e4));
+    pince(); mesure(m);
     if (duo) V("--ys", Math.round(m.by + (m.bh - SEUIL.offsetHeight) / 2));
     g = m; peint = ""; lire(); cran = 0; s = cible(0); vs = 0; etape = cran; reveille();
   }
+  const TXT = [...Z.querySelectorAll("#seuil-livre p,.dates span")], mesure = m => { for (const e of TXT){ e.style.width = ""; serre(e, Math.min(m.tw, parseFloat(getComputedStyle(e).maxWidth) || 1e4)); } };
+  const marque12 = () => DA.forEach((l, k) => l.classList.toggle("ici", (k + 1) % 12 === (feuille - m0 + 24) % 12));
   /* texte justifié sans grands blancs : un peu plus étroite que la colonne, la largeur où les lignes tombent le mieux */
   function serre(e, w){
     const R = document.createRange(); let mieux = [9, w]; R.selectNodeContents(e); e.style.textAlign = "left";
@@ -1909,23 +1974,24 @@ const LIVRE = (() => {
 
   /* ---- le défilement ---- */
   const lire = () => { const r = K.getBoundingClientRect(); haut = r.top; ecran = r.top < innerHeight + 160 && r.bottom > -160; if (g.tient) penche = borne(-1, 1, (haut > 0 ? haut : Math.min(0, r.bottom - g.H)) / (g.H * .62)); else { const f = F.getBoundingClientRect(); penche = calme.matches ? 0 : borne(-1, 1, (f.top + f.height / 2 - innerHeight * .46) / (innerHeight * .62)); } };
-  /* on ne s'arrête jamais entre deux dates. Sous le doigt, la corde bouge un peu ; dès qu'on lâche, la date suivante vient d'elle-même, ou l'on revient à la précédente */
+  /* on ne s'arrête jamais entre deux pages. Sous le doigt, la corde bouge un peu ; dès qu'on lâche, la page suivante se tourne d'elle-même, ou l'on revient à la précédente */
   const cible = t => {
     if (!g.tient) return NB; const p = borne(0, NB, -haut / g.pas); if (tenu){ if (Math.abs(p - cran) > .55) cran = Math.round(p); return borne(0, NB, cran + (p - cran) * .16); }
     const n = Math.min(NB - 1, Math.floor(p + 1e-6)); cran = suivant(p - n, g.pas) ? n + 1 : n; if (haut < 0 && p < NB && (cran || g.duo) && t - bougeB > 130 && Math.abs(cran * g.pas + haut) > 1.5) scrollTo(0, scrollY + haut + cran * g.pas); return cran;
   };
   const pas = d => { const n = cran + d; if (!g || !g.tient || haut > 2 || -haut > (NB + .5) * g.pas || n < 0 || n > NB) return false; scrollTo(0, scrollY + haut + n * g.pas); reveille(); return true; };
+  const feuillette = d => { if (g && g.tient) pas(d); else tourne(feuille + d, d); };      // au clic ou au doigt, comme en descendant
   function reveille(){ if (!raf && g && page === "calendrier"){ t0 = performance.now(); raf = requestAnimationFrame(suit); } }
   function suit(t){
     const dt = borne(0, 48, t - t0) / 1000; t0 = t; if (page !== "calendrier" || !g){ raf = 0; return; }
     lire(); let bouge = !tenu && t - bougeB < 150 ? 1 : 0; const c = cible(t);
     if (g.tient){ for (let i = 0; i < 4; i++){ vs += ((c - s) * 72 - 17 * vs) * dt / 4; s += vs * dt / 4; } if (Math.abs(c - s) < 6e-4 && Math.abs(vs) < .004){ s = c; vs = 0; } else bouge = 1; }
     const e = g.tient && Math.abs(s - etape) > .56 ? Math.round(s) : etape;
-    if (e !== etape){ const d = e > etape ? 1 : -1; etape = e; const n = OUVRE[e] === null ? suitMois() : OUVRE[e]; if (n !== feuille) tourne(n, d, Math.min(3, Math.ceil(((n - feuille) * d + 12) % 12 / 3))); }
+    if (e !== etape){ const d = e > etape ? 1 : -1; etape = e; const n = moisDe(e); if (n !== feuille) tourne(n, d, Math.min(3, Math.ceil(((n - feuille) * d + 12) % 12 / 3))); }
     if (M.b && t - bougeB < 60) M.b = 0; if (loupe(dt)) bouge = 1;
     if (ecran){ poser(); if (!signet()) bouge = 1; }
-    if (!pret && haut < 2 * innerHeight){ pret = 1; for (const k of [0, 3, 6, 9, 10]) prepare(k); }      // les pages du récit, chargées un peu avant qu'on y arrive
-    eclaire(); raf = bouge ? requestAnimationFrame(suit) : 0;
+    if (!pret && haut < 2 * innerHeight){ pret = 1; for (const k of [0, 1, 2, 3]) prepare(m0 + k); }      // les premières pages, ouvertes un peu avant qu'on y arrive
+    raf = bouge ? requestAnimationFrame(suit) : 0;
   }
   const poser = () => {
     const tr = `translateZ(${(M.f * g.bw * .07).toFixed(2)}px) rotateY(${(penche * -26).toFixed(3)}deg) rotateX(${(penche * 7).toFixed(3)}deg)`;
@@ -1938,15 +2004,15 @@ const LIVRE = (() => {
   function atelier(){                         // grains et corde sans couture, éteints puis allumés, préparés une fois à la bonne taille
     const B = imageC("brin"), C = imageC("crucifix"); if (!B || !C || !sombre) return null;
     const q = BR.q, u = g.e * g.D, cle = u + ""; if (jeu && jeu.cle === cle) return jeu;
-    const bout = (i, n) => { const [a, l] = BOUTS[n]; return toile(20 * u, l * u, x => { x.drawImage(i, n * 20 * q, (96 + a) * q, 20 * q, l * q, 0, 0, 20 * u, l * u); const o = x.createLinearGradient(0, 0, 0, 6 * u); o.addColorStop(0, "#0000"); o.addColorStop(1, "#000"); x.globalCompositeOperation = "destination-in"; x.fillStyle = o; x.fillRect(0, 0, 20 * u, l * u); }); };
-    const L = [sombre, B].map(i => ({corde: toile(24 * u, (PER + 12) * u, x => { for (let n = -1, y = -39; n < 5; n++){ const k = (n + 4) % 4; x.drawImage(bout(i, k), 2 * u, y * u); y += BOUTS[k][1] - 6; } }), grains: GRS.map(n => toile(36 * u, 48 * u, x => x.drawImage(i, (n % 6) * 36 * q, (n > 5 ? 48 : 0) * q, 36 * q, 48 * q, 0, 0, 36 * u, 48 * u)))}));
+    const bout = (i, n) => { const [a, l] = BOUTS[n]; return toile(20 * u, l * u, x => { tire(x, i, 1, n * 20 * q, (96 + a) * q, 20 * q, l * q, 0, 0, 20 * u, l * u); const o = x.createLinearGradient(0, 0, 0, 6 * u); o.addColorStop(0, "#0000"); o.addColorStop(1, "#000"); x.globalCompositeOperation = "destination-in"; x.fillStyle = o; x.fillRect(0, 0, 20 * u, l * u); }); };
+    const L = [sombre, B].map(i => ({corde: toile(24 * u, (PER + 12) * u, x => { for (let n = -1, y = -39; n < 5; n++){ const k = (n + 4) % 4; x.drawImage(bout(i, k), 2 * u, y * u); y += BOUTS[k][1] - 6; } }), grains: GRS.map(n => toile(36 * u, 48 * u, x => tire(x, i, 1, (n % 6) * 36 * q, (n > 5 ? 48 : 0) * q, 36 * q, 48 * q, 0, 0, 36 * u, 48 * u)))}));
     const lueur = toile(120, 120, x => { const o = x.createRadialGradient(60, 60, 0, 60, 60, 60); for (const [p, a] of [[0, .5], [.35, .3], [.7, .08], [1, 0]]) o.addColorStop(p, `rgb(255 226 160/${a})`); x.fillStyle = o; x.fillRect(0, 0, 120, 120); });
     const croix = toile(110 * u, 160 * u, x => { x.shadowColor = "rgb(6 16 56/.62)"; x.shadowBlur = 11 * u; x.shadowOffsetX = 5 * u; x.shadowOffsetY = 7 * u; x.drawImage(C, 13.4 * u, 0, 67.2 * u, 112 * u); });
     return jeu = {cle, L, croix, lueur};
   }
   function signet(){
-    const j = atelier(); if (!j) return false; const cle = s.toFixed(4) + j.cle; if (peint === cle) return true; peint = cle;
-    const {D, P, A, e, x0, y0, ul, uv} = g, c = SI.getContext("2d"), W = 24 * e, tour = PER * e, sl = 5, G = g.G ? g.G.map(y => uv + y - P[uv][1]) : DA.map((_, n) => ul + (n + 1 - s) * g.gap), bout = G[NB - 1] + 40 * e, fin = Math.min(P.length - 1, bout), jour = g.tient ? mel(-20, ul, Math.min(1, s)) : 1e4;
+    if (!g.tient) return true; const j = atelier(); if (!j) return false; const cle = s.toFixed(4) + j.cle; if (peint === cle) return true; peint = cle;
+    const {D, P, A, e, x0, y0, ul} = g, c = SI.getContext("2d"), W = 24 * e, tour = PER * e, sl = 5, G = DA.map((_, n) => ul + (n + 1 - s) * g.gap), bout = G[NB - 1] + 40 * e, fin = Math.min(P.length - 1, bout), jour = g.tient ? mel(-20, ul, Math.min(1, s)) : 1e4;
     c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, SI.width, SI.height); c.setTransform(D, 0, 0, D, -x0 * D, -y0 * D); c.lineCap = c.lineJoin = "round";
     for (const [l, a] of [[17, .1], [12, .13], [8, .15]]){ c.beginPath(); for (let u = 0; u <= fin; u += 6){ const [x, y] = P[u | 0]; c[u ? "lineTo" : "moveTo"](x + 3 * e, y + 4 * e); } c.lineWidth = l * e; c.strokeStyle = `rgb(6 16 56/${a})`; c.stroke(); }
     const pose = (u, f) => { const n = borne(0, P.length - 1, Math.round(u)); c.save(); c.translate(P[n][0], P[n][1]); c.rotate(A[n]); f(A[n]); c.restore(); };
@@ -1972,10 +2038,10 @@ const LIVRE = (() => {
   }
 
   /* ---- les pages se tournent : un feuillet, ou deux ou trois quand on saute plusieurs mois ---- */
-  const VU = {}, prepare = k => { const f = src(k); if (!VU[f]){ const i = VU[f] = new Image(); i.src = f; i.decode().catch(() => { delete VU[f]; }); } };
+  const prepare = k => voit(src(k));
   let sensF = 0, rang = 0; const vide = () => { F.querySelectorAll(".feuillet").forEach(x => x.remove()); rang = 0; };
   function tourne(n, d, k = 1){
-    const avant = feuille; feuille = (n + 12) % 12; $("#pages p").textContent = Maj(MOIS[feuille]); I.alt = `Page ${/^[aeiouyéè]/.test(MOIS[feuille]) ? "d’" : "de "}${MOIS[feuille]} des Très Riches Heures`; prepare(feuille + 1); prepare(feuille + 11);
+    const avant = feuille; feuille = (n + 24) % 12; marque12(); I.alt = `Page ${/^[aeiouyéè]/.test(MOIS[feuille]) ? "d’" : "de "}${MOIS[feuille]} des Très Riches Heures`; for (const k of [1, 2, 3, 11]) prepare(feuille + k);
     if (!d || calme.matches || avant < 0){ vide(); I.src = src(feuille); return; }
     if (sensF !== d){ if (rang) I.src = src(avant); vide(); } sensF = d; const saut = ((feuille - avant) * d + 12) % 12 || 12;
     for (let i = 0; i < k; i++){
@@ -2000,21 +2066,16 @@ const LIVRE = (() => {
   const relache = e => { clearTimeout(relache.t); if (e.pointerType === "touch" && M.b){ M.b = 0; glisseF = 1; } reveille(); };
   F.addEventListener("pointerup", relache); F.addEventListener("pointercancel", relache); F.addEventListener("pointerleave", e => { if (e.pointerType !== "touch"){ M.b = 0; reveille(); } }); F.addEventListener("touchmove", e => { if (M.b) e.preventDefault(); }, {passive: false});
   /* un toucher bref tourne la page, un doigt qui glisse aussi ; un appui long agrandit */
-  let doigtF = 0; F.addEventListener("touchstart", e => { doigtF = e.touches[0].clientX; }, {passive: true}); F.addEventListener("touchend", e => { const x = e.changedTouches[0].clientX - doigtF; if (Math.abs(x) > 36 && M.f < .1){ glisseF = 1; tourne(feuille + (x < 0 ? 1 : -1), x < 0 ? 1 : -1); } }, {passive: true});
-  F.addEventListener("click", e => { if (glisseF || performance.now() - pris > 420 || Math.abs(e.clientX - prisX) > 9) return; const r = F.getBoundingClientRect(), d = e.clientX - r.left < r.width * .3 ? -1 : 1; tourne(feuille + d, d); });
-  const [pageA, pageB] = $("#pages").querySelectorAll("button"); pageA.onclick = e => { e.stopPropagation(); tourne(feuille - 1, -1); }; pageB.onclick = e => { e.stopPropagation(); tourne(feuille + 1, 1); };
-  $("#pages").addEventListener("keydown", e => { const d = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (d){ e.preventDefault(); e.stopPropagation(); tourne(feuille + d, d); } });
+  let doigtF = 0; F.addEventListener("touchstart", e => { doigtF = e.touches[0].clientX; }, {passive: true}); F.addEventListener("touchend", e => { const x = e.changedTouches[0].clientX - doigtF; if (Math.abs(x) > 36 && M.f < .1){ glisseF = 1; feuillette(x < 0 ? 1 : -1); } }, {passive: true});
+  F.addEventListener("click", e => { if (glisseF || performance.now() - pris > 420 || Math.abs(e.clientX - prisX) > 9) return; const r = F.getBoundingClientRect(), d = e.clientX - r.left < r.width * .3 ? -1 : 1; feuillette(d); });
+  const [pageA, pageB] = $("#pages").querySelectorAll("button"); pageA.onclick = e => { e.stopPropagation(); feuillette(-1); }; pageB.onclick = e => { e.stopPropagation(); feuillette(1); };
+  $("#pages").addEventListener("keydown", e => { const d = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (d){ e.preventDefault(); e.stopPropagation(); feuillette(d); } });
 
-  /* ---- la lumière monte sur les tableaux ---- */
-  function eclaire(){
-    if (calme.matches) return; const h = innerHeight, r = MUR.map(m => m.getBoundingClientRect()); if (r[0].top > h + 60 || r[2].bottom < -60) return; const reste = document.documentElement.scrollHeight - h - scrollY;
-    MUR.forEach((m, n) => { const rang = r[n].top - r[0].top < 9 ? n * .2 : 0, l = borne(30, h * .42, (h * .94 - r[n].top + reste) / (1 + rang)); m.style.setProperty("--a", lis(0, 1, (h * .94 - r[n].top) / l - rang).toFixed(3)); });      // de gauche à droite ; tout est allumé au plus tard en bas de la page
-  }
   addEventListener("scroll", () => { if (page === "calendrier") reveille(); }, {passive: true});
   calme.addEventListener && calme.addEventListener("change", () => { if (page === "calendrier" && ro){ g = null; monte(); } });
   /* le mois choisi en haut est la page à laquelle le livre s'ouvre */
-  let moisL = -1; const ouvreAu = m => { if (feuille < 0 || m !== moisL && (etape === 0 || etape === NB)) tourne(suitMois(), 0); moisL = m; };
-  return {monte, reveille, ouvreAu, pas};
+  const ouvreAu = m => { if (m === m0 && feuille >= 0) return; m0 = m; ecris(); if (g && g.tient) mesure(g); if (feuille < 0 || etape === 0) tourne(m, 0); marque12(); };
+  return {monte, reveille, ouvreAu, pas, NB};
 })();
 const choisit = d => { choisi = d; mois = new Date(d.getFullYear(), d.getMonth(), 1); calendrier(); };
 /* en changeant de mois, on arrive sur le jour le plus proche d'aujourd'hui : le dernier d'un mois passé, le premier d'un mois à venir */
@@ -2030,7 +2091,7 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change", repeint); 
 $("#cal").onclick = e => {
   const b = e.target.closest("button"); if (!b) return;
   if (b.id === "mauj") return choisit(new Date(now.getFullYear(), now.getMonth(), now.getDate()));
-  if (b.dataset.j) return choisit(jourMois(b.dataset.j - 1));
+  if (b.dataset.j){ choisit(jourMois(b.dataset.j - 1)); if (b.closest("#fetes")) glisseVers(0); return; }
   if (b.id !== "aller" && !b.dataset.d) return;
   set = duJour(choisi).set; i = b.id === "aller" ? 0 : S.findIndex(x => x.k === "mystere" && x.d === +b.dataset.d);
   location.hash = "prier"; ouvre("prier");
@@ -2046,8 +2107,8 @@ function zones(){
   if (page === "histoire") return sc && [z(0, ARRETS[FIN] * sc.pas), z(HAUT($("#biblio")), f)];
   if (page === "bienfaits") return vb && zA && [z(0, PB.fin * vb.pas), z(zA.haut, zA.haut + PA.fin * zA.pas), z(HAUT($("#portes")), f)];
   if (page !== "calendrier" || !ro) return null;
-  const b = HAUT($("#bas")), K = $("#course-livre"), T = $("#livre>h3"), k = HAUT(K), m = HAUT($("#mur-livre h4")) - 84, c = k + K.offsetHeight - innerHeight, p = $("#livre").classList.contains("pose") ? 0 : (K.offsetHeight - $("#lutrin").offsetHeight) / 4.4;
-  return [z(0, b - innerHeight), z(HAUT($("#semaine")), HAUT($("#livre")) + (ro.duo ? 0 : 24) - innerHeight), ...T && p ? [z(HAUT(T) - 84, 0), z(k + p, c)] : [z(T ? HAUT(T) - 84 : k, c)], z(m, f)];
+  const S = $("#semaine"), F = $("#fetes"), K = $("#course-livre"), T = $("#livre>h3"), k = HAUT(K), c = k + K.offsetHeight - innerHeight, p = $("#livre").classList.contains("pose") ? 0 : (K.offsetHeight - $("#lutrin").offsetHeight) / LIVRE.NB, pied = e => HAUT(e) + e.offsetHeight - innerHeight;
+  return [z(0, (ro.duo ? $("#cal").offsetTop + $("#scenes").offsetTop : HAUT(S)) - innerHeight), ...ro.duo ? [z($("#cal").offsetTop + $("#scenes").offsetTop, HAUT(S) - innerHeight), z(HAUT(S), pied(S)), ...F.hidden ? [] : [z(HAUT(F), pied(F))]] : [z(HAUT(S), HAUT($("#livre")) + 24 - innerHeight)], ...T && p ? [z(HAUT(T) - 84, 0), z(k + p, c)] : [z(T ? HAUT(T) - 84 : k, c)]];
 }
 function glisseVers(y){                                        // la page glisse toute seule jusqu'à y, en souplesse ; le moindre geste l'arrête
   cancelAnimationFrame(versR); const a = scrollY, d = Math.min(FINP(), y) - a, T = Math.min(1250, 700 + .7 * Math.abs(d)); let t0 = 0;
@@ -2064,35 +2125,36 @@ for (const e of ["touchend", "touchcancel"]) addEventListener(e, () => { if (ten
 /* flèches haut et bas du clavier : d'un endroit à l'autre */
 function pasZ(d){
   const Z = calme.matches ? null : zones(), y = scrollY; if (!Z || page === "calendrier" && LIVRE.pas(d)) return !!Z; let n = Z.findIndex(z => y <= z[1] + 2); if (n < 0) n = Z.length - 1;
-  if (d > 0 ? y < Z[n][1] - 2 && y >= Z[n][0] - 2 : y > Z[n][0] + 2) return false; const m = Z[n + (d > 0 && y < Z[n][0] - 2 ? 0 : d)]; if (!m) return false; glisseVers(d > 0 ? m[0] : m[1] - (page === "calendrier" && n + d === 2 ? .4 * (m[1] - m[0]) / 4.4 : 0)); return true;
+  if (d > 0 ? y < Z[n][1] - 2 && y >= Z[n][0] - 2 : y > Z[n][0] + 2) return false; const m = Z[n + (d > 0 && y < Z[n][0] - 2 ? 0 : d)]; if (!m) return false; glisseVers(d > 0 ? m[0] : m[1]); return true;
 }
 
 /* ---------- La bibliothèque : les sources de l'histoire, à la bougie ---------- */
-/* le nom, ce qu'on y trouve, l'adresse, le contour du livre dans le tableau (900 x 1002), le pied de la flamme */
+/* le titre, l'auteur, l'adresse, le contour du livre dans le tableau (900 x 1002), le pied de la flamme */
 const LIVRES = [
-  ["Pallade", "Son récit sur le moine Paul et ses trois cents cailloux, traduit en allemand.", "https://bkv.unifr.ch/works/cpg-6036/versions/leben-der-vater-bkv/divisions/24", "50,607 60,598 150,592 198,594 222,620 212,650 176,668 192,690 206,718 172,738 132,746 118,710 96,660 70,622", [128, 690]],
-  ["L’Académie française", "Le mot « chapelet » dans son dictionnaire.", "https://dictionnaire-academie.fr/article/A9C1630", "138,92 150,84 204,86 207,100 210,284 150,288 142,282", [175, 262]],
-  ["L’université de Louvain", "Une étude sur les origines du rosaire.", "https://research.dial.uclouvain.be/bitstreams/c347e0d1-6d66-44ed-92d9-173faa522af1/download", "283,102 290,94 345,94 352,104 352,282 288,285 283,200", [319, 262]],
-  ["L’université de Dayton", "L’histoire du mot « rosaire », en anglais.", "https://udayton.edu/imri/mary/r/rosary-history-of-the-term.php", "525,92 532,86 572,86 578,98 579,284 528,285", [551, 262]],
-  ["Les lettres de Léon XIII", "Tout ce que ce pape a écrit sur le rosaire. Université de Dayton, en anglais.", "https://udayton.edu/imri/mary/r/rosary-encyclicals-by-pope-leo-xiii.php", "711,112 722,103 762,104 767,120 768,284 714,284", [740, 262]],
-  ["Universalis", "L’article « rosaire » de l’encyclopédie.", "https://www.universalis.fr/encyclopedie/rosaire/", "396,82 402,76 430,78 434,284 400,284", [417, 262]],
-  ["Wikipédia", "L’histoire du rosaire, en anglais.", "https://en.wikipedia.org/wiki/History_of_the_Rosary", "770,494 776,420 790,360 802,325 812,314 845,322 842,345 815,400 795,450 780,494", [802, 452]],
-  ["Aleteia", "Tout savoir sur le rosaire.", "https://fr.aleteia.org/2021/10/26/tout-savoir-sur-le-rosaire/", "470,462 474,458 684,460 686,488 676,494 476,496 472,480", [592, 488]],
-  ["Le diocèse de Paris", "Les prières apprises à Fatima.", "https://dioceseparis.fr/prieres-de-fatima.html", "206,640 212,612 240,570 270,545 310,532 334,530 342,540 300,592 262,640 232,670 214,660", [262, 628]],
-  ["Le Vatican", "Les vingt mystères du rosaire.", "https://www.vatican.va/special/rosary/documents/misteri_fr.html", "748,540 758,540 790,538 800,548 804,712 746,712", [776, 690]],
-  ["Les Heures d’Isabelle", "Le livre de prières dont viennent les lettres, les fleurs et l’oiseau de ce site. Flandre, vers 1500, musée de Cleveland.", "https://www.clevelandart.org/art/1963.256", "558,886 600,870 700,866 786,880 784,892 720,916 640,914 560,902", [668, 892]],
-  ["Les tableaux", "Toutes les peintures viennent de Wikimedia Commons, domaine public. Le chapelet vient de vraies photos.", "https://commons.wikimedia.org/", "300,862 332,856 318,810 302,790 302,772 316,766 326,800 348,854 400,860 403,876 392,886 306,884", [352, 858]]
+  ["Histoire lausiaque", "Pallade, vers 420 (en allemand)", "https://bkv.unifr.ch/works/cpg-6036/versions/leben-der-vater-bkv/divisions/24", "50,607 60,598 150,592 198,594 222,620 212,650 176,668 192,690 206,718 172,738 132,746 118,710 96,660 70,622", [128, 690]],
+  ["Dictionnaire de l’Académie", "Académie française, au mot « chapelet »", "https://dictionnaire-academie.fr/article/A9C1630", "138,92 150,84 204,86 207,100 210,284 150,288 142,282", [175, 262]],
+  ["Les origines du Rosaire", "Université catholique de Louvain", "https://research.dial.uclouvain.be/bitstreams/c347e0d1-6d66-44ed-92d9-173faa522af1/download", "283,102 290,94 345,94 352,104 352,282 288,285 283,200", [319, 262]],
+  ["The Rosary", "Herbert Thurston, 1912 (en anglais)", "https://www.newadvent.org/cathen/13184b.htm", "525,92 532,86 572,86 578,98 579,284 528,285", [551, 262]],
+  ["Supremi apostolatus officio", "Léon XIII, 1883 (en anglais)", "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_01091883_supremi-apostolatus-officio.html", "711,112 722,103 762,104 767,120 768,284 714,284", [740, 262]],
+  ["Rosaire", "Marie-Odile Métral-Stiker, Encyclopædia Universalis", "https://www.universalis.fr/encyclopedie/rosaire/", "396,82 402,76 430,78 434,284 400,284", [417, 262]],
+  ["History of the Rosary", "Wikipédia (en anglais)", "https://en.wikipedia.org/wiki/History_of_the_Rosary", "770,494 776,420 790,360 802,325 812,314 845,322 842,345 815,400 795,450 780,494", [802, 452]],
+  ["Tout savoir sur le rosaire", "Anna Ashkova, Aleteia, 2021", "https://fr.aleteia.org/2021/10/26/tout-savoir-sur-le-rosaire/", "470,462 474,458 684,460 686,488 676,494 476,496 472,480", [592, 488]],
+  ["Prières de Fatima", "Diocèse de Paris", "https://dioceseparis.fr/prieres-de-fatima.html", "206,640 212,612 240,570 270,545 310,532 334,530 342,540 300,592 262,640 232,670 214,660", [262, 628]],
+  ["Les Mystères du Rosaire", "Le Vatican, d’après Jean-Paul II", "https://www.vatican.va/special/rosary/documents/misteri_fr.html", "748,540 758,540 790,538 800,548 804,712 746,712", [776, 690]],
+  ["Heures d’Isabelle la Catholique", "Flandre, vers 1500. Musée de Cleveland", "https://www.clevelandart.org/art/1963.256", "558,886 600,870 700,866 786,880 784,892 720,916 640,914 560,902", [668, 892]],
+  ["Les tableaux", "Wikimedia Commons", "https://commons.wikimedia.org/", "300,862 332,856 318,810 302,790 302,772 316,766 326,800 348,854 400,860 403,876 392,886 306,884", [352, 858]]
 ];
 const BIBLIO = (() => {
-  const S = $("#biblio"), A = $("#armoire"), C = A.querySelector("canvas"), L = A.querySelector(".clair"), T = $("#tire"), F6 = $("#fiche6"), U = $("#rayon"), PT = LIVRES.map(l => l[3].split(" ").map(p => p.split(",").map(Number)));
+  const S = $("#biblio"), A = $("#armoire"), C = A.querySelector("canvas"), L = A.querySelector(".clair"), T = $("#tire"), F6 = $("#fiche6"), PT = LIVRES.map(l => l[3].split(" ").map(p => p.split(",").map(Number)));
   let w = 0, k = 1, x = 450, y = 700, vx = 0, vy = 0, bx = 450, by = 700, n = -1, lu = -1, raf = 0, t0 = 0, seul = 0, vu = false, feu = 0, att = 0;
-  U.innerHTML = LIVRES.map((l, i) => `<li><a href="${l[2]}">${l[0]}</a></li>`).join(""); const RA = [...U.querySelectorAll("a")];
+  for (const a of A.querySelectorAll(".tome")) a.remove(); const coupe = i => `polygon(${PT[i].map(([a, b]) => (a / 9).toFixed(2) + "% " + (b / 10.02).toFixed(2) + "%").join(",")})`;
+  const RA = LIVRES.map((l, i) => { const a = Object.assign(document.createElement("a"), {className: "tome", href: l[2], ariaLabel: l[0] + ", " + l[1] + ", dans un nouvel onglet"}); a.style.clipPath = coupe(i); C.before(a); return a; });
   const dedans = (P, X, Y) => { let d = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++){ const [a, b] = P[i], [c, e] = P[j]; if (b > Y !== e > Y && X < (c - a) * (Y - b) / (e - b) + a) d = !d; } return d; };
   const loin = (P, X, Y) => { if (dedans(P, X, Y)) return 0; let m = 1e9; P.forEach(([a, b], i) => { const [c, e] = P[(i + 1) % P.length], u = Math.max(0, Math.min(1, ((X - a) * (c - a) + (Y - b) * (e - b)) / ((c - a) ** 2 + (e - b) ** 2))); m = Math.min(m, Math.hypot(X - a - u * (c - a), Y - b - u * (e - b))); }); return m; };
-  function fiche(i){ const [nom, quoi, lien] = LIVRES[i]; F6.querySelector("h3").textContent = nom; F6.querySelector("p").innerHTML = typo(quoi); F6.querySelector("a").href = lien; }
+  function fiche(i){ const [titre, auteur, lien] = LIVRES[i]; F6.querySelector("b").textContent = titre; F6.querySelector("span").innerHTML = typo(auteur); F6.href = lien; F6.target = "_blank"; F6.rel = "noopener"; }
   function choisit(i){                                       // le livre éclairé sort un peu du rayon, et dit ce qu'il contient
-    if (i === n) return; n = i; T.classList.remove("sorti"); RA.forEach((a, j) => a.classList.toggle("vu", j === i)); clearTimeout(att); F6.classList.add("passe");
-    att = setTimeout(() => { T.style.setProperty("--c", `polygon(${PT[n].map(([a, b]) => (a / 9).toFixed(2) + "% " + (b / 10.02).toFixed(2) + "%").join(",")})`); T.href = LIVRES[n][2]; void T.offsetWidth; T.classList.add("sorti"); fiche(n); F6.classList.remove("passe"); }, 170);
+    if (i === n) return; n = i; T.classList.remove("sorti"); clearTimeout(att); F6.classList.add("passe");
+    att = setTimeout(() => { T.style.setProperty("--c", coupe(n)); void T.offsetWidth; T.classList.add("sorti"); fiche(n); F6.classList.remove("passe"); }, 130);
   }
   const va = i => { [bx, by] = LIVRES[i][4]; choisit(i); reveille(); };
   function vise(e){                                          // la bougie dans la main : la flamme est au bout du pointeur
@@ -2100,7 +2162,9 @@ const BIBLIO = (() => {
     const D = PT.map(P => loin(P, X, Y)), i = D.indexOf(Math.min(...D)); if (D[i] < 70 / Math.max(.6, k)) choisit(i); reveille();
   }
   A.addEventListener("pointermove", e => { if (e.pointerType !== "touch" || e.buttons) vise(e); }); A.addEventListener("pointerdown", vise); A.addEventListener("dragstart", e => e.preventDefault());
-  RA.forEach((a, i) => { a.addEventListener("pointerenter", e => { if (e.pointerType !== "touch"){ seul = performance.now() + 9000; va(i); } }); a.addEventListener("focus", () => { seul = performance.now() + 20000; va(i); }); });
+  /* un clic ouvre le livre dans un nouvel onglet. Au doigt, le premier toucher l'éclaire et dit son nom, le second l'ouvre */
+  let avant = -1, doigt6 = false; A.addEventListener("pointerdown", e => { doigt6 = e.pointerType === "touch"; avant = n; }, true);
+  RA.forEach((a, i) => { a.addEventListener("click", e => { if (doigt6 && avant !== i && e.detail) e.preventDefault(); }); a.addEventListener("focus", () => { if (!a.matches(":focus-visible")) return; seul = performance.now() + 20000; va(i); }); });
   F6.addEventListener("pointerenter", () => { seul = performance.now() + 20000; });
   function monte(){
     S.classList.toggle("calme6", calme.matches); if (n < 0){ fiche(1); choisit(1); [x, y] = [bx, by] = LIVRES[1][4]; } w = A.clientWidth; if (!w) return; k = w / 900; const D = Math.min(devicePixelRatio || 1, 2); C.width = Math.ceil((w + 140) * D); C.height = Math.ceil((w * 1002 / 900 + 140) * D); C.d = D; reveille();
@@ -2123,23 +2187,59 @@ const ETIQ = [...document.querySelectorAll("#aller,.grand,#commence")];
 for (const b of ETIQ){ const t = b.getAttribute("aria-label") || b.textContent; b.classList.add("etiq"); b.classList.remove("peint"); b.setAttribute("aria-label", t); b.innerHTML = `<i></i><i></i><em></em><span class="say"><img src="images/ini-${t[0]}.webp" alt="" decoding="async">${t.slice(1)}</span>`;
   b.addEventListener("pointerdown", e => { if (!e.button) b.classList.add("presse"); }); for (const e of ["pointerup", "pointercancel", "pointerleave", "blur"]) b.addEventListener(e, () => b.classList.remove("presse")); }
 function etiquettes(){                                       // le texte des boutons reçoit lui aussi les vraies lettres du copiste
-  if (!plume.pret) return; for (const b of ETIQ){ const s = b.querySelector(".say"), r = s.getBoundingClientRect(), m = 8; if (!r.width) continue;
+  if (!plume.pret) return; for (const b of ETIQ){ const s = b.querySelector(".say"), r = s.getBoundingClientRect(), m = 8, cle = [r.width.toFixed(1), r.height.toFixed(1), devicePixelRatio] + ""; if (!r.width || b.dataset.cle === cle && b.classList.contains("peint")) continue; b.dataset.cle = cle;
     let c = s.querySelector("canvas"); if (!c) s.append(c = document.createElement("canvas")); b.classList.remove("peint"); pose4(c, -m, -m, r.width + 2 * m, r.height + 2 * m); trace(b, c, {left: r.left - m, top: r.top - m, width: r.width + 2 * m, height: r.height + 2 * m}); b.classList.add("peint"); }
 }
-Promise.all([document.fonts ? document.fonts.ready : 0, ...plume.im.map(i => i.decode()), ...ETIQ.map(b => b.querySelector("img").decode().catch(() => 0))]).then(() => requestAnimationFrame(etiquettes), () => {});
+Promise.all([document.fonts ? document.fonts.ready : 0, ...plume.im.map(i => i.decode()), ...ETIQ.map(b => b.querySelector("img").decode().catch(() => 0))]).then(() => requestAnimationFrame(() => { for (const b of ETIQ) b.dataset.cle = ""; etiquettes(); }), () => {});
 
 /* ---------- Pages ---------- */
-let page = "";
+const PAGES = ["prier", "bienfaits", "calendrier", "histoire"]; let page = "", appel = 0;
 const pion = () => { const a = $("nav [aria-current]"); $("#pion").style.width = a.offsetWidth + "px"; $("#pion").style.transform = `translateX(${a.offsetLeft}px)`; };
-function ouvre(v){
-  if (!["prier", "bienfaits", "calendrier", "histoire"].includes(v)) v = "prier";
-  if (v === page && v !== "prier") return;
-  const change = v !== page; page = v; if (SALLE.open) SALLE.close();
+const marque = v => { document.querySelectorAll("nav a").forEach(a => a.hash === "#" + v ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")); pion(); };
+/* ce qu'il faut pour ouvrir une page sans rien voir arriver ; puis ce qui viendra quand on descendra */
+const peintes = L => L.map(f => prepare("images/" + f + ".webp")), posees = L => L.map(f => voit("images/" + f + ".webp")), couche9 = () => innerWidth >= 560 && innerWidth / innerHeight > 1.3;
+const ESSENTIEL = {
+  prier: () => posees(["chapelet-md", "chapelet-eteint", "velin-boucle", "rinceau-haut", "rinceau-roses", "fleurettes"]),
+  bienfaits: () => [...peintes(["veillee-0", "flammes", "table", "chapelet-ombre", "chapelet-hd", "brin", "croix-hd", "veillee-6", "volee-6"]), ...posees(["dizaine"])],
+  calendrier: () => [...peintes(["brin", "pieces", "mois-" + (mois.getMonth() + 1)]), ...posees([1, 2, 3, 4, 5].map(n => "scene-" + MYST[duJour(choisi).set] + n))],
+  histoire: () => [...peintes(["chapelet-hd", "velin-boucle", couche9() ? "medaille-large" : "medaille-hd", "brin", "croix-hd"]), ...posees(["grand-D", "velin-page", "filet", "tableau-0", "tableau-1", ...couche9() ? ["rinceau-samedi"] : ["rinceau-oiseau", "rinceau-frise"]])]
+};
+const RESTE = ["veillee-0", "volee-6", "veillee-6"].map(f => "images/" + f + ".webp");
+const ENSUITE = {
+  prier: () => [],
+  bienfaits: () => [...PAUME ? [] : [["veillee-3", "volee-3"], ["veillee-1", "volee-1", "veillee-7"], ["veillee-4", "volee-4"], ["veillee-2", "volee-2"], ["veillee-5"]].map(L => () => Promise.all(peintes(L))), () => Promise.all(posees([innerWidth / innerHeight <= .8 ? "aube-p" : "aube", "marge-soucis"])), () => Promise.all(posees(["porte-mal", "porte-corps", "porte-peines", "porte-leon"])), () => Promise.all(posees(["porte-marie", "porte-miracles", "porte-promesses"]))],
+  calendrier: () => [() => Promise.all(posees(["paon", ...[0, 1, 2, 3].map(k => "page-" + ((mois.getMonth() + k) % 12 + 1))])), () => Promise.all(peintes(["crucifix", "mois-" + ((mois.getMonth() + 1) % 12 + 1), "mois-" + ((mois.getMonth() + 11) % 12 + 1)])), ...["j", "l", "d", "g"].map(m => () => Promise.all(posees([1, 2, 3, 4, 5].map(n => "scene-" + m + n)))), ...PAUME ? [] : [4, 5, 6, 7, 8, 9, 10, 11].map(k => () => voit(`images/page-${(mois.getMonth() + k) % 12 + 1}.webp`))],
+  histoire: () => [...Array(11)].map((_, n) => () => voit(`images/tableau-${n + 2}${!couche9() && (n === 8 || n === 10) ? "t" : ""}.webp`)).concat(() => voit("images/biblio.webp"))
+};
+const PRET = {}, FILE = []; let ouvriers = 0;
+function essentiel(v){
+  if (PRET[v]) return PRET[v]; const p = PRET[v] = Promise.all(ESSENTIEL[v]()).then(() => { if (v === "bienfaits"){ ambre(); bois($("#lueur").getContext("2d")); } else if (v === "histoire") coulisse(); }).catch(() => 0).then(() => { p.fini = true; }); return p;
+}
+function ouvrier(){ while (ouvriers < 2 && FILE.length){ ouvriers++; Promise.resolve().then(FILE.shift()).catch(() => 0).then(() => { ouvriers--; ouvrier(); }); } }
+const arrive = () => { if (page === "bienfaits"){ if (vb && !br) reveil(); } else if (page === "calendrier" && ro){ animeC(); if (glisse) peintS(); peintFetes(); LIVRE.reveille(); } };
+/* Histoire se met en place derrière le décor : la mise en page, les textes du copiste, et quelques images de répétition pour que la carte graphique connaisse son rôle */
+const BARRE = (() => { const d = document.createElement("div"); d.style.cssText = "position:absolute;width:90px;height:90px;overflow:scroll;visibility:hidden"; document.body.append(d); const b = d.offsetWidth - d.clientWidth; d.remove(); return b; })();
+const derriere = e => { e.style.setProperty("--lp", innerWidth - BARRE + "px"); e.classList.add("coulisse"); e.hidden = false; };
+function coulisse(){
+  if (page === "histoire" || calme.matches || !plume.pret) return; derriere($("#hist")); enCoulisse = true; monteHist();
+  const S = [.2, .45, .62, .85, 1, 1.5, FIN - .6, FIN - .2]; const suite = () => { if (!enCoulisse || !sc) return; if (!S.length){ hs = 0; return void peint(); } const p = S.shift(), n = Math.min(FIN - 1, Math.floor(p)); hs = mel(ARRETS[n], ARRETS[n + 1], p - n); peint(); force($("#toile")); oisif(suite); }; oisif(suite);
+}
+function rentre(){ if (!enCoulisse) return; enCoulisse = false; const H = $("#hist"); H.classList.remove("coulisse"); if (page !== "histoire") H.hidden = true; }
+function repete(){                                           // Bienfaits joue ses premiers passages, sans public
+  if (page === "bienfaits" || calme.matches || vb) return; const B = $("#bien"); derriere(B); monteBien(); const S = PAUME ? [.2, .5, .75, 1.4] : [.1, .3, .5, .72, 1.3, 1.7, 2.2, 2.5, 2.75, 3.12, 3.5, 3.9, 5.5];
+  return new Promise(fin => { const suite = () => { if (page === "bienfaits" || !vb) return fin(); if (!S.length){ B.classList.remove("coulisse"); B.hidden = true; vb = zA = null; allume = bs = 0; return fin(); } const p = S.shift(), n = Math.floor(p); bs = PB.F[n] + (p - n) * PB.P[n]; allume = 1; peintB(true); force($("#lueur")); oisif(suite); }; oisif(suite); });
+}
+function ouvre(v){                                           // le curseur part tout de suite ; la page le suit dès qu'elle est prête
+  if (!PAGES.includes(v)) v = "prier"; const n = ++appel; marque(v); if (v === page) return;
+  if (page) differees(); const p = essentiel(v); if (p.fini || !page) return installe(v); presse++; Promise.race([p, delai(4000)]).then(() => { presse--; if (n === appel) installe(v); });
+}
+function installe(v){
+  const change = v !== page; page = v; if (SALLE.open) SALLE.close(); rentre(); for (const e of document.querySelectorAll("main>section.coulisse")) e.classList.remove("coulisse");
   document.documentElement.dataset.p = v; $("#stage").hidden = v !== "prier"; $("#bien").hidden = v !== "bienfaits"; $("#cal").hidden = v !== "calendrier"; $("#hist").hidden = v !== "histoire";
-  document.querySelectorAll("nav a").forEach(a => a.hash === "#" + v ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
-  pion(); panneau(false); if (change){ sc = vb = zA = saut = ro = sm = null; allume = bs = bv = as = av = ac = 0; sensB = 1; posC = -1; glisse = 0; feuille = -1; scrollTo(0, 0); }
-  if (v === "prier"){ dessine(); rendre(); } else if (v === "calendrier") calendrier(); else if (v === "bienfaits") monteBien(); else { monteHist(); BIBLIO.monte(); } etiquettes();
-  cielOuJour();
+  marque(v); panneau(false); if (change){ vb = zA = saut = ro = sm = null; hs = hv = allume = bs = bv = as = av = ac = 0; sensB = 1; posC = -1; glisse = 0; feuille = -1; scrollTo(0, 0); }
+  if (PAUME && change){ const g = new Set(["veillee-0", "flammes", "table", "chapelet-ombre", "chapelet-hd", "brin", "croix-hd", "veillee-6", "volee-6", "velin-boucle", "medaille-large", "medaille-hd", "pieces"].map(f => "images/" + f + ".webp")); for (const f of Object.keys(POT)) if (!g.has(f) && !(v === "calendrier" && /mois-|crucifix/.test(f))) jette(f); }
+  if (v === "prier"){ dessine(); rendre(); } else if (v === "calendrier") calendrier(); else if (v === "bienfaits") monteBien(); else { montreT = 3; monteHist(); BIBLIO.monte(); const f = () => { if (--montreT > 0) requestAnimationFrame(f); else if (sc && !hr && page === "histoire") peint(); }; requestAnimationFrame(f); } etiquettes();
+  cielOuJour(); if (change && !PAUME) FILE.unshift(...ENSUITE[v]()); if (document.documentElement.classList.contains("leve")) ouvrier();
 }
 addEventListener("hashchange", () => ouvre(location.hash.slice(1)));
 $("nav").onclick = e => { const a = e.target.closest("a"); if (!a || !a.hash || e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); location.hash = a.hash; ouvre(a.hash.slice(1)); };
@@ -2157,7 +2257,21 @@ addEventListener("pointerup", e => { if (!prise || e.pointerId !== prise.id) ret
 addEventListener("pointercancel", () => { if (prise){ prise = null; lache(); pion(); } }); let fini = -1e4;
 $("nav").addEventListener("click", e => { if (performance.now() - fini < 350){ e.preventDefault(); e.stopImmediatePropagation(); } }, true); $("nav").addEventListener("dragstart", e => e.preventDefault());
 
-ouvre(location.hash.slice(1));
+/* Le lever de rideau. Tout ce qu'on va voir est prêt, alors la page apparaît ; ensuite, sans bruit, les autres se préparent */
+(async () => {
+  const h = location.hash.slice(1), v = PAGES.includes(h) ? h : "prier", F = document.fonts; marque(v); presse++; if (v === "prier") installe(v); else differees();
+  await Promise.race([Promise.all([...F ? ["20px Isabelle", "20px Copiste", '500 16px "Alegreya Sans"', '700 16px "Alegreya Sans"'].map(f => F.load(f).catch(() => 0)) : [], ...plume.im.map(i => i.decode().catch(() => 0)), essentiel(v)]), delai(8000)]);
+  if (appel && page && page !== v) return void document.documentElement.classList.add("leve");
+  memo.clear(); if (page === "prier"){ marque(page); dessine(); rendre(); } else installe(v); await Promise.race([Promise.all([...document.querySelectorAll("#txt img,#fleur:not([hidden])")].map(i => i.decode().catch(() => 0))), delai(1500)]);
+  presse--; requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add("leve")));
+  await delai(900); differees(); for (const p of PAGES) if (p !== page) FILE.push(() => essentiel(p)); FILE.push(repete); if (!PAUME) for (const p of PAGES) if (p !== page) FILE.push(...ENSUITE[p]()); ouvrier();
+})();
+/* la carte graphique a tout oublié (mise en veille, pilote relancé) : on reprend la page au début */
+$("#lueur").addEventListener("contextrestored", () => location.reload()); $("#toile").addEventListener("contextrestored", () => location.reload());
+/* après un clic, un bouton ne garde pas le contour du clavier ; et rien ne se tire avec la souris */
+addEventListener("click", e => { const b = e.detail && e.target.closest && e.target.closest("button,a"); if (b && b === document.activeElement) b.blur(); });
+addEventListener("dragstart", e => e.preventDefault());
+document.querySelectorAll('a[href^="http"]').forEach(a => { a.target = "_blank"; a.rel = "noopener"; });      // un autre site s'ouvre à côté : celui-ci reste où il est
 let taille = innerWidth + "x" + innerHeight;
 addEventListener("resize", () => { const n = innerWidth + "x" + innerHeight; if (n !== taille){ taille = n; if (page === "prier"){ dessine(); rendre(); } else if (page === "histoire"){ monteHist(); BIBLIO.monte(); } else if (page === "bienfaits") monteBien(); else monteCal(); etiquettes(); } });
 if (document.fonts) document.fonts.ready.then(() => { memo.clear(); pion(); if (page === "bienfaits") monteBien(); if (page === "calendrier" && ro) monteCal(); if (page === "prier"){ dessine(); rendre(); } });

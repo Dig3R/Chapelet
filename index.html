@@ -27,7 +27,7 @@
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101d47;--b:16 29 71;--deep:#0a1434;--soft:#b9c8f3;--line:#6078bd;--blue:#14265c}}
 :root[data-theme=dark]{--bg:#101d47;--b:16 29 71;--deep:#0a1434;--soft:#b9c8f3;--line:#6078bd;--blue:#14265c}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}html{overscroll-behavior:none;touch-action:manipulation}
+html,body{height:100%}html{overscroll-behavior:none;touch-action:manipulation}@media(prefers-reduced-motion:no-preference){html:not(.loupe9) :is(nav,#veille,#ciel,#scene,#livre:not(.pose) #lutrin,#livre:not(.pose) #feuille){touch-action:pinch-zoom}}
 /* rien ne se sélectionne ni ne se tire : ni le texte, ni les images */
 html{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}a{-webkit-touch-callout:default}img,a{-webkit-user-drag:none}
 /* le lever de rideau : la page apparaît d'un seul coup, quand tout ce qu'on va voir est prêt. Si la connexion est lente, le logo s'allume en attendant */
@@ -169,14 +169,14 @@ svg{display:block;width:100%;height:100%;overflow:visible}
 #orne{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}html:not([data-p=prier]) #orne{display:none}
 #orne img{position:absolute;display:none;transition:opacity .8s}
 /* sur téléphone : une feuille d'acanthe sort de chaque coin, derrière le chapelet */
-body:not(.large) #orne img{display:block}body:not(.large) #orne .haut{left:calc(var(--f,1)*-26px);top:58px;height:calc(var(--f,1)*224px);transform:rotate(8deg)}body:not(.large) #orne .roses{right:calc(var(--f,1)*-24px);top:calc(64px + var(--f,1)*388px);height:calc(var(--f,1)*236px);transform:rotate(-10deg);-webkit-mask-image:linear-gradient(#000 40%,transparent 60%);mask-image:linear-gradient(#000 40%,transparent 60%)}
+body:not(.large) #orne img{display:block}body:not(.large) #orne .haut{left:calc(var(--f,1)*-36px);top:70px;height:calc(var(--f,1)*168px);transform:rotate(25deg)}body:not(.large) #orne .roses{right:calc(var(--f,1)*-34px);top:calc(64px + var(--f,1)*390px);height:calc(var(--f,1)*270px);-webkit-mask-image:linear-gradient(#000 28%,transparent 42%);mask-image:linear-gradient(#000 28%,transparent 42%)}
 .large #orne img{display:block}.large #orne .roses{right:max(0px,calc((100vw - 1760px)/2));bottom:0;max-height:min(92vh,900px);max-width:var(--d)}.large #orne .haut{left:max(0px,calc((100vw - 1760px)/2));top:0;max-height:min(82vh,800px);max-width:var(--g)}
 /* téléphone couché */
 .couche #txt :is(.w,.n){font-size:max(13px,.8em)}.couche #txt .r{font-size:max(14px,.9em)}.couche #txt :is(.n,.r){margin-top:.35em}.couche #txt h2{margin:0 0 .25em}.couche #txt button{min-height:36px;margin-top:.2em}
 .couche #ros,.couche #couronne{position:absolute;left:0;top:0;right:auto;bottom:auto;width:var(--wr);height:100%}
 .couche #pane{left:calc(var(--wr) + 20px);right:0;top:0;height:calc(100% - 62px);background:#ecdec7 url(images/velin-page.webp) 50% 40%/cover;border-radius:2px;box-shadow:0 1px 0 #d8c7a2,0 2px 0 #b59f74,0 3px 1px #4e3f28,0 10px 22px #060f3680}.couche #pane::after{content:"";position:absolute;inset:0;border:6px solid #ecdec7;border-image:url(images/filet.webp) 20 stretch;pointer-events:none}
 .couche #plume{height:100%}.couche #nav.couche9,.couche.petit #nav{left:calc(var(--wr) + 212px);right:0;bottom:4px;gap:10px}.couche.petit #nav button{height:46px}.couche.petit #prev{flex:0 1 118px;font-size:19px!important}.couche.petit #next{font-size:20px}.couche.petit #next img{height:22px}.couche.petit #next span{font-size:14px}
-.couche.petit #choix{left:calc(var(--wr) + 20px);width:180px;bottom:4px;height:46px}.couche #reglages{max-width:600px}.couche .groupe button{min-height:44px;padding:2px 6px}.couche .groupe p{font-size:19px;margin-bottom:0}.couche #orne .roses{display:none!important}
+.couche.petit #choix{left:calc(var(--wr) + 20px);width:180px;bottom:4px;height:46px}.couche #reglages{max-width:600px}.couche .groupe button{min-height:44px;padding:2px 6px}.couche .groupe p{font-size:19px;margin-bottom:0}.couche #orne img{display:none!important}
 /* la nuit, le parchemin baisse d'un ton, comme sous une bougie */
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) :is(#ros image[href^=velin],#fleur,#orne img,#couronne){filter:brightness(.84)}:root:not([data-theme=light]) #txt{--nuit9:.84}:root:not([data-theme=light]) .couche #pane{background-blend-mode:multiply;background-color:#d6d6d6}}:root[data-theme=dark] :is(#ros image[href^=velin],#fleur,#orne img,#couronne){filter:brightness(.84)}:root[data-theme=dark] #txt{--nuit9:.84}
 </style>
@@ -280,7 +280,7 @@ body:not(.large) #orne img{display:block}body:not(.large) #orne .haut{left:calc(
 #livre .revient,#livre .revient::after{animation-direction:reverse}
 @keyframes tourne{to{transform:rotateY(-104deg)}}@keyframes assombrit{from{opacity:0}to{opacity:.5}}
 #seuil-livre,.dates li{position:absolute;z-index:2;left:var(--tx);width:var(--tw);will-change:transform,opacity}#seuil-livre{top:var(--ys)}
-#livre .dates{list-style:none}#livre .dates li{top:var(--yl)}#livre .dates b{display:block;margin-top:calc(var(--fd)*-.52);font:700 var(--fd)/1 Isabelle,Copiste,Fondamento,"Palatino Linotype",Palatino,serif;color:#ffd98a;white-space:nowrap}
+#livre:not(.pose) :is(#seuil-livre,.dates li){visibility:hidden}#livre .dates{list-style:none}#livre .dates li{top:var(--yl)}#livre .dates b{display:block;margin-top:calc(var(--fd)*-.52);font:700 var(--fd)/1 Isabelle,Copiste,Fondamento,"Palatino Linotype",Palatino,serif;color:#ffd98a;white-space:nowrap}
 #seuil-livre p,#livre .dates span{display:block;font:400 clamp(18.5px,5vw,24px)/1.28 Isabelle,Copiste,Fondamento,"Palatino Linotype",Palatino,serif}#livre .dates span{margin-top:.34em}
 #cote-livre{position:absolute;right:12px;bottom:10px;z-index:1;text-align:right;font-size:14px;line-height:1.3;color:#cdd9fb}#cote-livre b{display:block;color:#fff}#cal:not(.duo) #cote-livre{display:none}
 /* sans animation, ou écran trop bas : le livre se pose dans la page, et ses deux flèches se voient */
@@ -779,8 +779,8 @@ async function pyramide9(f, i, W, H, gros){
 }
 let OUV = null, nOuv = 0; const ATT = new Map();
 function ouvreImage(f){
-  if (OUV === null) try { if (location.protocol === "file:") throw 0; const w = new Worker(URL.createObjectURL(new Blob(["postMessage([0]);onmessage=async e=>{const [n,u,p]=e.data;try{const r=await fetch(u);if(!r.ok)throw 0;let b=await createImageBitmap(await r.blob()),g=null;const W=b.width,H=b.height,k=W*H<1.5e6?1:e.data[3];if(p)g=await createImageBitmap(b,p[0],p[1],p[2],p[3]);if(k<1){const q=await createImageBitmap(b,{resizeWidth:Math.round(W*k),resizeHeight:Math.round(H*k),resizeQuality:'high'});b.close();b=q}postMessage([n,b,W,H,g],g?[b,g]:[b])}catch(x){postMessage([n])}}"], {type: "text/javascript"}))); let vit = false; setTimeout(() => { if (!vit) w.onerror(); }, 1200); w.onmessage = e => { vit = true; const [n, b, W, H, g] = e.data, a = ATT.get(n); if (!a){ if (b) b.close(); if (g) g.close(); return; } ATT.delete(n); b ? a[0]([b, W, H, g]) : a[1](); }; w.onerror = () => { OUV = false; for (const a of ATT.values()) a[1](); ATT.clear(); }; OUV = w; } catch(e){ OUV = false; }
-  if (!OUV) return Promise.reject(); const n = ++nOuv; return new Promise((bon, mal) => { ATT.set(n, [bon, mal]); OUV.postMessage([n, new URL(f, location.href).href, PRES[f], finesse(f, 9e3, 9e3)]); setTimeout(() => { if (ATT.delete(n)) mal(); }, 9000); });
+  if (OUV === null) try { if (!PAUME || location.protocol === "file:") throw 0; const w = new Worker(URL.createObjectURL(new Blob(["postMessage([0]);onmessage=async e=>{const [n,u,p]=e.data;try{const r=await fetch(u);if(!r.ok)throw 0;let b=await createImageBitmap(await r.blob()),g=null;const W=b.width,H=b.height,k=W*H<1.5e6?1:e.data[3];if(p)g=await createImageBitmap(b,p[0],p[1],p[2],p[3]);if(k<1){const q=await createImageBitmap(b,{resizeWidth:Math.round(W*k),resizeHeight:Math.round(H*k),resizeQuality:'high'});b.close();b=q}postMessage([n,b,W,H,g],g?[b,g]:[b])}catch(x){postMessage([n])}}"], {type: "text/javascript"}))); let vit = false; setTimeout(() => { if (!vit) w.onerror(); }, 1200); w.onmessage = e => { vit = true; const [n, b, W, H, g] = e.data, a = ATT.get(n); if (!a){ if (b) b.close(); if (g) g.close(); return; } ATT.delete(n); b ? a[0]([b, W, H, g]) : a[1](); }; w.onerror = () => { OUV = false; for (const a of ATT.values()) a[1](); ATT.clear(); }; OUV = w; } catch(e){ OUV = false; }
+  if (!OUV) return Promise.reject(); const n = ++nOuv; return new Promise((bon, mal) => { ATT.set(n, [bon, mal]); OUV.postMessage([n, new URL(f, document.baseURI).href, PRES[f], finesse(f, 9e3, 9e3)]); setTimeout(() => { if (ATT.delete(n)) mal(); }, 5000); });
 }
 function prepare(f){
   if (POT[f]) return POT[f].fini; const q = POT[f] = {toile: null};
@@ -1031,8 +1031,8 @@ const FLECHE = (() => {
   return `M${a}C${b} ${c} ${d}M${d}${bec(.55)}M${d}${bec(-.55)}`;
 })();
 function dessine(){
-  const W = document.documentElement.clientWidth, V9 = HE() - $("header").offsetHeight, couche = W >= 480 && HE() < 480 && W / HE() > 1.25, w = couche ? Math.max(110, (V9 - 12) * GEO.W / GEO.H) : Math.max(268, Math.min(W, 560, (V9 - 4) * GEO.W / GEO.H)), f = w / GEO.W, S9 = $("#stage"), P9 = $("#pane");
-  document.body.classList.toggle("couche", couche); document.body.classList.toggle("large", !couche && W - w > 2 * 186); document.body.classList.toggle("petit", f < .846); S9.style.setProperty("--marge", couche ? "0px" : (W - w) / 2 + "px"); S9.style.setProperty("--wr", w + "px"); $("#orne").style.setProperty("--f", f); for (const [k, v] of [["--g", 1.25 * ((W - w) / 2 - 235)], ["--d", (W - w) / 2 - 213]]) $("#orne").style.setProperty(k, (v < 60 ? 0 : v) + "px");
+  const W = document.documentElement.clientWidth, V9 = HE() - $("header").offsetHeight, couche = W >= 480 && HE() < (PAUME ? 480 : 545) && W / HE() > 1.25, w = couche ? Math.max(110, (V9 - 12) * GEO.W / GEO.H) : Math.max(268, Math.min(W, 560, (V9 - 4) * GEO.W / GEO.H)), f = w / GEO.W, S9 = $("#stage"), P9 = $("#pane");
+  document.body.classList.toggle("couche", couche); document.body.classList.toggle("large", !couche && W - w > 2 * 198); document.body.classList.toggle("petit", f < .846); S9.style.setProperty("--marge", couche ? "0px" : (W - w) / 2 + "px"); S9.style.setProperty("--wr", w + "px"); $("#orne").style.setProperty("--f", f); for (const [k, v] of [["--g", 1.25 * ((W - w) / 2 - 235)], ["--d", (W - w) / 2 - 213]]) $("#orne").style.setProperty(k, (v < 60 ? 0 : v) + "px");
   Object.assign(S9.style, {width: (couche ? Math.min(W - 28, 880) : w) + "px", height: GEO.H * f + "px"});
   G = {f, t: couche ? 1 : f, a: GEO.a * f, b: GEO.b * f, cx: GEO.cx * f, cy: GEO.cy * f, r: couche ? [P9.offsetLeft + 17, P9.offsetTop + 9, P9.offsetLeft + P9.offsetWidth - 17, P9.offsetTop + P9.offsetHeight - 9] : null};      // r : le feuillet à côté du chapelet, téléphone couché
 }
@@ -1255,7 +1255,7 @@ let dernier = 0;
 document.addEventListener("keydown", e => {
   if (e.key === "Escape" && $("#choix").getAttribute("aria-expanded") === "true"){ panneau(false); return $("#choix").focus(); }
   const sur = e.target.closest && e.target.closest("button,a"), v = page === "prier" || SALLE.open || e.ctrlKey || e.metaKey || e.altKey ? 0 : {ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1}[e.key] || (e.key === " " && !sur ? e.shiftKey ? -1 : 1 : 0) || (page !== "calendrier" && {ArrowRight: 1, ArrowLeft: -1}[e.key]) || 0;
-  if (v){ Z9 = null; if (avance(v) || /Left|Right/.test(e.key)) e.preventDefault(); return; }
+  if (v){ Z9 = null; if (avance(v, e.repeat) || /Left|Right/.test(e.key)) e.preventDefault(); return; }
   if (page === "bienfaits" || page === "histoire") return;
   const d = {ArrowRight: 1, ArrowLeft: -1}[e.key] , bouton = e.target.closest && e.target.closest("#nav") && (e.key === "Enter" || e.key === " ");
   if (!d && !(bouton && page === "prier")) return;
@@ -1492,9 +1492,9 @@ function deplie(c, E, s, tx, ty, z, dx, dy, w, h){
 let hv = 0; const arretH = p => { let j = 0; while (j < FIN - 1 && p >= ARRETS[j + 1]) j++; const l = ARRETS[j + 1] - ARRETS[j]; return ARRETS[suivant((p - ARRETS[j]) / l, l * sc.pas) ? j + 1 : j]; };
 function suitH(t){
   if (!sc || page !== "histoire"){ hr = 0; return; }
-  const dt = Math.max(1, Math.min(64, t - ht || 16)) / 1000, y = scrollY, libre = !tenu && y < ARRETS[FIN] * sc.pas, pose = t - bougeB > 130; let c = cibleH(); ht = t;
+  const dt = Math.max(1, Math.min(64, t - ht || 16)) / 1000, y = scrollY + decal, libre = !tenu && y < ARRETS[FIN] * sc.pas, pose = t - bougeB > 130; let c = cibleH(); ht = t;
   if (libre){ c = arretH(c); if (pose && Math.abs(c * sc.pas - y) > 1.5 && !ZOOM()) scrollTo(0, c * sc.pas); }
-  [hs, hv] = amorti(hs, c, hv, T9 && T9.mode === 1 ? .13 : .42, Math.max(2.8, 1.2 * Math.abs(c - hs)), dt); peint(); hr = hs === c && (!libre || pose) ? 0 : requestAnimationFrame(suitH);
+  [hs, hv] = amorti(hs, c, hv, T9 && T9.mode === 1 ? .13 : .42, Math.max(2.8, 1.2 * Math.abs(c - hs)), dt); if (hs !== sc.vu9){ peint(); sc.vu9 = hs; } hr = hs === c && (!libre || pose) ? 0 : requestAnimationFrame(suitH);
 }
 const reveilH = () => { if (page === "histoire" && sc && !hr){ ht = performance.now(); hr = requestAnimationFrame(suitH); } }; addEventListener("scroll", reveilH, {passive: true});
 $("#commence").onclick = () => { location.hash = "prier"; ouvre("prier"); };
@@ -1689,7 +1689,7 @@ function suitB(t){
   const but = c < PB.fin ? PB.aimant(c, sensB) : c; if (pose && but !== c && !ZOOM()) scrollTo(0, but * vb.pas); if (!tenu) c = but;                       // le doigt levé, elle finit son trajet d'un seul élan
   if (!saut){
     const a = PB.etat(bs), z = PB.etat(c); g = z - a;
-    if (Math.abs(g) > (doigtB ? 3.4 : 1.7)){ const n = g > 0 ? Math.floor(a + 1e-6) : Math.ceil(a - 1e-6), k = Math.abs(a - n), v = n + Math.sign(g), simple = SCENES[n].vol && SCENES[v].vol && n + v !== 11; if (k < (simple ? .3 : .06)) saut = {a: n, b: Math.round(z), t: k, v: Math.abs(bv)}; }
+    if (Math.abs(g) > 3.4){ const n = g > 0 ? Math.floor(a + 1e-6) : Math.ceil(a - 1e-6), k = Math.abs(a - n), v = n + Math.sign(g), simple = SCENES[n].vol && SCENES[v].vol && n + v !== 11; if (k < (simple ? .3 : .06)) saut = {a: n, b: Math.round(z), t: k, v: Math.abs(bv)}; }
   }
   if (saut){
     const s = Math.sign(saut.b - saut.a), n = Math.round(PB.etat(c)); if (saut.t < .45 && (n - saut.a) * s > 1) saut.b = n;                      // dans le noir, elle peut encore changer de destination
@@ -1699,13 +1699,13 @@ function suitB(t){
   } else {
     const a = PB.etat(bs), n = c > bs ? Math.min(NB, Math.floor(a + 1e-6) + 1) : Math.max(0, Math.ceil(a - 1e-6) - 1), m = Math.min(n, NB - 1); let v = c;
     if (!prete(n) && (attente += dt) < 5) v = c > bs ? Math.min(c, PB.F[n - 1] + .45 * PB.P[n - 1]) : Math.max(c, PB.F[m] + .55 * PB.P[m]); else if (v === c && prete(n)) attente = 0;
-    [bs, bv] = amorti(bs, v, bv, .5, .56 * (1 + 2.6 * Math.max(0, Math.abs(PB.etat(v) - a) - 1.02)), dt);      // un arrêt à la fois, d'un pas tranquille ; si les gestes s'enchaînent, plus vite
+    const main9 = tenu && T9 && T9.mode === 1; [bs, bv] = amorti(bs, v, bv, main9 ? .11 : .5, main9 ? 6 : .56 * (1 + 2.6 * Math.max(0, Math.abs(PB.etat(v) - a) - 1.02)), dt);      // un arrêt à la fois, d'un pas tranquille ; si les gestes s'enchaînent, plus vite
   }
   if (allume < 1 && chargeB("veillee-0")){ allume = Math.min(1, allume + dt / 1.9); if (allume > .75 && !AMBRE) ambre(); else if (allume > .5) bois($("#lueur").getContext("2d")); }
   const vole = saut || PB.etat(bs) % 1; if (!vole) dernX = null;
-  br = !pose || saut || bs !== c || allume < 1 ? requestAnimationFrame(suitB) : 0; if (y < PB.fin * vb.pas + vb.h) peintB(false, vole);
+  br = !pose || saut || bs !== c || allume < 1 ? requestAnimationFrame(suitB) : 0; const fixe9 = !vole && bs === c && allume === 1 ? bs + 1 : 0; if (y < PB.fin * vb.pas + vb.h && !(fixe9 && vb.posee === fixe9)) peintB(false, vole); vb.posee = fixe9;
 }
-const vaB = n => { scrollTo({top: n ? (PB.D[n] + .1) * vb.pas + 1 : 0, behavior: scrollY > PB.fin * vb.pas + 4 ? "smooth" : "auto"}); reveil(); };      // sur la route, l'écran est fixe : on change de place d'un coup, et la lumière fait le trajet
+const vaB = n => { const y = n ? (PB.D[n] + .1) * vb.pas + 1 : 0; if (doigtB && scrollY <= PB.fin * vb.pas + 4) vise9(y); else scrollTo({top: y, behavior: scrollY > PB.fin * vb.pas + 4 ? "smooth" : "auto"}); reveil(); };      // sur la route, l'écran est fixe : on change de place d'un coup, et la lumière fait le trajet
 /* ---------- Qui recommande le chapelet ? : quatre feuillets pendent dans la nuit. On en prend un en main : il se penche vers nous et s'éclaire. Quand les quatre sont lus, le jour se lève ---------- */
 const VOIX = [...document.querySelectorAll(".temoin")], FE = VOIX.map((v, i) => ({v, m: v.querySelector(".main9"), o: v.querySelector(".ombre9"), n: v.querySelector("s"), u: v.querySelector(".main9>u"), r: [-1.4, 1.1, -.9, 1.3][i], p: 0, vp: 0, b: .36, a: 0, va: 0, x: 0, y: 0, tx: 0, ty: 0, cx: 0, cy: 0})), LUS = new Set(), MAIN = {x: 0, y: 0, la: 0, gx: 0, gy: 0, sx: -1, sy: -1};
 let zA = null, pris = -1, jourA = 0, ondeA = 0, luA = 0, rafA = 0, tA = 0, venu = 0;
@@ -2020,7 +2020,7 @@ const LIVRE = (() => {
     }
     if (duo){
       const c1 = borne(260, 860, w * .35), tx = c1 + (parseFloat(getComputedStyle($("#cal")).columnGap) || 20), h0 = $("#cal").classList.contains("ample") ? 30 : 74, place = H - h0 - 40;
-      m.bh = Math.min(place, c1 * .86 * 22 / 15); m.bw = m.bh * 15 / 22; m.bx = Math.max(14, (c1 - m.bw) * .42); m.by = h0 + (place - m.bh) * .5; m.e = borne(1, 1.9, m.bw / 280); m.tx = tx; m.tw = w - tx; m.ys = 0;
+      const tient9 = (h0, place) => { m.bh = Math.min(place, c1 * .86 * 22 / 15); m.bw = m.bh * 15 / 22; m.bx = Math.max(14, (c1 - m.bw) * .42); m.by = h0 + (place - m.bh) * .5; }; tient9(h0, place); if (m.by < 72 && m.bx + m.bw + 20 > $("nav").getBoundingClientRect().left - 64) tient9(74, H - 114); m.e = borne(1, 1.9, m.bw / 280); m.tx = tx; m.tw = w - tx; m.ys = 0;
       m.yl = m.by + m.bh * .43; m.fd = Math.min(m.tw / 6.4, H * .155, 170); m.gap = borne(120, 250, H * .235); m.pas = borne(210, 340, H * .44);
       const xd = m.bx + m.bw, ye = m.yl - borne(60, 130, m.bh * .17), x = m.xr = Math.min(xd + (tx - xd) * .5, tx - 50 * m.e), yv = m.yl - 14 * m.e; trace(m, [[xd - 80, ye - 6], [xd + (x - xd) * 1.08, ye - 12], [x, ye + (yv - ye) * .3], [x, yv]], yv);
     } else {
@@ -2058,10 +2058,10 @@ const LIVRE = (() => {
   /* on ne s'arrête jamais entre deux pages. Sous le doigt, la corde bouge un peu ; dès qu'on lâche, la page suivante se tourne d'elle-même, ou l'on revient à la précédente */
   const cible = t => {
     if (!g.tient) return NB; const p = borne(0, NB, -haut / g.pas); if (tenu){ if (Math.abs(p - cran) > .55) cran = Math.round(p); return borne(0, NB, cran + (p - cran) * .16); }
-    const n = Math.min(NB - 1, Math.floor(p + 1e-6)); cran = suivant(p - n, g.pas) ? n + 1 : n; if (haut < 0 && p < NB && (cran || g.duo) && t - bougeB > 130 && Math.abs(cran * g.pas + haut) > 1.5 && !ZOOM()) scrollTo(0, scrollY + haut + cran * g.pas); return cran;
+    const n = Math.min(NB - 1, Math.floor(p + 1e-6)); cran = suivant(p - n, g.pas) ? n + 1 : n; if (haut < 0 && p < NB && (cran || g.duo) && t - bougeB > 130 && Math.abs(cran * g.pas + haut) > 1.5 && virt === null && !ZOOM()) scrollTo(0, scrollY + haut + cran * g.pas); return cran;
   };
-  const pas9 = (d, e = 0) => { if (!g || !g.tient) return null; lire(); const h = haut - e; if (h > 2 || -h > (NB + .5) * g.pas) return null; const n = borne(0, NB, Math.round(-h / g.pas)), o = scrollY + haut, m = n + d; return m < (g.duo ? 0 : 1) || m > NB ? null : [o + n * g.pas, o + m * g.pas, 1]; };
-  const occupe = d => !!g && g.tient && (cran - s) * d > .3, reste = () => g && g.tient ? Math.abs(cran - s) : 0, page9 = () => { if (!g || !g.tient) return 0; lire(); return borne(0, NB, Math.round(-haut / g.pas)); }, ou = n => { if (!g || !g.tient) return null; lire(); return scrollY + haut + n * g.pas; }, pas = d => { const c = pas9(d); if (!c) return false; scrollTo(0, c[1]); reveille(); return true; };
+  const pas9 = (d, e = 0) => { if (!g || !g.tient) return null; lire(); const h = haut - e; if (h > 2 || -h > (NB + .5) * g.pas) return null; const n = borne(0, NB, Math.round(-h / g.pas)), o = scrollY + haut + decal, m = n + d; return m < (g.duo ? 0 : 1) || m > NB ? null : [o + n * g.pas, o + m * g.pas, 1]; };
+  const occupe = d => !!g && g.tient && (cran - s) * d > .3, reste = () => g && g.tient ? Math.abs(cran - s) : 0, page9 = () => { if (!g || !g.tient) return 0; lire(); return borne(0, NB, Math.round(-haut / g.pas)); }, ou = n => { if (!g || !g.tient) return null; lire(); return scrollY + haut + decal + n * g.pas; }, pas = d => { const c = pas9(d); if (!c) return false; vise9(c[1]); reveille(); return true; };
   const feuillette = d => { if (g && g.tient) pas(d); else tourne(feuille + d, d); };      // au clic ou au doigt, comme en descendant
   function reveille(){ if (!raf && g && page === "calendrier"){ t0 = performance.now(); raf = requestAnimationFrame(suit); } }
   function suit(t){
@@ -2193,7 +2193,7 @@ void main(){
   calme.addEventListener && calme.addEventListener("change", () => { if (page === "calendrier" && ro){ g = null; monte(); } });
   /* le mois choisi en haut est la page à laquelle le livre s'ouvre */
   const ouvreAu = m => { if (m === m0 && feuille >= 0) return; m0 = m; ecris(); if (g && g.tient) mesure(g); if (feuille < 0 || etape === 0) tourne(m, 0); marque12(); };
-  return {monte, reveille, ouvreAu, pas, pas9, occupe, reste, page: page9, ou, NB};
+  return {monte, reveille, ouvreAu, pas, pas9, occupe, reste, page: page9, ou, NB, lit: () => !!M.b};
 })();
 const choisit = d => { choisi = d; mois = new Date(d.getFullYear(), d.getMonth(), 1); calendrier(); };
 /* en changeant de mois, on arrive sur le jour le plus proche d'aujourd'hui : le dernier d'un mois passé, le premier d'un mois à venir */
@@ -2216,8 +2216,8 @@ $("#cal").onclick = e => {
 };
 
 /* ---------- Butées : dès qu'on lâche, la page va d'elle-même à l'endroit suivant, ou revient au précédent, selon où l'on est ---------- */
-const ZOOM = () => !!window.visualViewport && visualViewport.scale > 1.02;      // la page est grossie à deux doigts : on la laisse se promener librement
-let doigtB = false, calT = 0, versR = 0, versS = 0, versY = 0, versV = 0, decal = 0, apres9 = 0; const FINP = () => document.documentElement.scrollHeight - innerHeight, HAUT = e => e.getBoundingClientRect().top + scrollY;
+const ZOOM = () => !!window.visualViewport && visualViewport.scale > (PAUME ? 1.02 : 1.12);      // la page est grossie à deux doigts : on la laisse se promener librement
+let doigtB = false, calT = 0, versR = 0, versS = 0, versY = 0, versV = 0, decal = 0, apres9 = 0; let virt = null, but9 = 0, rat9 = 0, ratT = 0; const FINP = () => document.documentElement.scrollHeight - innerHeight, HAUT = e => e.getBoundingClientRect().top + scrollY;
 /* t : la part du chemin déjà faite ; l : sa longueur. On finit dans le sens du geste, sauf si l'on a à peine bougé */
 function suivant(t, l){ const d = Math.min(.2, (doigtB ? 90 : 40) / l); return t > (sensB < 0 ? 1 - d : d); }
 /* les endroits où l'on peut s'arrêter, du haut en bas de la page : [début, fin]. Plus grand que l'écran, un endroit se parcourt librement */
@@ -2229,28 +2229,38 @@ function zones(){
   const S = $("#semaine"), F = $("#fetes"), K = $("#course-livre"), T = $("#livre>h3"), k = HAUT(K), c = k + K.offsetHeight - innerHeight, p = $("#livre").classList.contains("pose") ? 0 : (K.offsetHeight - $("#lutrin").offsetHeight) / LIVRE.NB, pied = e => HAUT(e) + e.offsetHeight - innerHeight;
   return [z(0, HAUT(ro.duo ? $("#mur9") : S) - innerHeight), ...ro.duo ? [z(HAUT($("#mur9")), pied($("#mur9"))), z(HAUT(S), pied(S)), ...F.hidden ? [] : [z(HAUT(F), pied(F))]] : [z(HAUT(S), HAUT($("#livre")) + 24 - innerHeight)], ...T && p ? [z(HAUT(T) - 84, 0), z(k + p, c)] : [z(T ? HAUT(T) - 84 : k, c)]];
 }
-function glisseVers(y, v = versR ? versV : 0){                  // la page glisse toute seule jusqu'à y, comme au bout d'un ressort. v : l'élan de départ, en points par seconde
-  cancelAnimationFrame(versR); versR = versV = 0; const a = scrollY; versY = Math.max(0, Math.min(FINP(), y)); const d = versY - a; versS = Math.sign(d); if (Math.abs(d) < 1) return; if (v * d < 0) v = 0;
-  const w = Math.max(6.8 / Math.min(1.25, .7 + .0007 * Math.abs(d)), Math.abs(v / d)), k = w * d - v, t0 = performance.now(), fini = () => { versR = versV = 0; if (apres9){ const s = apres9; apres9 = 0; avance(s); } };
-  const pas = t => { const s = Math.max(0, t - t0) / 1000, e = Math.exp(-w * s), r = (d + k * s) * e; versV = (v + w * k * s) * e; if (Math.abs(r) < .7){ scrollTo(0, versY); return fini(); } scrollTo(0, versY - r); versR = requestAnimationFrame(pas); }; versR = requestAnimationFrame(pas);
+/* virt : l'endroit que l'écran fixe montre déjà ; la page le rattrape peu à peu */
+function rattrape(t){
+  rat9 = 0; if (virt === null || versR) return; const d = but9 - scrollY, l = Math.max(.75, Math.abs(d) / 1400) * Math.min(34, Math.max(8, t - ratT)), fin = Math.abs(d) <= l; ratT = t; scrollTo(0, fin ? but9 : scrollY + Math.sign(d) * l);
+  if (fin && virt === but9 && !(T9 && T9.mode === 1)){ virt = null; decal = 0; return; } decal = virt - scrollY; if (!fin) rat9 = requestAnimationFrame(rattrape);
+}
+function vise9(y){ if (versR){ cancelAnimationFrame(versR); versR = versV = 0; } if (!doigtB){ scrollTo(0, y); return anime9(); } virt = but9 = y; decal = y - scrollY; bougeB = performance.now(); anime9(); if (!rat9){ ratT = performance.now(); rat9 = requestAnimationFrame(rattrape); } }
+function glisseVers(y, v = versR ? versV : 0, d0 = scrollY, t9 = 0){                  // la page glisse toute seule jusqu'à y, comme au bout d'un ressort. v : l'élan de départ, en points par seconde
+  cancelAnimationFrame(versR); versR = versV = 0; const a = d0; versY = Math.max(0, Math.min(FINP(), y)); const d = versY - a; versS = Math.sign(d); if (Math.abs(d) < 1) return; if (v * d < 0) v = 0;
+  const w = Math.max(6.8 / Math.min(1.25, .7 + .0007 * Math.abs(d)), Math.abs(v / d)), k = w * d - v; let t0 = performance.now(), s = t9 ? Math.min(.05, Math.max(0, t0 - t9) / 1000) : 0; const fini = () => { virt = null; decal = 0; versR = versV = 0; if (apres9){ const s = apres9; apres9 = 0; avance(s, true); } };
+  const pas = t => {
+    s += Math.min(.034, Math.max(0, t - t0) / 1000); t0 = Math.max(t, t0); const e = Math.exp(-w * s), r = (d + k * s) * e; versV = (v + w * k * s) * e; if (Math.abs(r) < .7){ scrollTo(0, versY); return fini(); }
+    scrollTo(0, versY - r); if (virt !== null){ if ((virt - scrollY) * versS > 0) decal = virt - scrollY; else { virt = null; decal = 0; } } versR = requestAnimationFrame(pas);
+  }; versR = requestAnimationFrame(pas);
 }
 function cale(){
-  if (tenu || versR || calme.matches || SALLE.open || ZOOM()) return; const Z = zones(), y = scrollY; if (!Z) return;
+  if (!tenu && !versR) Z9 = null;
+  if (tenu || versR || virt !== null || calme.matches || SALLE.open || ZOOM()) return; const Z = zones(), y = scrollY; if (!Z) return;
   for (let n = 1; n < Z.length; n++){ const a = Z[n - 1][1], b = Z[n][0]; if (y > a + 2 && y < b - 2) return glisseVers(suivant((y - a) / (b - a), b - a) ? b : a); }
 }
 const attend = () => { clearTimeout(calT); calT = setTimeout(cale, 90); };
-if (window.visualViewport) visualViewport.addEventListener("resize", () => { if (!ZOOM() && page !== "prier" && page){ attend(); anime9(); } });      // on a cessé de grossir la page : elle se remet en place
+if (window.visualViewport) visualViewport.addEventListener("resize", () => { document.documentElement.classList.toggle("loupe9", ZOOM()); if (!ZOOM() && page !== "prier" && page){ attend(); anime9(); } });      // on a cessé de grossir la page : elle se remet en place
 addEventListener("scroll", attend, {passive: true}); addEventListener("touchstart", () => { doigtB = true; }, {passive: true});
-for (const e of ["mousedown", "keydown"]) addEventListener(e, () => { if (e === "mousedown" && doigtB) return; cancelAnimationFrame(versR); versR = versV = apres9 = 0; }, {passive: true, capture: true});
+for (const e of ["mousedown", "keydown"]) addEventListener(e, x => { if (e === "mousedown" && doigtB || e === "keydown" && !x.ctrlKey && !x.metaKey && !x.altKey && /^(Arrow(Up|Down|Left|Right)|Page(Up|Down)| )$/.test(x.key)) return; cancelAnimationFrame(versR); versR = versV = apres9 = 0; }, {passive: true, capture: true});
 for (const e of ["touchend", "touchcancel"]) addEventListener(e, () => { if (tenu) return; attend(); reveilH(); if (page === "calendrier") LIVRE.reveille(); }, {passive: true});
 
 /* ---------- Un geste, un pas : à la molette, au pavé tactile, au doigt ou au clavier, on va d'un arrêt au suivant, jamais plus loin ---------- */
 /* où mène un pas dans le sens d : [d'ici, jusque-là, 1 si l'écran reste fixe]. Rien quand la page défile librement */
 function pas9(d){
-  const y = versR ? versY : scrollY, Z = zones(); if (!Z) return null;                    // en plein glissement, on compte depuis l'endroit où l'on va
-  if (page === "bienfaits" && y <= PB.fin * vb.pas + 2){ const lieu = n => n ? (PB.D[n] + .1) * vb.pas + 1 : 0, n = Math.round(PB.etat(Math.min(PB.fin, y / vb.pas))); return n + d < 0 ? null : n + d > NB ? [y, zA.haut] : [lieu(n), lieu(n + d), 1]; }
+  const y = versR ? versY : scrollY + decal, Z = zones(); if (!Z) return null;                    // en plein glissement, on compte depuis l'endroit où l'on va
+  if (page === "bienfaits" && y <= PB.fin * vb.pas + 2){ const lieu = n => n ? (PB.D[n] + .1) * vb.pas + 1 : 0, n = Math.round(PB.etat(Math.min(PB.fin, y / vb.pas))); return n + d < 0 ? null : n + d > NB ? [y, zA.haut] : [lieu(n), lieu(n + d), 1, n]; }
   if (page === "histoire" && y <= ARRETS[FIN] * sc.pas + 2){ const p = y / sc.pas, n = ARRETS.reduce((m, a, j) => Math.abs(a - p) < Math.abs(ARRETS[m] - p) ? j : m, 0); return n + d < 0 ? null : n + d > FIN ? [y, Z[1][0]] : [ARRETS[n] * sc.pas, ARRETS[n + d] * sc.pas, 1]; }
-  const l = page === "calendrier" && LIVRE.pas9(d, y - scrollY); if (l) return l;
+  const l = page === "calendrier" && LIVRE.pas9(d, versR ? versY - scrollY : 0); if (l) return l;
   let n = Z.findIndex(z => y <= z[1] + 2); if (n < 0) n = Z.length - 1; const [a, b] = Z[n], v = Z[n + d];
   if (y < a - 2) return [y, d > 0 ? a : Z[n - 1] ? Z[n - 1][1] : 0];
   return (d > 0 ? y < b - 2 : y > a + 2) || !v ? null : [y, d > 0 ? v[0] : v[1]];
@@ -2258,19 +2268,21 @@ function pas9(d){
 /* on est encore en chemin dans ce sens : ce geste-là n'ajoute rien */
 function enRoute(d){
   if (versR) return versS === d && Math.abs(versY - scrollY) > 40;
-  if (page === "bienfaits" && scrollY <= PB.fin * vb.pas + 2) return !!saut || (PB.etat(Math.min(PB.fin, scrollY / vb.pas)) - PB.etat(bs)) * d > .3;
-  if (page === "histoire" && scrollY <= ARRETS[FIN] * sc.pas + 2) return (etat(cibleH()) - etat(hs)) * d > .3;
+  const y = scrollY + decal; if (page === "bienfaits" && y <= PB.fin * vb.pas + 2) return !!saut || (PB.etat(Math.min(PB.fin, y / vb.pas)) - PB.etat(bs)) * d > .3;
+  if (page === "histoire" && y <= ARRETS[FIN] * sc.pas + 2) return (etat(cibleH()) - etat(hs)) * d > .3;
   return page === "calendrier" && LIVRE.occupe(d);
 }
-const anime9 = () => { if (page === "bienfaits") reveil(); else if (page === "histoire") reveilH(); else LIVRE.reveille(); }, rends = (c, v) => { if (c[2]){ scrollTo(0, c[1]); anime9(); } else glisseVers(c[1], v); };
+const anime9 = () => { if (page === "bienfaits") reveil(); else if (page === "histoire") reveilH(); else LIVRE.reveille(); }, rends = (c, v) => { if (c[2]){ bord9(Math.sign(c[1] - c[0])); vise9(c[1]); } else glisseVers(c[1], v); };
+/* à l'intérieur d'un grain, rien ne change à l'écran : on part tout de suite du bord, déjà lancé, et l'image répond au doigt sans attendre */
+function bord9(d, v = 1){ if (page !== "bienfaits" || !vb || saut || !d) return; const e = PB.etat(bs), n = Math.round(e); if (Math.abs(e - n) > 1e-6) return; bs = d > 0 ? PB.F[n] : PB.D[n]; if (v) bv = (n + d < 0 || n + d > NB ? 0 : .5) * d; }
 /* le nombre d'arrêts qu'il reste à passer avant d'être arrivé */
-const reste9 = () => page === "bienfaits" ? vb && scrollY <= PB.fin * vb.pas + 2 ? Math.abs(PB.etat(Math.min(PB.fin, scrollY / vb.pas)) - (saut ? mel(saut.a, saut.b, saut.t) : PB.etat(bs))) : 0 : page === "histoire" ? sc ? Math.abs(etat(cibleH()) - etat(hs)) : 0 : LIVRE.reste();
+const reste9 = () => page === "bienfaits" ? vb && scrollY + decal <= PB.fin * vb.pas + 2 ? Math.abs(PB.etat(Math.min(PB.fin, (scrollY + decal) / vb.pas)) - (saut ? mel(saut.a, saut.b, saut.t) : PB.etat(bs))) : 0 : page === "histoire" ? sc ? Math.abs(etat(cibleH()) - etat(hs)) : 0 : LIVRE.reste();
 /* un geste du doigt alors qu'on est encore en chemin : rien ne s'arrête, on va simplement un arrêt plus loin */
 function enchaine(d){
   const c = pas9(d); if (!versR){ if (c && reste9() < 2.3){ sensB = d; rends(c); } return; }
   if (c && c[2]) apres9 = d; else if (c) glisseVers(c[1]); else { const z = zones().find(z => versY >= z[0] - 2 && versY <= z[1] + 2); if (z) glisseVers(Math.max(z[0], Math.min(z[1], versY + d * innerHeight * .6))); }
 }
-function avance(d){ const c = calme.matches ? null : pas9(d); if (!c) return false; if (!enRoute(d)){ sensB = d; rends(c); } return true; }
+function avance(d, tenue){ const c = calme.matches ? null : pas9(d); if (!c) return false; if (!enRoute(d)){ sensB = d; rends(c); } else if (!tenue) enchaine(d); return true; }
 /* un coup de molette, si fort soit-il, est un seul geste : tant que son élan retombe, rien de neuf. Un nouveau geste : un silence, un autre sens, ou une reprise franche */
 const MOL = {t: 0, v: 0, haut: 0, bas: 0, pas: 0, sens: 0, ou: 0, arme: false}, pointsM = e => e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode ? innerHeight : 1);
 function neufM(x, t){                 // t : l'heure du geste lui-même, même si la page a pris un peu de retard
@@ -2281,27 +2293,30 @@ function neufM(x, t){                 // t : l'heure du geste lui-même, même s
 }
 addEventListener("wheel", e => {
   doigtB = false; if (e.ctrlKey || calme.matches || SALLE.open || page === "prier" || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-  const x = pointsM(e), d = Math.sign(x), neuf = neufM(x, e.timeStamp || performance.now()), c = pas9(d);
-  if (c){ e.preventDefault(); if (neuf) MOL.arme = true; if (MOL.arme && MOL.v > 9 && !enRoute(d)){ MOL.arme = false; sensB = d; rends(c); } return; }
+  const x = pointsM(e), d = Math.sign(x), t = e.timeStamp || performance.now(), pause = t - MOL.t > 180, neuf = neufM(x, t), c = pas9(d);
+  if (pause) MOL.frais = true;
+  if (c){ e.preventDefault(); if (MOL.frais && enRoute(d)){ MOL.arme = false; if (MOL.v > 60){ MOL.frais = false; enchaine(d); } return; } if (neuf) MOL.arme = true; if (MOL.arme && MOL.v > 9 && !enRoute(d)){ MOL.arme = MOL.frais = false; sensB = d; rends(c); } return; }
   if (versR){ if (versS === d) return void e.preventDefault(); cancelAnimationFrame(versR); versR = versV = 0; } const Z = zones(), y = scrollY, n = Z ? Z.findIndex(z => y >= z[0] - 2 && y <= z[1] + 2) : -1; if (n < 0 || !Z[n + d]) return;
   if (neuf) MOL.ou = y; MOL.ou = (d > 0 ? Math.max : Math.min)(MOL.ou, y) + x; const bord = Z[n][d > 0 ? 1 : 0]; if ((MOL.ou - bord) * d > 0){ e.preventDefault(); MOL.arme = false; glisseVers(bord); }      // la page défile, puis s'arrête au bord de la partie
 }, {passive: false});
 /* au doigt : l'image suit un peu, puis va d'elle-même à l'arrêt suivant, ou revient */
 let T9 = null, Z9 = null;
-addEventListener("touchstart", e => { const t = e.touches[0]; if (T9 && T9.mode === 1 && decal){ decal = 0; anime9(); } T9 = e.touches.length > 1 || ZOOM() || calme.matches || SALLE.open || page === "prier" ? null : {x: t.clientX, y: t.clientY, L: [], mode: 0}; const Z = T9 && zones(), y = scrollY; Z9 = Z && Z.find(z => y >= z[0] - 2 && y <= z[1] + 2 && z[1] > z[0] + 4) || null; }, {passive: true});
+addEventListener("touchstart", e => { const t = e.touches[0]; if (T9 && T9.mode === 1 && T9.c && T9.c[2]){ vise9(T9.c[0]); } T9 = e.touches.length > 1 || ZOOM() || calme.matches || SALLE.open || page === "prier" ? null : {x: t.clientX, y: t.clientY, L: [], mode: 0, fixe: !!e.target.closest && !!e.target.closest("nav,#veille,#ciel,#scene,#livre:not(.pose) #lutrin")}; const Z = T9 && zones(), y = scrollY; Z9 = Z && Z.find(z => y >= z[0] - 2 && y <= z[1] + 2 && z[1] > z[0] + 4) || null; }, {passive: true});
 addEventListener("touchmove", e => {
-  const q = T9; if (!q || e.touches.length > 1) return; const t = e.touches[0], dy = q.y - t.clientY, dx = q.x - t.clientX; q.L.push([performance.now(), t.clientY]); if (q.L.length > 6) q.L.shift(); if (q.mode === 2) return;
+  const q = T9; if (!q || e.touches.length > 1 || !q.mode && page === "calendrier" && LIVRE.lit()) return; const t = e.touches[0], dy = q.y - t.clientY, dx = q.x - t.clientX; q.L.push([performance.now(), t.clientY]); if (q.L.length > 6) q.L.shift(); if (q.mode === 2){ const C = scrollY + t.clientY, d = Math.sign(dy); if (d !== q.s9){ q.s9 = d; q.C = C; } else q.C = d > 0 ? Math.max(q.C, C) : Math.min(q.C, C); return; }
   if (!q.mode){
-    if (!dy && !dx) return; const d = Math.sign(dy) || 1; q.c = Math.abs(dy) > Math.abs(dx) && (pas9(d) || versR && versS === d); if (!q.c || !e.cancelable){ q.mode = 2; return; } q.d = d; q.y = t.clientY; Z9 = null; e.preventDefault();
+    if (!dy && !dx) return; const d = Math.sign(dy) || 1; q.c = Math.abs(dy) > Math.abs(dx) && (pas9(d) || versR && versS === d); if (!q.c || !e.cancelable && !q.fixe){ q.mode = 2; return; } q.d = d; q.y = t.clientY; Z9 = null; if (e.cancelable) e.preventDefault();
     if (versR && versS === d || enRoute(d)) q.mode = 3; else { q.mode = 1; if (versR){ cancelAnimationFrame(versR); versR = versV = apres9 = 0; q.c = pas9(d); if (!q.c) q.mode = 2; } } return;
   }
-  e.preventDefault(); const f9 = dy * q.d; if (q.mode === 3){ if (!q.mis && f9 > 12){ q.mis = true; enchaine(q.d); } return; }                    // 3 : encore en chemin ; le geste s'ajoute aussitôt
-  const [a, b, fixe] = q.c, y = a + (b - a) * Math.max(0, Math.min(.42, f9 / Math.abs(b - a))); q.fait = f9; sensB = q.d; if (fixe){ decal = y - scrollY; bougeB = performance.now(); anime9(); } else scrollTo(0, y);      // un écran fixe suit le doigt sans que la page défile
+  if (e.cancelable) e.preventDefault(); const f9 = dy * q.d; if (q.mode === 3){ if (!q.mis && f9 > 12){ q.mis = true; enchaine(q.d); } return; }                    // 3 : encore en chemin ; le geste s'ajoute aussitôt
+  const [a, b, fixe, n9] = q.c; let y = a + (b - a) * Math.max(0, Math.min(.42, f9 / Math.abs(b - a))); q.fait = f9; sensB = q.d;
+  if (fixe){ if (n9 !== undefined && f9 > 0){ const u = q.d > 0 ? n9 : n9 - 1; y = ((q.d > 0 ? PB.F[u] : PB.D[n9]) + q.d * PB.P[u] * .34 * (1 - Math.exp(-f9 / 190))) * vb.pas; bord9(q.d, 0); } if (virt === null) but9 = a; virt = y; decal = y - scrollY; bougeB = performance.now(); anime9(); } else scrollTo(0, y);      // un écran fixe suit le doigt sans que la page défile
 }, {passive: false});
 for (const n of ["touchend", "touchcancel"]) addEventListener(n, e => {
   const q = T9; if (e.touches.length || !q) return; T9 = null; const k = q.L.length, [t0, y0] = q.L[0] || [0, 0], [t1, y1] = q.L[k - 1] || [1, 0], v = k < 2 || performance.now() - t1 > 90 ? 0 : (y0 - y1) / Math.max(1, t1 - t0);      // l'élan du doigt, en points par milliseconde
-  if (q.mode === 2){ if (n === "touchend" && Z9 && Math.abs(v) > .2){ const d = Math.sign(v), bord = Z9[d > 0 ? 1 : 0], l = (bord - scrollY) * d; if (l > 0 && Math.abs(v) * 480 > l && bord > 0 && bord < FINP() - 1) glisseVers(bord, v * 1000); } return; }      // l'élan dépasserait le bord de cette partie : la page s'y pose en douceur
-  if (q.mode !== 1) return; decal = 0; rends(n === "touchend" && (q.fait > 34 || q.fait > 7 && v * q.d > .28) ? q.c : [q.c[1], q.c[0], q.c[2]], v * 1000);
+  if (!q.mode) Z9 = null;                    // un simple toucher : la page ne glisse pas
+  if (q.mode === 2){ if (n === "touchend" && Z9 && Math.abs(v) > .2){ const d = Math.sign(v), bord = Z9[d > 0 ? 1 : 0], ici = q.s9 === d ? scrollY + d * Math.max(0, Math.min(Math.abs(v) * 90, (q.C - y1 - scrollY) * d)) : scrollY, l = (bord - ici) * d; if (l > 0 && Math.abs(v) * 480 > l && bord > 0 && bord < FINP() - 1) glisseVers(bord, v * 1000, ici, e.timeStamp); } return; }      // l'élan dépasserait le bord de cette partie : la page s'y pose en douceur
+  if (q.mode !== 1) return; rends(n === "touchend" && (q.fait > 34 || q.fait > 7 && v * q.d > .28) ? q.c : [q.c[1], q.c[0], q.c[2]], v * 1000);
 }, {passive: true});
 addEventListener("scroll", () => { if (Z9 && !tenu && !versR && doigtB && page !== "prier" && !ZOOM()){ const y = scrollY, b = Math.max(Z9[0], Math.min(Z9[1], y)); if (Math.abs(b - y) > 1 && b !== FINP()) scrollTo(0, b); } }, {passive: true});      // l'élan d'une partie s'arrête à son bord
 
@@ -2401,7 +2416,7 @@ function essentiel(v){
   if (PRET[v]) return PRET[v]; const p = PRET[v] = Promise.all(ESSENTIEL[v]()).then(() => { if (v === "bienfaits"){ ambre(); bois($("#lueur").getContext("2d")); } else if (v === "histoire") quandCalme(coulisse); }).catch(() => 0).then(() => { p.fini = true; }); return p;
 }
 function ouvrier(){ while (ouvriers < 2 && FILE.length){ ouvriers++; Promise.resolve().then(FILE.shift()).catch(() => 0).then(() => { ouvriers--; ouvrier(); }); } }
-const arrive = () => { if (page === "bienfaits"){ if (vb && !br) reveil(); } else if (page === "calendrier" && ro){ animeC(); peintS(); peintFetes(); LIVRE.reveille(); } };
+const arrive = () => { if (page === "bienfaits"){ if (vb) vb.posee = 0; if (vb && !br) reveil(); } else if (page === "calendrier" && ro){ animeC(); peintS(); peintFetes(); LIVRE.reveille(); } };
 /* Histoire se met en place derrière le décor : la mise en page, les textes du copiste, et quelques images de répétition pour que la carte graphique connaisse son rôle */
 const BARRE = (() => { const d = document.createElement("div"); d.style.cssText = "position:absolute;width:90px;height:90px;overflow:scroll;visibility:hidden"; document.body.append(d); const b = d.offsetWidth - d.clientWidth; d.remove(); return b; })();
 const derriere = e => { e.style.setProperty("--lp", innerWidth - BARRE + "px"); e.classList.add("coulisse"); e.hidden = false; };
@@ -2421,7 +2436,7 @@ function ouvre(v){                                           // le curseur part 
 function installe(v){
   const change = v !== page; page = v; if (SALLE.open) SALLE.close(); rentre(); for (const e of document.querySelectorAll("main>section.coulisse")) e.classList.remove("coulisse");
   document.documentElement.dataset.p = v; $("#stage").hidden = v !== "prier"; $("#bien").hidden = v !== "bienfaits"; $("#cal").hidden = v !== "calendrier"; $("#hist").hidden = v !== "histoire";
-  marque(v); panneau(false); if (change){ vb = zA = saut = ro = sm = null; hs = hv = allume = bs = bv = jourA = ondeA = venu = 0; pris = -1; LUS.clear(); for (const f of FE){ f.p = f.vp = f.a = f.va = f.x = f.y = 0; f.b = .36; f.v.classList.remove("lu"); } $("#ciel").classList.remove("lus9", "jour9"); sensB = 1; posC = -1; feuille = -1; scrollTo(0, 0); }
+  marque(v); panneau(false); if (change){ vb = zA = saut = ro = sm = null; hs = hv = allume = bs = bv = jourA = ondeA = venu = 0; pris = -1; cancelAnimationFrame(versR); versR = versV = apres9 = decal = 0; virt = T9 = Z9 = null; clearTimeout(calT); LUS.clear(); for (const f of FE){ f.p = f.vp = f.a = f.va = f.x = f.y = 0; f.b = .36; f.v.classList.remove("lu"); } $("#ciel").classList.remove("lus9", "jour9"); sensB = 1; posC = -1; feuille = -1; scrollTo(0, 0); }
   if (PAUME && change && v !== "calendrier"){ for (const e of [$("#perles"), $("#boulier>canvas"), $("#fetes>canvas"), DECOR, VUE]) if (e) e.width = e.height = 1; DECOR.cle = null; VUE.pret = 0; }
   if (PAUME && change){ const g = new Set(["veillee-0", "flammes", "table", "chapelet-ombre", "chapelet-hd", "brin", "croix-hd", "veillee-6", "volee-6", "velin-boucle", "medaille-large", "medaille-hd", "pieces", "queue", "queue-croix"].map(f => "images/" + f + ".webp")); for (const f of Object.keys(POT)) if (!g.has(f) && !(v === "calendrier" && /mois-|crucifix/.test(f))) jette(f); }
   if (v === "prier"){ dessine(); rendre(); } else if (v === "calendrier") calendrier(); else if (v === "bienfaits") monteBien(); else { montreT = 3; monteHist(); BIBLIO.monte(); const f = () => { if (--montreT > 0) requestAnimationFrame(f); else if (sc && !hr && page === "histoire") peint(); }; requestAnimationFrame(f); } etiquettes();
@@ -2462,7 +2477,7 @@ let taille = innerWidth + "x" + HE(), lieu9 = null;
 /* où l'on est dans la page : la partie, et la part déjà parcourue. On le note à chaque arrêt, pour s'y retrouver après avoir tourné le téléphone */
 const PARTIES = {bienfaits: ["#aube", "#portes"], histoire: ["#biblio"], calendrier: ["#roue", "#mur9", "#semaine", "#fetes", "#livre>h3", "#course-livre"]};
 function note9(){
-  if (page === "prier" || innerWidth + "x" + HE() !== taille || ZOOM()) return; const y = versR ? versY : scrollY, L = (PARTIES[page] || []).map(q => [q, $(q)]).filter(([, e]) => e && e.offsetHeight); let k = null; if (!L.length) return;
+  if (page === "prier" || innerWidth + "x" + HE() !== taille || ZOOM()) return; if (virt !== null) return; const y = versR ? versY : scrollY, L = (PARTIES[page] || []).map(q => [q, $(q)]).filter(([, e]) => e && e.offsetHeight); let k = null; if (!L.length) return;
   if (page !== "calendrier" && y < HAUT(L[0][1]) - innerHeight * .5) return void (lieu9 = null);                    // les scènes se retrouvent toutes seules
   for (const [q, e] of L){ const h = HAUT(e); if (h <= y + innerHeight * .42 || !k) k = {p: page, q, t: (y - h) / Math.max(1, e.offsetHeight), n: q === "#course-livre" ? LIVRE.page() : -1}; } lieu9 = k;
 }
@@ -2474,7 +2489,7 @@ function retrouve(k){
   const Z = zones(); if (Z && k.n < 0){ let m = Z[0], d = 1e9; for (const z of Z){ const u = y < z[0] ? z[0] - y : y > z[1] ? y - z[1] : 0; if (u < d){ d = u; m = z; } } y = Math.max(m[0], Math.min(m[1], y)); } scrollTo(0, y); anime9();
 }
 addEventListener("resize", () => {
-  const n = innerWidth + "x" + HE(); if (n === taille) return; const k = lieu9 && lieu9.p === page ? lieu9 : scene9(); taille = n; cancelAnimationFrame(versR); versR = versV = apres9 = decal = 0; T9 = Z9 = null; clearTimeout(calT);
+  const n = innerWidth + "x" + HE(); if (n === taille) return; const k = lieu9 && lieu9.p === page ? lieu9 : scene9(); taille = n; cancelAnimationFrame(versR); versR = versV = apres9 = decal = 0; virt = T9 = Z9 = null; clearTimeout(calT);
   if (page === "prier"){ dessine(); rendre(); } else if (page === "histoire"){ monteHist(); BIBLIO.monte(); } else if (page === "bienfaits") monteBien(); else monteCal(); retrouve(k); etiquettes(); pion(); requestAnimationFrame(() => { if (taille === n){ retrouve(k); note9(); } });
 });
 if (document.fonts) document.fonts.ready.then(() => { memo.clear(); pion(); if (page === "bienfaits") monteBien(); if (page === "calendrier" && ro) monteCal(); if (page === "prier"){ dessine(); rendre(); } });

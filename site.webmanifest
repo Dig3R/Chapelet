@@ -1,0 +1,29 @@
+{
+  "name": "Chapelet guidé",
+  "short_name": "Chapelet",
+  "description": "Apprends à prier le chapelet, grain par grain : chaque prière, à quoi il sert, quels mystères quel jour, et son histoire depuis le IVe siècle.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1f4196",
+  "theme_color": "#1f4196",
+  "icons": [
+    {
+      "src": "icones/icone-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icones/icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icones/icone-masque-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

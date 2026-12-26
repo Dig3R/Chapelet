@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>Chapelet guidé</title>
+  <rect width="1024" height="1024" fill="#1f4196"/>
+  <g fill="#e8c878" fill-rule="evenodd">
+    <path class="grain" d="M444 257A68 81 0 1 1 580 257A68 81 0 1 1 444 257Z"/>
+    <path class="grain" d="M444 591A68 81 0 1 1 580 591A68 81 0 1 1 444 591Z"/>
+    <path class="grain" d="M444 767A68 81 0 1 1 580 767A68 81 0 1 1 444 767Z"/>
+    <path class="grain" d="M264 424A81 66 0 1 1 426 424A81 66 0 1 1 264 424Z"/>
+    <path class="grain" d="M598 424A81 66 0 1 1 760 424A81 66 0 1 1 598 424Z"/>
+  </g>
+  <g fill="#fff6dc">
+    <path class="lumiere" d="M440 424A72 72 0 1 1 584 424A72 72 0 1 1 440 424Z"/>
+  </g>
+</svg>

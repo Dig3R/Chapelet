@@ -6,7 +6,7 @@ Apprendre à prier le chapelet, grain par grain.
 
 ![La page Prier : la prière s'écrit au milieu du chapelet, et une fleur s'ajoute à chaque grain](apercu.jpg)
 
-- **Prier** : on touche un grain, sa prière s'affiche. Quatre niveaux, du débutant au latin.
+- **Prier** : on touche un grain, sa prière s'affiche. Quatre niveaux, du débutant au latin. Les fleurs prennent la couleur des mystères.
 - **Bienfaits** : à quoi sert le chapelet, expliqué en dix grains à celui qui n'y connaît rien.
 - **Calendrier** : quels mystères quel jour, et les fêtes de l'année.
 - **Histoire** : du IVe siècle à aujourd'hui, puis une vieille bibliothèque à éclairer à la bougie pour trouver les sources.
@@ -29,13 +29,13 @@ Tout tient dans une seule page, `index.html`, sans compte ni suivi. Pour l'essay
 | La page | `index.html` |
 | Les images | `images/` |
 | L'icône | `icones/` |
-| La police des explications | `polices/` |
+| La licence de la police des explications | `polices/` |
 | Ce qui permet de prier sans réseau | `sw.js` et `site.webmanifest` |
 
 ## Crédits
 
 - **Le chapelet** : photos d'un vrai chapelet en bois.
-- **Les lettres, les initiales, les fleurs et les oiseaux** : [Heures d'Isabelle la Catholique](https://www.clevelandart.org/art/1963.256), Flandre, vers 1500, Cleveland Museum of Art, CC0.
+- **Les lettres, les initiales, les fleurs et les oiseaux** : [Heures d'Isabelle la Catholique](https://www.clevelandart.org/art/1963.256), Flandre, vers 1500, Cleveland Museum of Art, CC0. Les grandes lettres des titres sont recomposées avec les morceaux d'une seule lettre peinte, et teintées selon les mystères.
 - **Le livre du calendrier** : Très Riches Heures du duc de Berry, musée Condé, Chantilly.
 - **Les tableaux** : reproductions de Wikimedia Commons, domaine public. Le peintre et le musée sont nommés à côté de chaque œuvre.
-- **Alegreya Sans** : police de Juan Pablo del Peral, licence OFL.
+- **Fondamento** : police d'Astigmatic, licence OFL.

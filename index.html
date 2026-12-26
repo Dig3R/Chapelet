@@ -291,7 +291,8 @@ body:not(.large) #orne img{display:block}body:not(.large) #orne .haut{left:calc(
 /* écran large : le mois à gauche, le jour à droite */
 .duo{--pg:clamp(10px,2vw,50px);--pd:clamp(24px,3.4vw,80px);display:grid;grid-template-columns:minmax(0,1fr) auto clamp(290px,29vw,620px) auto minmax(0,1fr);column-gap:clamp(22px,3.4vw,96px);align-items:center;align-content:start;max-width:none;padding:14px var(--pd) 0 var(--pg);margin-top:-64px!important;font-size:clamp(17px,1.12vw,26px)!important}
 .duo.serre{margin-top:0!important;padding-top:0;column-gap:20px}.duo.serre #jour{padding-top:18px}
-.duo{grid-template-rows:minmax(calc(100svh - 14px),auto)}.duo.serre{grid-template-rows:minmax(calc(100svh - 64px),auto)}.duo #roue{grid-column:2;margin:0}.duo #jour{grid-column:3}.duo #marge9{grid-column:4}.duo.serre #jour h2{--u:min(1cqw,calc((100svh - 112px)/90))}.duo.bas9 #mois{grid-template-columns:24px 1fr 24px}.duo.bas9 #mois button{width:24px}.duo.ample #mois button::before{width:18px;height:25px}.duo #jour{max-width:none;margin:0;padding:34px 0 0}.duo #jour h2{--u:min(.8cqw,calc((100svh - 74px)/120))}.duo #sujet{font-size:clamp(18px,min(5cqw,4.4svh),44px)}.duo #aller{margin-top:clamp(12px,3.4svh,44px)}.duo #raison{max-width:34em}#cal.duo #mauj{right:0;bottom:-4px;font-size:clamp(16px,1.2vw,26px)}.duo #marge9{display:block;height:min(58svh,29vw,620px);aspect-ratio:var(--mw);margin-top:44px}.duo.serre #marge9{height:min(52svh,300px)}
+.duo{grid-template-rows:minmax(calc(100svh - 14px),auto)}.duo.serre{grid-template-rows:minmax(calc(100svh - 64px),auto)}.duo #roue{grid-column:2;margin:0}.duo #jour{grid-column:3}.duo #marge9{grid-column:4}.duo.serre #jour h2{--u:min(1cqw,calc((100svh - 112px)/90))}.duo.bas9 #mois{grid-template-columns:24px 1fr 24px}.duo.bas9 #mois button{width:24px}.duo.ample #mois button::before{width:18px;height:25px}.duo #jour{max-width:none;margin:0;padding:34px 0 0}.duo #jour h2{--u:min(.8cqw,calc((100svh - 74px)/120))}.duo #sujet{font-size:clamp(18px,min(5cqw,4.4svh),44px)}.duo #aller{margin-top:clamp(12px,3.4svh,44px)}.duo #raison{max-width:34em}#cal.duo #mauj{right:0;bottom:-4px;font-size:clamp(16px,1.2vw,26px)}#cal.duo.bas9 #jour{position:relative}#cal.duo.bas9 #mauj{top:-9px;bottom:auto}.duo #marge9{display:block;height:min(58svh,29vw,620px);aspect-ratio:var(--mw);margin-top:44px}.duo.serre #marge9{height:min(52svh,300px)}
+@media (max-width:712px){.duo #marge9{display:none}#cal.duo{grid-template-columns:minmax(0,1fr) auto minmax(0,290px) 0 minmax(0,1fr);column-gap:16px}}
 /* les cinq mystères, d'un bord à l'autre de l'écran ; ils s'éclairent l'un après l'autre */
 .duo #mur9{display:flex;flex-direction:column;--sn:clamp(18px,1.72vw,40px);--sp:clamp(14px,1.02vw,23px);--ti:clamp(30px,2.9vw,66px);grid-column:1/6;box-sizing:border-box;min-height:100vh;min-height:100svh;margin:0 calc(var(--pd)*-1) 0 calc(var(--pg)*-1);padding:clamp(62px,9.5svh,130px) 0 0}
 #cal.duo #mur9 h3{max-width:none;margin:0!important;padding:0 var(--pd) 0 calc(var(--pg) + 14px)!important;font-size:var(--ti)}
@@ -308,7 +309,7 @@ body:not(.large) #orne img{display:block}body:not(.large) #orne .haut{left:calc(
 .duo .medaille{width:var(--d);margin:0 auto calc(var(--d)*.2)}.duo .dit b{font-size:clamp(19px,1.5vw,34px)}.duo .dit b i{display:block;margin:0 0 .08em;font-size:1.35em;line-height:1}.duo .dit small{max-width:16em;margin:.45em auto 0;font-size:clamp(14px,1.02vw,22px);text-wrap:balance}
 .duo #paon{position:absolute;right:calc(var(--pd)*1.6);bottom:7svh;width:min(17vw,40svh,430px);margin:0}.duo.serre #paon,.duo:has(#fetes li:nth-child(5)) #paon{display:none}
 .duo #livre{margin:0 calc(max(0px,50vw - 1130px) + var(--pd)) 0 calc(max(0px,50vw - 1130px) + var(--pg));padding-top:0}#cal.duo #seuil-livre h3{font-size:clamp(32px,3.7vw,84px);line-height:1}.duo #seuil-livre p,.duo #livre .dates span{font-size:clamp(18px,1.55vw,35px);line-height:1.34}.duo #seuil-livre p{max-width:21em;margin-top:.7em!important}.duo #livre .dates span{max-width:22em;margin-top:.42em}
-.duo #cote-livre{right:0;bottom:18px;font-size:clamp(14px,.92vw,22px)}
+.duo #cote-livre{right:0;bottom:18px;max-width:var(--tw,none);font-size:clamp(14px,.92vw,22px)}
 .duo #livre.pose #lutrin{display:grid;grid-template-columns:var(--c1) minmax(0,1fr);column-gap:var(--cg,40px);align-items:center;max-width:none;padding:70px 0 20px}.duo #livre.pose #feuille{grid-area:1/1/4/2;width:min(68%,calc((100svh - 110px)*.68))}.duo #livre.pose #pages{grid-area:3/2;justify-content:start}.duo #livre.pose #seuil-livre{grid-area:1/2}.duo #livre.pose .dates{grid-area:2/2}
 </style>
 <section id="cal" hidden aria-label="Calendrier des mystères">
@@ -1838,7 +1839,7 @@ function monteCal(){
   const c = $("#perles"); c.width = Math.ceil(W * D); c.height = Math.ceil(H * D);
   ro = {W, H, P, T, L: T[T.length - 1], D, duo, marge: 27 * Math.sqrt(fx * fy) + 4, f: Math.sqrt(fx * fy), bas: [W / 2, haut + 491.5 * fy], haut};
   $("#anneau").setAttribute("viewBox", `0 0 ${W} ${H}`); const M = $("#mois"), corps = Math.min(90, 47 * fx); M.style.fontSize = corps + "px"; M.style.width = 280 * fx + (duo ? -28 : 16) + "px"; M.style.top = haut + 492 * fy * .165 - corps * .88 + "px";
-  R.append($("#mauj"));
+  (duo && h < 500 ? $("#jour") : R).append($("#mauj"));      // fenêtre basse : à côté du mot « Mystères », loin des chiffres
   $("#bas").style.setProperty("--c1", W + "px");      // le bas de la page reprend la colonne du mois
   calendrier(); monteFetes(); LIVRE.monte();
 }
@@ -1920,9 +1921,12 @@ function calendrier(){
   if (moisVu !== y * 12 + m){ moisVu = y * 12 + m; posC = -1; }
   const T = $("#mois h2"); T.textContent = Maj(MOIS[m]) + (y === now.getFullYear() ? "" : " " + y); $("#mois").className = q.set; T.style.fontSize = ""; T.style.fontSize = Math.min(1, (T.clientWidth - 6) / T.scrollWidth) + "em";
   const J = $("#jours"), ici = J.contains(document.activeElement), cle = [y, m, ro.W, ro.H, ro.duo] + "";
-  if (J.dataset.cle !== cle){ J.dataset.cle = cle; J.style.setProperty("--dv", (grainJour(9).p * .27).toFixed(1) + "px"); J.innerHTML = Array.from({length: nb}, (_, n) => {
-    const d = jourMois(n), j = duJour(d), o = grainJour(n), nx = Math.sin(o.a), ny = -Math.cos(o.a), e = o.p * (d.getDay() ? .37 : .47) + (ro.duo ? 17 : 14);      // le numéro se pose à l'extérieur de la boucle
-    return `<button data-j="${n + 1}" class="${j.set}${j.fete ? " fete" : ""}" aria-label="${dateFr(d)}, mystères ${j.set}${j.fete ? ", " + j.fete : ""}" style="left:${o.x + nx * 8}px;top:${o.y + ny * 8}px;width:${Math.max(o.p, 30)}px;height:46px;transform:translate(-50%,-50%) rotate(${o.a}rad)"><span style="font-size:${ro.duo ? Math.max(Math.min(15, o.p * .8), Math.min(22, o.p * .4)) : 14.5}px;margin:${-(e - 8)}px 0 0;transform:translate(-50%,-50%) rotate(${-o.a}rad)">${n + 1}</span></button>`;
+  if (J.dataset.cle !== cle){ J.dataset.cle = cle; J.style.setProperty("--dv", (grainJour(9).p * .27).toFixed(1) + "px"); const C9 = Array.from({length: nb}, (_, n) => {
+    const d = jourMois(n), j = duJour(d), o = grainJour(n), nx = Math.sin(o.a), ny = -Math.cos(o.a), e = o.p * (d.getDay() ? .37 : .47) + (ro.duo ? 17 : 14), z = ro.duo ? Math.max(Math.min(15, o.p * .8), Math.min(22, o.p * .4)) : 14.5, or = j.fete ? (ro.duo ? 10 : 7) : 0;
+    return {d, j, o, nx, ny, e, z, x: o.x + nx * e, y: o.y + ny * e, u: 0, v: 0, w: or + z * [...String(n + 1)].reduce((s, c) => s + (c === "1" ? .4 : .56), 0), h: or ? z + or / 2 : z * .72}; });
+  for (let k = 0; k < 16; k++) for (let i = 1; i < nb; i++){ const a = C9[i - 1], b = C9[i], X = b.x + b.u - a.x - a.u, Y = b.y + b.v - a.y - a.v, l = Math.abs(X) - (a.w + b.w) / 2, h = Math.abs(Y) - (a.h + b.h) / 2, q = (6.5 - Math.max(l, h)) / 2; if (q > .05){ if (l >= h){ const s = X < 0 ? -q : q; a.u -= s; b.u += s; } else { const s = Y < 0 ? -q : q; a.v -= s; b.v += s; } } }
+  J.innerHTML = C9.map((c, n) => { const {d, j, o, nx, ny, e} = c;      // le numéro se pose à l'extérieur de la boucle
+    return `<button data-j="${n + 1}" class="${j.set}${j.fete ? " fete" : ""}" aria-label="${dateFr(d)}, mystères ${j.set}${j.fete ? ", " + j.fete : ""}" style="left:${o.x + nx * 8 + c.u}px;top:${o.y + ny * 8 + c.v}px;width:${Math.max(o.p, 30)}px;height:46px;transform:translate(-50%,-50%) rotate(${o.a}rad)"><span style="font-size:${c.z}px;margin:${-(e - 8)}px 0 0;transform:translate(-50%,-50%) rotate(${-o.a}rad)">${n + 1}</span></button>`;
   }).join(""); }
   [...J.children].forEach((b, n) => { const x = n + 1 === choisi.getDate(); b.setAttribute("aria-pressed", x); b.tabIndex = x ? 0 : -1; if (x && ici) b.focus({preventScroll: true}); });      // au clavier : une seule étape pour tout le mois, puis les flèches
   for (const k of [m, m + 1, m + 11]) imageC("mois-" + (k % 12 + 1));      // le mois affiché, et ses deux voisins d'avance
@@ -2019,10 +2023,10 @@ const LIVRE = (() => {
       pince(); g = m; s = etape = 0; marque12(); return reveille();
     }
     if (duo){
-      const c1 = borne(260, 860, w * .35), tx = c1 + (parseFloat(getComputedStyle($("#cal")).columnGap) || 20), h0 = $("#cal").classList.contains("ample") ? 30 : 74, place = H - h0 - 40;
-      const tient9 = (h0, place) => { m.bh = Math.min(place, c1 * .86 * 22 / 15); m.bw = m.bh * 15 / 22; m.bx = Math.max(14, (c1 - m.bw) * .42); m.by = h0 + (place - m.bh) * .5; }; tient9(h0, place); if (m.by < 72 && m.bx + m.bw + 20 > $("nav").getBoundingClientRect().left - 64) tient9(74, H - 114); m.e = borne(1, 1.9, m.bw / 280); m.tx = tx; m.tw = w - tx; m.ys = 0;
+      const c1 = borne(260, 860, w * .35); let tx = c1 + (parseFloat(getComputedStyle($("#cal")).columnGap) || 20); const h0 = $("#cal").classList.contains("ample") ? 30 : 74, place = H - h0 - 40;
+      const tient9 = (h0, place) => { m.bh = Math.min(place, c1 * .86 * 22 / 15); m.bw = m.bh * 15 / 22; m.bx = Math.max(14, (c1 - m.bw) * .42); m.by = h0 + (place - m.bh) * .5; }; tient9(h0, place); if (m.by < 72 && m.bx + m.bw + 20 > $("nav").getBoundingClientRect().left - 64) tient9(74, H - 114); const R9 = 35 * borne(1, 1.9, m.bw / 280); m.bx = Math.max(14, Math.min(m.bx, tx - m.bw - 2 * R9 - 26)); tx = Math.max(tx, m.bx + m.bw + 2 * R9 + 26); m.e = borne(1, 1.9, m.bw / 280); m.tx = tx; m.tw = w - tx; m.ys = 0;
       m.yl = m.by + m.bh * .43; m.fd = Math.min(m.tw / 6.4, H * .155, 170); m.gap = borne(120, 250, H * .235); m.pas = borne(210, 340, H * .44);
-      const xd = m.bx + m.bw, ye = m.yl - borne(60, 130, m.bh * .17), x = m.xr = Math.min(xd + (tx - xd) * .5, tx - 50 * m.e), yv = m.yl - 14 * m.e; trace(m, [[xd - 80, ye - 6], [xd + (x - xd) * 1.08, ye - 12], [x, ye + (yv - ye) * .3], [x, yv]], yv);
+      const xd = m.bx + m.bw, ye = m.yl - borne(60, 130, m.bh * .17), x = m.xr = Math.min(tx - R9 - 20, Math.max(xd + R9 + 5, xd + (tx - xd) * .5)), yv = m.yl - 14 * m.e; trace(m, [[xd - 80, ye - 6], [xd + (x - xd) * 1.08, ye - 12], [x, ye + (yv - ye) * .3], [x, yv]], yv);
     } else {
       const L = Math.min(w - 48, 512), xc = (w - L) / 2, zone = borne(206, 320, H * .31), h0 = 64 + 14, place = H - h0 - zone;
       m.bh = Math.min(place, L * .9 * 22 / 15); m.bw = m.bh * 15 / 22; m.bx = (w - m.bw) / 2; m.by = h0 + (place - m.bh) * .5; m.e = borne(.98, 1.6, H / 720); m.xr = xc + 19 * m.e; m.tx = xc + 60 * m.e; m.tw = xc + L - m.tx;

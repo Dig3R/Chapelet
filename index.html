@@ -1582,7 +1582,7 @@ function peintB(neuf, vite){
   V.classList.toggle("montre", p === 2 && d < .12); $("#fildix").style.opacity = aube ? 1 - lis(.16, .34, T) + lis(.56, .78, T) : 1; poseL(mel(A, B, doux(T)) - 1);
 }
 function poseL(pos){                                     // le rond et la lumière suivent la corde de dizaine.webp
-  const x = 113.5 + 197 * pos, u = x / 1000 - 1;
+  const x = 113.5 + 197 * pos + 40 * Math.min(0, pos), u = x / 1000 - 1;
   $("#fildix ellipse").setAttribute("transform", `translate(${x} ${112 + 200 * (1 - u * u)}) rotate(${Math.atan(-.4 * u) * 180 / Math.PI})`);
   $("#fildix .lumiere").style.clipPath = `inset(0 ${Math.max(0, Math.min(100, 100 - (x + 82) / 20))}% 0 0)`;
 }

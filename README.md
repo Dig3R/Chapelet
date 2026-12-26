@@ -35,7 +35,8 @@ Tout tient dans une seule page, `index.html`, sans compte ni suivi. Pour l'essay
 ## Crédits
 
 - **Le chapelet** : photos d'un vrai chapelet en bois.
-- **Les lettres, les initiales, les fleurs et les oiseaux** : [Heures d'Isabelle la Catholique](https://www.clevelandart.org/art/1963.256), Flandre, vers 1500, Cleveland Museum of Art, CC0. Les grandes lettres des titres sont recomposées avec les morceaux d'une seule lettre peinte, et teintées selon les mystères.
+- **Les lettres, les initiales, les fleurs et les oiseaux** : [Heures d'Isabelle la Catholique](https://www.clevelandart.org/art/1963.256), Flandre, vers 1500, Cleveland Museum of Art, CC0. Les grandes lettres des titres et l'anneau qui entoure les grains sont recomposés avec les morceaux de deux lettres peintes (folios 81 recto et 99 verso). Les fonds, les feuilles d'argent et plusieurs fleurs sont teintés selon les mystères.
+- **Les cachets de cire et les montures d'or des médaillons** : images 3D faites pour ce site.
 - **Le livre du calendrier** : Très Riches Heures du duc de Berry, musée Condé, Chantilly.
 - **Les tableaux** : reproductions de Wikimedia Commons, domaine public. Le peintre et le musée sont nommés à côté de chaque œuvre.
 - **Fondamento** : police d'Astigmatic, licence OFL.

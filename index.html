@@ -22,7 +22,7 @@
 <style>
 /* Bleu marial en aplat, photo détourée du chapelet. Couleur (--acc, --rub) selon les mystères : ce que l'on fait ; blanc : ce que l'on dit. Titres et prières dans la main du copiste, explications dans une écriture de copiste plus simple. */
 :root{--bg:#1f4196;--b:31 65 150;--deep:#17337b;--ink:#fff;--soft:#cdd9fb;--line:#8fa7e3;--blue:#1c3b8c;--acc:#ff9db6;--rub:#ffc2ce}
-:root[data-m=lumineux]{--acc:#6fe0f5;--rub:#a9ecf8}:root[data-m=douloureux]{--acc:#ff6658;--rub:#ffb3a9}:root[data-m=glorieux]{--acc:#ffc73a;--rub:#ffdc85}
+:root{--anneau:url(images/anneau-j.webp)}:root[data-m=lumineux]{--anneau:url(images/anneau-l.webp);--acc:#6fe0f5;--rub:#a9ecf8}:root[data-m=douloureux]{--anneau:url(images/anneau-d.webp);--acc:#ff6658;--rub:#ffb3a9}:root[data-m=glorieux]{--anneau:url(images/anneau-g.webp);--acc:#ffc73a;--rub:#ffdc85}
 .joyeux{--m:#ff9db6}.lumineux{--m:#6fe0f5}.douloureux{--m:#ff6658}.glorieux{--m:#ffc73a}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101d47;--b:16 29 71;--deep:#0a1434;--soft:#b9c8f3;--line:#6078bd;--blue:#14265c}}
 :root[data-theme=dark]{--bg:#101d47;--b:16 29 71;--deep:#0a1434;--soft:#b9c8f3;--line:#6078bd;--blue:#14265c}
@@ -76,10 +76,8 @@ main>section{animation:entre .45s ease-out}@keyframes entre{from{opacity:0}}
 #stage{position:relative;margin:auto;outline:0}
 svg{display:block;width:100%;height:100%;overflow:visible}
 #loin{opacity:.36}
-#halo{fill:none;stroke:var(--acc);stroke-linejoin:round;stroke-linecap:round}
-#halo.vide{stroke:var(--soft);stroke-opacity:.55}
 #fleche{fill:none;stroke:var(--acc);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
-#ring ellipse{fill:none;stroke:var(--acc);stroke-width:2.8}
+#ring image,#gloire,#fildix svg image,#anneau image{filter:drop-shadow(0 1px 1.6px #0a174aa6)}#gloire{transition:opacity .45s}#ring{transition:opacity .25s}#ring>g{transform-box:fill-box;transform-origin:50% 50%}#ring.pose>g{animation:ferme9 .5s cubic-bezier(.2,1.7,.4,1)}@keyframes ferme9{from{transform:scale(1.24) rotate(-26deg)}}
 #pane{position:absolute;left:0;right:0;top:2.6%;height:70.4%;display:grid;place-items:center;text-align:center}
 #txt{font-family:Isabelle,Copiste,Fondamento,"Palatino Linotype",Palatino,serif;font-weight:500;line-height:1.28}
 #txt>*{margin:0;text-wrap:balance}
@@ -111,7 +109,7 @@ svg{display:block;width:100%;height:100%;overflow:visible}
 #txt button{min-height:44px;margin-top:.7em;padding:0 14px;border:0;background:none;color:var(--soft);font:500 max(14px,.84em)/1.3 Fondamento,"Palatino Linotype",Palatino,serif;text-decoration:underline;text-underline-offset:.2em}
 #choix{container-type:inline-size;position:absolute!important;left:55%;width:40.9%;bottom:calc(1.5% + 74px);height:52px;display:grid;grid-template-columns:auto 1fr 8px;align-content:center;align-items:center;gap:0 4px;padding:0 8px 0 6px;text-align:left}
 #choix em{grid-row:1/3;width:30px;height:30px;width:min(34px,23cqw);height:min(34px,23cqw);background:var(--signe) 50% 50%/contain no-repeat}#choix b{align-self:end;font-weight:400;font-size:min(20px,12.9cqw);line-height:.95}#choix span{grid-column:2;align-self:start;white-space:nowrap;font:400 min(15px,11.2cqw)/1.1 Fondamento,serif;color:var(--titre)}
-#choix::after{content:"";grid-column:3;grid-row:1/3;width:8px;height:8px;border:solid var(--encre);border-width:2px 0 0 2px;transform:translateY(3px) rotate(45deg)}
+#choix::after{content:"";grid-column:3;grid-row:1/3;width:9px;height:13px;background:var(--encre);-webkit-mask:var(--plume) 50% 50%/contain no-repeat;mask:var(--plume) 50% 50%/contain no-repeat;transform:rotate(-90deg)}
 #reglages{color:var(--encre);isolation:isolate;position:fixed;left:10px;right:10px;bottom:10px;z-index:7;max-width:430px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:16px 10px 12px;visibility:hidden;opacity:0;transform:translateY(26px);transition:opacity .22s,transform .32s cubic-bezier(.2,.9,.3,1),visibility .32s}
 #reglages.ouvert{visibility:visible;opacity:1;transform:none}
 .groupe{position:relative}
@@ -121,7 +119,7 @@ svg{display:block;width:100%;height:100%;overflow:visible}
 #mysteres button::before{width:32px;height:32px;border:0;border-radius:0;background:var(--signe) 50% 50%/contain no-repeat;transform:scale(.84)}
 .groupe b{font:400 22px/1 Isabelle,Copiste,Fondamento,serif}.groupe small{grid-column:2;font-size:14.5px;line-height:1.1}
 .groupe [aria-pressed=true]{color:var(--encre);background:#7d57301f}
-#niveaux [aria-pressed=true]::before{border-color:var(--titre)}#mysteres [aria-pressed=true]::before{transform:scale(1.12)}
+#niveaux button::after{content:"";grid-row:1/3;grid-column:1;place-self:center;width:50px;height:52.6px;margin:-14px -8px;background:var(--anneau) 50% 50%/contain no-repeat;opacity:0;transform:scale(1.25) rotate(-24deg);transition:opacity .25s,transform .45s cubic-bezier(.2,1.7,.4,1);filter:drop-shadow(0 1px 1.6px #0a174a99);pointer-events:none}#niveaux [aria-pressed=true]::after{opacity:1;transform:none}#mysteres [aria-pressed=true]::before{transform:scale(1.12)}
 @media(hover:hover){.groupe button:hover{color:var(--titre)}.large .groupe button:hover{color:#fff}}
 /* écran large : les deux listes se posent de chaque côté du chapelet, reliées par un fil */
 .large #choix{display:none}
@@ -129,24 +127,24 @@ svg{display:block;width:100%;height:100%;overflow:visible}
 .large .groupe{position:absolute;top:38%;width:max-content;transform:translateY(-50%)}
 .large #niveaux{right:calc(100% + 10px)}.large #mysteres{left:calc(100% + 10px)}
 .large .groupe small{display:none}.large .groupe p{margin-bottom:10px;font-size:22px;color:var(--soft)}
-.large .groupe button{min-height:52px;padding:4px 10px;gap:0 10px;background:none;color:var(--soft)}.large .groupe [aria-pressed=true]{color:#fff}.large #mysteres [aria-pressed=true]{color:var(--n)}.large #niveaux [aria-pressed=true]::before{border-color:var(--acc)}
+.large .groupe button{min-height:52px;padding:4px 10px;gap:0 10px;background:none;color:var(--soft)}.large .groupe [aria-pressed=true]{color:#fff}.large #mysteres [aria-pressed=true]{color:var(--n)}
 .large .groupe b{font-size:26px;transition:font-size .2s}.large .groupe [aria-pressed=true] b{font-size:34px}
 .large #niveaux p{text-align:right}
-.large #niveaux button{grid-template-columns:1fr 36px;text-align:right}.large #niveaux button::before{grid-column:2}.large #niveaux b{grid-column:1;grid-row:1}
+.large #niveaux button{grid-template-columns:1fr 36px;text-align:right}.large #niveaux button::before,.large #niveaux button::after{grid-column:2}.large #niveaux b{grid-column:1;grid-row:1}
 #nav{position:absolute;left:22%;right:4.1%;bottom:1.5%;display:flex;gap:10px}
 #nav button,#choix{position:relative;isolation:isolate;border:0;border-radius:2px;background:none;color:var(--encre);font:400 23px/1 Isabelle,Copiste,Fondamento,serif;touch-action:manipulation;transition:transform .22s cubic-bezier(.3,1.7,.5,1)}#nav button{height:62px;padding:0 8px}
 :is(#nav button,#choix)::before,#reglages::before{content:"";position:absolute;inset:0;z-index:-2;border-radius:2px;background:#ecdec7 url(images/velin-page.webp) 50% 40%/cover;box-shadow:0 1px 0 #d8c7a2,0 2px 0 #c8b48a,0 3px 0 #b59f74,0 4px 0 #9d8760,0 5px 0 #7d6947,0 6px 1px #4e3f28,0 14px 24px #060f368c;transition:box-shadow .22s}
 #nav button::after,#choix i,#reglages::after{content:"";position:absolute;inset:0;z-index:-1;border:5px solid #ecdec7;border-image:url(images/filet.webp) 20 stretch;pointer-events:none}
 :is(#nav button,#choix):is(:active,.presse){transform:translateY(5px);transition-duration:.07s}:is(#nav button,#choix):is(:active,.presse)::before{box-shadow:0 0 0 1px #4e3f2866,inset 0 3px 9px #2b190a80,0 2px 5px #060f36a6;transition-duration:.07s}
 :is(#nav button,#choix):focus-visible{outline:3px solid #ffd98a;outline-offset:4px}
-#prev{flex:0 1 118px;font-size:21px!important}#prev:disabled{visibility:hidden}#prev::first-letter{color:var(--titre)}
+.large #nav{right:min(4.1%,calc(78% - 300px))}#prev{flex:0 1 118px;font-size:21px!important}#prev:disabled{visibility:hidden}#prev::first-letter{color:var(--titre)}
 #next{flex:1;container-type:inline-size;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;align-items:center;gap:2px 3px}
 #next img{display:block;width:auto;height:30px;height:min(30px,21.5cqw)}#next b{font-weight:400;font-size:min(1.12em,17cqw);line-height:1}#next span{flex:0 0 100%;text-align:center;overflow:hidden;text-overflow:ellipsis;font:400 min(16px,11.1cqw)/1.05 Fondamento,serif;color:var(--titre);white-space:nowrap}
 /* écran court : des boutons plus bas et plus serrés, qui laissent voir tous les grains */
 .petit:not(.large) #nav{right:calc(8px - var(--marge));gap:8px}.petit:not(.large) #nav button{height:50px}.petit:not(.large) #prev{flex-basis:92px;font-size:18px!important}.petit:not(.large) #next{font-size:20px}.petit:not(.large) #next img{height:min(25px,21.5cqw)}
 .petit #choix{width:calc(45% - 8px + var(--marge));bottom:calc(1.5% + 57px);height:45px}.petit #choix span{font-size:13px}
 /* Le feuillet : du vrai parchemin tendu dans la boucle, de l'encre brune, et la couleur des mystères pour les titres */
-:root{--encre:#21160f;--brun:#5b4331;--titre:#a92750}:root[data-m=lumineux]{--titre:#0c6480}:root[data-m=douloureux]{--titre:#a4211a}:root[data-m=glorieux]{--titre:#875400}
+:root{--plume:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 28'%3E%3Cpath d='M4.2 1.6C6 4.4 12.400 10.400 16.800 13.600c.7.500.7 1 0 1.500C12.300 18.200 7.200 22.600 4.600 26.600c-.5.8-1.500.3-1.200-.6C4.800 22.200 8.200 17.700 11 14.700 8.200 11.800 3.900 7.200 1.500 3.800.8 2.700 3.300.300 4.200 1.600z'/%3E%3C/svg%3E");--encre:#21160f;--brun:#5b4331;--titre:#a92750}:root[data-m=lumineux]{--titre:#0c6480}:root[data-m=douloureux]{--titre:#a4211a}:root[data-m=glorieux]{--titre:#875400}
 #loin{opacity:1}#ros{position:relative}
 #txt{color:var(--brun);font-family:Isabelle,Copiste,Fondamento,"Palatino Linotype",Palatino,serif;font-weight:400;--p:var(--encre)}
 #txt :is(h2,.pr,.say,.say b){font-family:Isabelle,Copiste,Fondamento,"Palatino Linotype",Palatino,serif;font-weight:400;color:var(--encre)}
@@ -205,64 +203,63 @@ body:not(.large) #orne img{display:block}body:not(.large) #orne .haut{left:calc(
 #cal :is(h2,h3,p,ol,ul){margin:0;padding:0}#cal button{border:0;background:none}#cal a{color:#fff;text-underline-offset:.18em}
 #roue{position:relative;margin:auto;touch-action:pan-y}
 #perles,#anneau{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
-#anneau ellipse{fill:none;stroke:var(--m);stroke-width:2.8;transition:stroke .35s}
+
 #jours button{position:absolute;padding:0;transform:translate(-50%,-50%);border-radius:40%}
-#jours span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:700 15px/1 Fondamento,"Palatino Linotype",Palatino,serif;font-feature-settings:"lnum";color:var(--n);transition:color .3s}
-#jours [aria-pressed=true] span{color:#fff}
-#jours .fete span{padding:3px 5px 4px;border-radius:9px;background:var(--n);color:#14224f}
-.joyeux{--n:#ffb9ca;--signe:url(images/signe-j.webp);--bord9:url(images/marge-roses.webp);--mw:.3454;--r:1.99}.lumineux{--n:#8fe8f8;--signe:url(images/signe-l.webp);--bord9:url(images/marge-bleue.webp);--mw:.3226;--r:2.92}
-.douloureux{--n:#ff9c90;--signe:url(images/signe-d.webp);--bord9:url(images/marge-oeillets.webp);--mw:.3053;--r:3.42}.glorieux{--n:#ffd566;--signe:url(images/signe-g.webp);--bord9:url(images/marge-soucis.webp);--mw:.3203;--r:2.35}
+#jours [aria-pressed=true] span{top:calc(50% - var(--dv,9px))}#jours span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:700 15px/1 Fondamento,"Palatino Linotype",Palatino,serif;font-feature-settings:"lnum";color:color-mix(in srgb,var(--n) 82%,#cdd9fb);transition:color .3s,top .5s cubic-bezier(.3,1.3,.5,1)}
+#jours [aria-pressed=true]:not(.fete) span{color:#fff}
+#jours .fete span{padding:2px 5px 3px;border-radius:2px;background:url(images/or.webp) 40% 30%/260px auto;color:#2a1a08;box-shadow:0 0 0 1.4px #a92750,0 2px 5px #0a174a80}
+.joyeux{--n:#ffb9ca;--signe:url(images/signe-j.webp);--anneau:url(images/anneau-j.webp);--bord9:url(images/marge-roses.webp);--mw:.3454;--r:1.99}.lumineux{--n:#8fe8f8;--signe:url(images/signe-l.webp);--anneau:url(images/anneau-l.webp);--bord9:url(images/marge-bleue.webp);--mw:.3226;--r:2.92}
+.douloureux{--n:#ff9c90;--signe:url(images/signe-d.webp);--anneau:url(images/anneau-d.webp);--bord9:url(images/marge-oeillets.webp);--mw:.3053;--r:3.42}.glorieux{--n:#ffd566;--signe:url(images/signe-g.webp);--anneau:url(images/anneau-g.webp);--bord9:url(images/marge-soucis.webp);--mw:.3203;--r:2.35}
 #mois{position:absolute;left:50%;transform:translateX(-50%);display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center;text-shadow:0 1px 12px rgb(var(--b)),0 0 5px rgb(var(--b)/.7)}
 #mois h2{font-size:1em;line-height:.95;white-space:nowrap}#quand{grid-column:1/4;font:700 .56em/1 Isabelle,Copiste,Fondamento,"Palatino Linotype",Palatino,serif;color:var(--n)}
 #mois button{width:44px;height:54px;padding:0;font-size:0}
-#mois button::before{content:"";display:inline-block;width:12px;height:12px;border:solid #fff;border-width:3px 3px 0 0;transform:translateX(-3px) rotate(45deg)}
-#mprec::before{transform:translateX(3px) rotate(-135deg)!important}
+#mois button::before{content:"";display:inline-block;width:15px;height:21px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 28'%3E%3Cpath fill='%23fff' d='M4.2 1.6C6 4.4 12.400 10.400 16.800 13.600c.7.500.7 1 0 1.500C12.300 18.200 7.200 22.600 4.600 26.600c-.5.8-1.500.3-1.200-.6C4.800 22.200 8.200 17.700 11 14.700 8.200 11.800 3.900 7.200 1.500 3.800.8 2.700 3.300.300 4.200 1.600z'/%3E%3C/svg%3E") 50% 50%/contain no-repeat}
+#mprec::before{transform:scaleX(-1)}
 #jour{position:relative;max-width:560px;margin:4px auto 0;padding:0 24px}
 
-#jour{container-type:inline-size}#jour h2{--u:min(1cqw,4.6px);line-height:1;white-space:nowrap}#jour h2 span{display:block;font-size:calc(var(--u)*17);line-height:.98}#jour h2 b{display:flex;align-items:flex-end;margin-top:calc(var(--u)*2);color:var(--n)}#jour h2 img{display:block;width:calc(var(--u)*36);height:auto;border-radius:3px;box-shadow:0 calc(var(--u)*1.2) calc(var(--u)*3.6) #0a174a80}#jour h2 i{margin:0 0 calc(var(--u)*2.4) calc(var(--u)*2);font-size:calc(var(--u)*62/var(--r));font-style:normal;line-height:.9}
+#jour{container-type:inline-size}#jour h2{--u:min(.76cqw,3.6px);line-height:1;white-space:nowrap}#jour h2 span{display:block;font-size:calc(var(--u)*17);line-height:.98}#jour h2 b{display:flex;align-items:flex-end;margin-top:calc(var(--u)*2);color:var(--n)}#jour h2 img{display:block;width:calc(var(--u)*36);height:auto;border-radius:3px;box-shadow:0 calc(var(--u)*1.2) calc(var(--u)*3.6) #0a174a80}#jour h2 i{margin:0 0 calc(var(--u)*2.4) calc(var(--u)*2);font-size:calc(var(--u)*62/var(--r));font-style:normal;line-height:.9}
 #cal sup{font-size:.62em;line-height:0;vertical-align:.5em}
-#sujet{margin-top:.62em!important;font:400 clamp(23px,6.3vw,30px)/1.18 Isabelle,Copiste,Fondamento,"Palatino Linotype",Palatino,serif;color:#e4ebff;text-wrap:balance}#raison{margin-top:16px!important;color:var(--soft)}#raison b{font:700 1.75em/1.1 Isabelle,Copiste,Fondamento,"Palatino Linotype",Palatino,serif;color:var(--n);margin-right:.25em}#raison:empty{display:none}
+#sujet{margin-top:.62em!important;font:400 clamp(18px,5vw,24px)/1.2 Isabelle,Copiste,Fondamento,"Palatino Linotype",Palatino,serif;color:#e4ebff;text-wrap:balance}#raison{margin-top:16px!important;color:var(--soft)}#raison b{font:700 1.75em/1.1 Isabelle,Copiste,Fondamento,"Palatino Linotype",Palatino,serif;color:var(--n);margin-right:.25em}#raison:empty{display:none}
 #marge9{display:none;background:var(--bord9) 50% 50%/contain no-repeat}
-.ini9{width:auto;height:1.62em;margin:0 .12em 0 0;vertical-align:-.42em;border-radius:2px;box-shadow:0 .08em .3em #0a174a73}.signe9{display:inline-block;width:1.12em;height:1.12em;margin-right:.3em;vertical-align:-.26em;background:var(--signe) 50% 50%/contain no-repeat}#mur9{padding:0 0 8px}#cal #mur9 h3{max-width:560px;margin:0 auto!important;padding:64px 24px 0!important;font:700 clamp(35px,9.6vw,48px)/1.02 Isabelle,Copiste,Fondamento,"Palatino Linotype",Palatino,serif;text-wrap:balance}#mur9 em{font-style:normal;color:var(--n)}
+.ini9{width:auto;height:1.62em;margin:0 .12em 0 0;vertical-align:-.42em;border-radius:2px;box-shadow:0 .08em .3em #0a174a73}.signe9{display:inline-block;width:1.12em;height:1.12em;margin-right:.3em;vertical-align:-.26em;background:var(--signe) 50% 50%/contain no-repeat}#mur9{padding:0 0 8px}#cal #mur9 h3{max-width:560px;margin:0 auto!important;padding:58px 24px 0!important;font:700 clamp(28px,7.4vw,38px)/1.06 Isabelle,Copiste,Fondamento,"Palatino Linotype",Palatino,serif;text-wrap:balance}#mur9 em{font-style:normal;color:var(--n)}
 #cal #mauj{position:absolute;right:16px;bottom:-16px;min-height:38px;padding:0;color:#fff;font-size:16px;text-decoration:underline;text-underline-offset:.2em}#cal u{text-decoration:none;white-space:nowrap}
 #scenes{list-style:none;display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:22px!important;padding:12px 34px 4px!important;scroll-padding:0 34px}#scenes::-webkit-scrollbar{display:none}
-#scenes li{flex:0 0 min(75vw,330px);scroll-snap-align:start}
+#scenes li{flex:0 0 min(60vw,280px);scroll-snap-align:start}
 #scenes button{display:block;width:100%;padding:0;text-align:center;line-height:1.3}
-.vitrail{--ca:clamp(5px,.5vw,11px);display:block;position:relative;aspect-ratio:3/4;margin-bottom:34px;border-radius:50% 50% 12px 12px/37.5% 37.5% 9px 9px;box-shadow:0 0 0 1.6px #f3d891,0 0 0 calc(var(--ca) + 1.6px) var(--n),0 0 0 calc(var(--ca) + 3px) #f3d891,0 14px 28px #0a174a80}.toile{position:absolute;inset:0;overflow:hidden;border-radius:inherit;background:var(--deep)}
-.vitrail>i{position:absolute;z-index:2;left:50%;bottom:0;display:grid;place-items:center;width:1.44em;height:1.44em;border-radius:50%;background:var(--n);box-shadow:0 0 0 1.6px #f3d891,0 4px 10px #0a174a80;font:700 clamp(27px,2.2vw,56px)/1 Isabelle,Copiste,Fondamento,"Palatino Linotype",Palatino,serif;color:#14224f;transform:translate(-50%,56%)}
+.vitrail{--ca:clamp(2.6px,.2vw,5px);display:block;position:relative;aspect-ratio:3/4;margin-bottom:34px;border-radius:50% 50% 12px 12px/37.5% 37.5% 9px 9px;box-shadow:0 0 0 1.6px #f3d891,0 0 0 calc(var(--ca) + 1.6px) var(--n),0 0 0 calc(var(--ca) + 3px) #f3d891,0 14px 28px #0a174a80}.toile{position:absolute;inset:0;overflow:hidden;border-radius:inherit;background:var(--deep)}
+.vitrail>i{position:absolute;z-index:2;left:50%;bottom:0;display:grid;place-items:center;width:1.5em;height:1.5em;border-radius:50%;background:var(--n);box-shadow:0 0 0 1.6px #f3d891,0 4px 10px #0a174a80;font:700 clamp(19px,1.3vw,32px)/1 Isabelle,Copiste,Fondamento,"Palatino Linotype",Palatino,serif;color:#14224f;transform:translate(-50%,56%)}
 .vitrail img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.1) translateX(calc(var(--x,0)*-9%))}
-.duo .vitrail .toile img{transform:none;transition:transform .5s}@media(hover:hover){.duo #scenes button:hover .toile img{transform:scale(1.05)}#jours button:hover span{color:#fff}#jours .fete:hover span{color:#14224f;background:#fff}}
-#scenes b{display:block;font:700 clamp(31px,9vw,42px)/1.02 Isabelle,Copiste,Fondamento,"Palatino Linotype",Palatino,serif;color:var(--n);text-wrap:balance}
-#scenes small{display:block;margin-top:8px;font-size:17px;line-height:1.36;color:#e4ebff}
+.duo .vitrail .toile img{transform:none;transition:transform .5s}@media(hover:hover){.duo #scenes button:hover .toile img{transform:scale(1.05)}#jours button:hover span{color:#fff}#jours .fete:hover span{color:#000;filter:brightness(1.12)}}
+#scenes b{display:block;font:700 clamp(25px,7vw,34px)/1.04 Isabelle,Copiste,Fondamento,"Palatino Linotype",Palatino,serif;color:var(--n);text-wrap:balance}
+#scenes small{display:block;margin-top:7px;font-size:16px;line-height:1.36;color:#e4ebff}
 /* sous le mois, un écran par idée : la semaine, les fêtes, puis le livre des douze mois */
-#jours button:focus-visible{outline:0}#cal:has(#jours :focus-visible) #anneau ellipse{stroke-width:4.4}#mois button:focus-visible{outline-color:#fff;border-radius:50%}
+#jours button:focus-visible{outline:0}#cal:has(#jours :focus-visible) #anneau image{filter:drop-shadow(0 0 3px #fff)}#mois button:focus-visible{outline-color:#fff;border-radius:50%}
 #bas{padding:0 24px;overflow-x:clip}
-#cal #bas h3{font:700 clamp(35px,9.6vw,48px)/1.02 Isabelle,Copiste,Fondamento,"Palatino Linotype",Palatino,serif;text-wrap:balance}
+#cal #bas h3{font:700 clamp(28px,7.4vw,38px)/1.06 Isabelle,Copiste,Fondamento,"Palatino Linotype",Palatino,serif;text-wrap:balance}
 #semaine,#fetes{position:relative;width:100%;max-width:512px;margin:0 auto;padding-top:92px}
-/* la semaine : quatre cordes, sept jours */
-.nb{white-space:nowrap}#boulier{position:relative;margin-top:26px}#boulier canvas{position:absolute;left:0;top:0;pointer-events:none}
-#boulier p{position:absolute;left:0;transform:translateY(-50%);display:grid;grid-template-columns:29px auto;justify-content:start;align-items:center;column-gap:7px;line-height:1;pointer-events:none}#boulier p::before{content:"";width:29px;height:29px;background:var(--signe) 50% 50%/contain no-repeat}#boulier p b{display:block;font:700 24px/1 Isabelle,Copiste,Fondamento,"Palatino Linotype",Palatino,serif;color:var(--n)}#boulier p small{grid-column:1/3;display:block;margin-top:4px;font-size:14px;line-height:1.1;color:var(--soft)}
-#boulier button{position:absolute;top:0;height:100%;padding:0;font-weight:700;font-size:16px;color:var(--soft)}#boulier button span{position:absolute;left:0;right:0;top:9px;line-height:1;text-align:center}#boulier button em{display:none;font-style:normal}
-#boulier button::before{content:"";position:absolute;inset:0 1px;border-radius:14px;background:#fff;opacity:0;transition:opacity .25s}#boulier [aria-pressed=true]{color:#fff}#boulier [aria-pressed=true]::before{opacity:.11}
-@media(hover:hover){#boulier button:hover::before{opacity:.07}#boulier [aria-pressed=true]:hover::before{opacity:.11}}
-#rond{position:absolute;left:0;top:0;border:2.8px solid var(--n);border-radius:50%;pointer-events:none;transition:transform .38s cubic-bezier(.3,.7,.2,1),border-color .3s}
+/* la semaine : sept fleurs sur une corde, une par jour */
+.nb{white-space:nowrap}#boulier{position:relative;margin-top:30px}#boulier canvas{position:absolute;left:0;top:0;pointer-events:none}
+#boulier button{position:absolute;left:0;top:var(--y);display:grid;grid-template-columns:var(--t) auto;column-gap:clamp(14px,5vw,20px);align-content:center;align-items:center;width:100%;height:var(--h);padding:0;text-align:left;line-height:1.1;color:var(--soft)}
+#boulier i{position:relative;grid-row:1/3;width:var(--t);height:var(--t)}#boulier i::before,#boulier i::after{content:"";position:absolute}#boulier i::before{inset:0;background:var(--signe) 50% 50%/contain no-repeat;filter:drop-shadow(0 3px 4px #0a174a8c);transition:transform .7s calc(var(--k)*90ms) cubic-bezier(.3,1.6,.5,1)}#boulier i::after{left:-21%;top:-24%;width:142%;height:148%;background:var(--anneau) 50% 50%/contain no-repeat;opacity:0;transform:scale(1.2) rotate(-26deg);transition:opacity .25s,transform .5s cubic-bezier(.2,1.7,.4,1);filter:drop-shadow(0 1px 2px #0a174a99)}
+#boulier [aria-pressed=true] i::after{opacity:1;transform:none}#semaine.vu9 #boulier [aria-pressed=true] i::before{transform:scale(.86)}#semaine:not(.vu9) #boulier i::before{transform:scale(0) rotate(-80deg)}
+#boulier em{align-self:end;font:400 23px/1 Isabelle,Copiste,Fondamento,serif;color:#dfe7ff}#boulier [aria-pressed=true] em{color:#fff}#boulier p{align-self:start;display:flex;gap:.3em;margin-top:5px!important;font-size:clamp(13.6px,4.3vw,16px);line-height:1.1;white-space:nowrap}#boulier b{font-weight:400;color:var(--n)}#boulier b::after{content:","}#boulier small{font-size:1em;color:var(--soft)}
+@media(hover:hover){#boulier button:hover i::before{transform:rotate(16deg) scale(1.07);transition-delay:0s}#boulier button:hover small{color:#fff}}
 /* les fêtes : des médailles enfilées sur la corde */
 #fetes canvas{position:absolute;left:0;top:0;pointer-events:none}
-#fetes ul{list-style:none;position:relative;display:grid;gap:40px;margin-top:56px!important}
-#fetes button{display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 22px;align-items:center;width:100%;padding:0;text-align:left;line-height:1.35}
-.medaille{display:block;position:relative;width:104px;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 2px #e8c878,0 0 0 6px rgb(var(--b)),0 0 0 7.2px #e8c87880,0 12px 24px #0a174a66;transform-origin:50% calc(var(--an)*-.5 - 7px)}
-#fetes{--an:20px}.medaille::before{content:"";position:absolute;box-sizing:border-box;left:50%;top:calc(var(--an)*-1 - 7px);width:calc(var(--an)*.86);height:var(--an);margin-left:calc(var(--an)*-.43);border:2.6px solid #e8c878;border-radius:50%;box-shadow:0 1px 2px #0a174a99,inset 0 1px 1px #0a174a66}
+#fetes ul{list-style:none;position:relative;display:grid;gap:18px;margin-top:44px!important}
+#fetes button{display:grid;grid-template-columns:96px minmax(0,1fr);gap:0 18px;min-height:124px;align-items:center;width:100%;padding:0;text-align:left;line-height:1.35}
+.medaille{display:block;position:relative;width:var(--d,78px);aspect-ratio:1;border-radius:50%;box-shadow:0 14px 26px #0a174a8c;transform-origin:50% -18.8%}.medaille::after{content:"";position:absolute;left:-12.09%;top:-23.08%;width:124.18%;height:146.15%;background:url(images/monture-v.webp) 0 0/100% 100% no-repeat;pointer-events:none}.duo .medaille::after{top:-31.33%;height:143.96%;background-image:url(images/monture.webp)}
 .medaille img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% var(--py,22%)}
-.dit b{display:block;font:700 28px/1.04 Isabelle,Copiste,Fondamento,"Palatino Linotype",Palatino,serif;color:#fff;text-wrap:balance}.dit b i{margin-right:.3em;font-style:normal;color:var(--n)}.dit small{display:block;margin-top:6px;font-size:16.5px;line-height:1.38;color:var(--soft)}
-.vu9 .medaille{animation:balance 3.6s var(--r,0s) ease-in-out}@keyframes balance{12%{transform:rotate(5deg)}30%{transform:rotate(-3.8deg)}48%{transform:rotate(2.5deg)}66%{transform:rotate(-1.5deg)}82%{transform:rotate(.7deg)}}
-@media(hover:hover){#fetes button:hover .medaille{animation:balance9 2.8s ease-in-out}#fetes button:hover small{color:#fff}}@keyframes balance9{12%{transform:rotate(5deg)}30%{transform:rotate(-3.8deg)}48%{transform:rotate(2.5deg)}66%{transform:rotate(-1.5deg)}82%{transform:rotate(.7deg)}}
+.dit b{display:block;font:700 23px/1.06 Isabelle,Copiste,Fondamento,"Palatino Linotype",Palatino,serif;color:#fff;text-wrap:balance}.dit b i{margin-right:.3em;font-style:normal;color:var(--n)}.dit small{display:block;margin-top:5px;font-size:16px;line-height:1.36;color:var(--soft)}
+.duo .vu9 .medaille{animation:balance 3.6s var(--r,0s) ease-in-out}@keyframes balance{12%{transform:rotate(5deg)}30%{transform:rotate(-3.8deg)}48%{transform:rotate(2.5deg)}66%{transform:rotate(-1.5deg)}82%{transform:rotate(.7deg)}}
+@media(hover:hover){.duo #fetes button:hover .medaille{animation:balance9 2.8s ease-in-out}#fetes button:hover small{color:#fff}}@keyframes balance9{12%{transform:rotate(5deg)}30%{transform:rotate(-3.8deg)}48%{transform:rotate(2.5deg)}66%{transform:rotate(-1.5deg)}82%{transform:rotate(.7deg)}}
 #paon{width:min(56vw,236px);aspect-ratio:611/689;margin:40px auto 0;background:url(images/paon.webp) 0 0/100% 100% no-repeat}
 /* le livre des douze mois : il tient tout l'écran, et chaque geste tourne une page ; LIVRE.monte() calcule les mesures */
 #livre{position:relative;margin:0 -24px;padding-top:92px}#livre>h3{max-width:560px;margin:0 auto!important;padding:0 24px!important}#livre:not(.pose)>h3{margin-bottom:-56px!important}@media(min-width:600px){#livre>h3{text-align:center}}
 #lutrin{position:sticky;top:0;height:100vh;height:100svh}
 #signet{position:absolute;z-index:2;pointer-events:none}
 #pages{position:absolute;z-index:4;left:var(--bx);top:calc(var(--by) + var(--bh) - 58px);display:flex;gap:8px;padding:5px}#pages button{width:48px;height:48px;padding:0;font-size:0;border-radius:50%;background:#14224fd9;opacity:0}#pages button:focus-visible{opacity:1;outline-color:#fff}
-#pages button::before{content:"";display:inline-block;width:12px;height:12px;border:solid #fff;border-width:3px 3px 0 0;transform:translateX(-3px) rotate(45deg)}#pages button:first-child::before{transform:translateX(3px) rotate(-135deg)}
+#pages button::before{content:"";display:inline-block;width:15px;height:21px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 28'%3E%3Cpath fill='%23fff' d='M4.2 1.6C6 4.4 12.400 10.400 16.800 13.600c.7.500.7 1 0 1.500C12.300 18.200 7.200 22.600 4.600 26.600c-.5.8-1.500.3-1.200-.6C4.800 22.200 8.200 17.700 11 14.700 8.200 11.800 3.900 7.200 1.500 3.800.8 2.700 3.300.300 4.200 1.600z'/%3E%3C/svg%3E") 50% 50%/contain no-repeat}#pages button:first-child::before{transform:scaleX(-1)}
 #feuille{position:absolute;left:var(--bx);top:var(--by);width:var(--bw);height:var(--bh);touch-action:pan-y;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #feuille .plan{position:absolute;inset:0;z-index:1;perspective:var(--vue,1200px);pointer-events:none}#feuille .dessus{z-index:3}#feuille :is(.dos,.corps){position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
 #livre .dos b{position:absolute;inset:-5px -11px -11px -2px;border-radius:3px 7px 7px 3px;background:#5a1722;box-shadow:inset 0 0 0 1px #0003,inset 0 0 0 2px #ffffff14,0 26px 46px #08143ca6;transform:translateZ(-15px)}
@@ -271,13 +268,13 @@ body:not(.large) #orne img{display:block}body:not(.large) #orne .haut{left:calc(
 #livre :is(.face,.feuillet){position:absolute;inset:0;overflow:hidden;border-radius:2px 5px 5px 2px;background:#efe4c8}
 #livre :is(.face,.feuillet) img{position:absolute;inset:0;width:100%;height:100%}
 #livre :is(.face,.feuillet)::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,#3b210c66,#3b210c24 2.5%,#3b210c00 9%);box-shadow:inset 0 0 0 1px #0002}
-#livre .face img{transform-origin:0 0}
+#livre .face img{transform-origin:0 0}#pierre{position:absolute;left:0;top:0;z-index:4;visibility:hidden;pointer-events:none;will-change:transform}#feuille.pierre{cursor:none}
 #livre .feuillet{transform-origin:0 50%;backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform;animation:tourne .95s var(--r,0s) cubic-bezier(.45,.05,.4,1) both}#livre .feuillet::after{background:linear-gradient(90deg,#2b1608,#2b160833);animation:assombrit .95s var(--r,0s) cubic-bezier(.45,.05,.4,1) both}
 #livre .revient,#livre .revient::after{animation-direction:reverse}
 @keyframes tourne{to{transform:rotateY(-104deg)}}@keyframes assombrit{from{opacity:0}to{opacity:.5}}
 #seuil-livre,.dates li{position:absolute;z-index:2;left:var(--tx);width:var(--tw);will-change:transform,opacity}#seuil-livre{top:var(--ys)}
 #livre .dates{list-style:none}#livre .dates li{top:var(--yl)}#livre .dates b{display:block;margin-top:calc(var(--fd)*-.52);font:700 var(--fd)/1 Isabelle,Copiste,Fondamento,"Palatino Linotype",Palatino,serif;color:#ffd98a;white-space:nowrap}
-#seuil-livre p,#livre .dates span{display:block;font:400 clamp(21.5px,5.9vw,28px)/1.26 Isabelle,Copiste,Fondamento,"Palatino Linotype",Palatino,serif}#livre .dates span{margin-top:.34em}
+#seuil-livre p,#livre .dates span{display:block;font:400 clamp(18.5px,5vw,24px)/1.28 Isabelle,Copiste,Fondamento,"Palatino Linotype",Palatino,serif}#livre .dates span{margin-top:.34em}
 #cote-livre{position:absolute;right:12px;bottom:10px;z-index:1;text-align:right;font-size:14px;line-height:1.3;color:#cdd9fb}#cote-livre b{display:block;color:#fff}#cal:not(.duo) #cote-livre{display:none}
 /* sans animation, ou écran trop bas : le livre se pose dans la page, et ses deux flèches se voient */
 #livre.pose #course-livre{height:auto!important}#livre.pose #lutrin{position:relative;height:auto;max-width:560px;margin:auto;padding:18px 24px 40px}#livre.pose #signet{display:none}
@@ -285,31 +282,31 @@ body:not(.large) #orne img{display:block}body:not(.large) #orne .haut{left:calc(
 #livre.pose :is(#seuil-livre,.dates li){position:relative;left:0;top:0;width:auto;padding-top:22px}#livre.pose .dates li:not(.ici){display:none}#livre.pose .dates b{--fd:54px;margin-top:0}
 .change{animation:entre .5s ease-out}
 /* écran large : le mois à gauche, le jour à droite */
-.duo{--pg:clamp(10px,2vw,50px);--pd:clamp(24px,3.4vw,80px);display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:clamp(18px,2.4vw,60px);align-items:center;align-content:start;max-width:2260px;padding:14px var(--pd) 0 var(--pg);margin-top:-64px!important;font-size:clamp(17px,1.12vw,26px)!important}
+.duo{--pg:clamp(10px,2vw,50px);--pd:clamp(24px,3.4vw,80px);display:grid;grid-template-columns:minmax(0,1fr) auto clamp(290px,29vw,620px) auto minmax(0,1fr);column-gap:clamp(22px,3.4vw,96px);align-items:center;align-content:start;max-width:none;padding:14px var(--pd) 0 var(--pg);margin-top:-64px!important;font-size:clamp(17px,1.12vw,26px)!important}
 .duo.serre{margin-top:0!important;padding-top:0;column-gap:20px}.duo.serre #jour{padding-top:18px}
-.duo{grid-template-rows:minmax(calc(100svh - 14px),auto)}.duo.serre{grid-template-rows:minmax(calc(100svh - 64px),auto)}.duo #roue{margin:0}.duo.serre #jour h2{--u:min(1cqw,calc((100svh - 112px)/90))}.duo.bas9 #mois{grid-template-columns:24px 1fr 24px}.duo.bas9 #mois button{width:24px}.duo.ample #mois button::before{width:16px;height:16px;border-width:4px 4px 0 0}.duo #jour{max-width:none;margin:0;padding:50px 0 0}.duo #jour h2{--u:min(1cqw,calc((100svh - 74px)/90))}.duo #sujet{font-size:clamp(20px,min(6.4cqw,6.2svh),76px)}.duo #aller{margin-top:clamp(12px,3.4svh,44px)}.duo #raison{max-width:34em}#cal.duo #mauj{right:0;bottom:-4px;font-size:clamp(16px,1.2vw,26px)}.duo #marge9{display:block;height:min(calc(100svh - 96px),43vw);aspect-ratio:var(--mw);margin-top:44px}.duo.serre #marge9{height:min(calc(100svh - 96px),420px)}
+.duo{grid-template-rows:minmax(calc(100svh - 14px),auto)}.duo.serre{grid-template-rows:minmax(calc(100svh - 64px),auto)}.duo #roue{grid-column:2;margin:0}.duo #jour{grid-column:3}.duo #marge9{grid-column:4}.duo.serre #jour h2{--u:min(1cqw,calc((100svh - 112px)/90))}.duo.bas9 #mois{grid-template-columns:24px 1fr 24px}.duo.bas9 #mois button{width:24px}.duo.ample #mois button::before{width:18px;height:25px}.duo #jour{max-width:none;margin:0;padding:34px 0 0}.duo #jour h2{--u:min(.8cqw,calc((100svh - 74px)/120))}.duo #sujet{font-size:clamp(18px,min(5cqw,4.4svh),44px)}.duo #aller{margin-top:clamp(12px,3.4svh,44px)}.duo #raison{max-width:34em}#cal.duo #mauj{right:0;bottom:-4px;font-size:clamp(16px,1.2vw,26px)}.duo #marge9{display:block;height:min(58svh,29vw,620px);aspect-ratio:var(--mw);margin-top:44px}.duo.serre #marge9{height:min(52svh,300px)}
 /* les cinq mystères, d'un bord à l'autre de l'écran ; ils s'éclairent l'un après l'autre */
-.duo #mur9{display:flex;flex-direction:column;--sn:clamp(20px,2.6vw,66px);--sp:clamp(14px,1.14vw,27px);--ti:clamp(38px,4.7vw,104px);grid-column:1/4;box-sizing:border-box;min-height:100vh;min-height:100svh;margin:0 calc(var(--pd)*-1) 0 calc(var(--pg)*-1);padding:clamp(62px,9.5svh,130px) 0 0}
+.duo #mur9{display:flex;flex-direction:column;--sn:clamp(18px,1.72vw,40px);--sp:clamp(14px,1.02vw,23px);--ti:clamp(30px,2.9vw,66px);grid-column:1/6;box-sizing:border-box;min-height:100vh;min-height:100svh;margin:0 calc(var(--pd)*-1) 0 calc(var(--pg)*-1);padding:clamp(62px,9.5svh,130px) 0 0}
 #cal.duo #mur9 h3{max-width:none;margin:0!important;padding:0 var(--pd) 0 calc(var(--pg) + 14px)!important;font-size:var(--ti)}
-.duo #scenes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,2.3vw,60px);overflow:visible;margin:auto 0!important;padding:0 calc(var(--pd) + 6px) 14px calc(var(--pg) + 20px)!important}
-.duo #scenes button{text-align:center}.duo .vitrail{width:min(100%,calc((100svh - clamp(62px,9.5svh,130px) - clamp(20px,3.4svh,56px) - var(--ti)*1.05 - var(--sn)*2.95 - var(--sp)*3.6 - 30px)*.75));margin:0 auto calc(var(--sn)*.8)}
+.duo #scenes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(16px,3vw,84px);overflow:visible;margin:auto!important;box-sizing:border-box;width:min(100%,calc(100vw - 9vw));max-width:1720px;padding:0 0 14px!important}
+#cal:not(.duo) #jours .fete span{padding:1px 3.5px 2px}.duo #scenes button{text-align:center}.duo .vitrail{width:min(100%,calc((100svh - clamp(62px,9.5svh,130px) - clamp(20px,3.4svh,56px) - var(--ti)*1.05 - var(--sn)*2.95 - var(--sp)*3.6 - 30px)*.66));margin:0 auto calc(var(--sn)*.95)}
 .duo #scenes b{font-size:var(--sn)}.duo #scenes small{max-width:17em;margin:.45em auto 0;font-size:var(--sp);text-wrap:balance}
 .duo .vitrail img{border-radius:inherit}.duo .vitrail::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#081440;opacity:0;transition:opacity 1.1s calc(var(--i)*.17s) ease-out}.duo #scenes :is(b,small){transition:opacity .9s calc(var(--i)*.17s + .12s),color .25s}.duo #scenes.nuit .vitrail::after{opacity:.66;transition:none}.duo #scenes.nuit :is(b,small){opacity:.1;transition:none}
 /* écran large, en dessous : chaque écran va d'un bord à l'autre */
-#cal.duo{padding-bottom:0}.duo #bas{grid-column:1/4;margin:0 calc(var(--pd)*-1) 0 calc(var(--pg)*-1);padding:0}#cal.duo #bas h3{font-size:clamp(38px,4.7vw,104px)}
+#cal.duo{padding-bottom:0}.duo #bas{grid-column:1/6;margin:0 calc(var(--pd)*-1) 0 calc(var(--pg)*-1);padding:0}#cal.duo #bas h3{font-size:clamp(30px,2.9vw,66px)}
 .duo :is(#semaine,#fetes){max-width:none;min-height:100vh;min-height:100svh;margin:0;padding:clamp(66px,11.5svh,150px) 0 0 calc(var(--pg) + 14px)}
-.duo #boulier{margin-top:clamp(14px,3.4svh,54px)}.duo #boulier p b{font-size:clamp(25px,2.9vw,62px)}.duo #boulier p{grid-template-columns:auto auto;column-gap:clamp(10px,.95vw,22px)}.duo #boulier p::before{grid-row:1/3;width:clamp(44px,4.7vw,106px);height:clamp(44px,4.7vw,106px)}.duo #boulier p b{align-self:end}.duo #boulier p small{grid-column:2;align-self:start;margin-top:.3em;font-size:clamp(14px,1.18vw,25px)}
-.duo #boulier button{font:400 clamp(18px,1.75vw,38px)/1 Isabelle,Copiste,Fondamento,"Palatino Linotype",Palatino,serif}.duo #boulier button span{top:.62em}.duo #boulier button em{display:inline}.duo #boulier button::before{border-radius:22px}
-.duo #fetes ul{position:static;display:block;margin:0!important}.duo #fetes li{position:absolute;left:var(--x);top:var(--y);width:var(--l)}.duo #fetes{--an:clamp(20px,1.75vw,36px)}.duo #fetes button{display:block;padding:calc(var(--an)*.5 + 7px) 10px 0;text-align:center}
-.duo .medaille{width:var(--d);margin:0 auto calc(var(--d)*.15)}.duo .dit b{font-size:clamp(21px,1.9vw,42px)}.duo .dit b i{display:block;margin:0 0 .08em;font-size:1.5em;line-height:1}.duo .dit small{max-width:17em;margin:.45em auto 0;font-size:clamp(14.5px,1.12vw,24px);text-wrap:balance}
-.duo #paon{position:absolute;right:var(--pd);bottom:3svh;width:min(26vw,60svh,620px);margin:0}.duo.serre #paon,.duo:has(#fetes li:nth-child(5)) #paon{display:none}
-.duo #livre{margin:0 var(--pd) 0 var(--pg);padding-top:0}#cal.duo #seuil-livre h3{font-size:clamp(44px,6.1vw,136px);line-height:.96}.duo #seuil-livre p,.duo #livre .dates span{font-size:clamp(22px,2.2vw,48px);line-height:1.3}.duo #seuil-livre p{max-width:21em;margin-top:.7em!important}.duo #livre .dates span{max-width:22em;margin-top:.42em}
+.duo #semaine{display:flex;flex-direction:column}.duo #boulier{flex:none;margin:auto auto auto calc((100vw - min(90vw,1560px))/2 - var(--pg) - 14px);width:min(90vw,1560px)}.duo #boulier button{left:var(--x);grid-template-columns:1fr;grid-template-rows:auto var(--t) auto;justify-items:center;align-content:start;width:var(--p);height:auto;text-align:center}
+.duo #semaine::after{content:"";flex:0 0 7svh}.duo #boulier i{grid-row:2}.duo #boulier em{grid-row:1;height:2.35em;font-size:clamp(18px,1.45vw,33px)}.duo #boulier p{display:block;white-space:normal;margin-top:clamp(20px,3.8svh,44px)!important;font-size:clamp(14px,1.02vw,23px)}.duo #boulier b{display:block;font:400 clamp(21px,1.75vw,40px)/1 Isabelle,Copiste,Fondamento,serif}.duo #boulier b::after{content:none}.duo #boulier small{display:block;max-width:9em;margin:.5em auto 0;line-height:1.25}
+.duo #fetes ul{position:static;display:block;margin:0!important}.duo #fetes li{position:absolute;left:var(--x);top:var(--y);width:var(--l)}.duo #fetes button{display:block;min-height:0;padding:calc(var(--d)*.1879) 10px 0;text-align:center}
+.duo .medaille{width:var(--d);margin:0 auto calc(var(--d)*.2)}.duo .dit b{font-size:clamp(19px,1.5vw,34px)}.duo .dit b i{display:block;margin:0 0 .08em;font-size:1.35em;line-height:1}.duo .dit small{max-width:16em;margin:.45em auto 0;font-size:clamp(14px,1.02vw,22px);text-wrap:balance}
+.duo #paon{position:absolute;right:calc(var(--pd)*1.6);bottom:7svh;width:min(17vw,40svh,430px);margin:0}.duo.serre #paon,.duo:has(#fetes li:nth-child(5)) #paon{display:none}
+.duo #livre{margin:0 calc(max(0px,50vw - 1130px) + var(--pd)) 0 calc(max(0px,50vw - 1130px) + var(--pg));padding-top:0}#cal.duo #seuil-livre h3{font-size:clamp(32px,3.7vw,84px);line-height:1}.duo #seuil-livre p,.duo #livre .dates span{font-size:clamp(18px,1.55vw,35px);line-height:1.34}.duo #seuil-livre p{max-width:21em;margin-top:.7em!important}.duo #livre .dates span{max-width:22em;margin-top:.42em}
 .duo #cote-livre{right:0;bottom:18px;font-size:clamp(14px,.92vw,22px)}
 .duo #livre.pose #lutrin{display:grid;grid-template-columns:var(--c1) minmax(0,1fr);column-gap:var(--cg,40px);align-items:center;max-width:none;padding:70px 0 20px}.duo #livre.pose #feuille{grid-area:1/1/4/2;width:min(68%,calc((100svh - 110px)*.68))}.duo #livre.pose #pages{grid-area:3/2;justify-content:start}.duo #livre.pose #seuil-livre{grid-area:1/2}.duo #livre.pose .dates{grid-area:2/2}
 </style>
 <section id="cal" hidden aria-label="Calendrier des mystères">
   <div id="roue">
-    <canvas id="perles" aria-hidden="true"></canvas><svg id="anneau" aria-hidden="true"><ellipse/></svg>
+    <canvas id="perles" aria-hidden="true"></canvas><svg id="anneau" aria-hidden="true"><image/></svg>
     <div id="mois"><p id="quand"></p><button id="mprec">Mois précédent</button><h2 aria-live="polite"></h2><button id="msuiv">Mois suivant</button></div>
     <div id="jours" role="group" aria-label="Jours du mois"></div><button id="mauj" hidden>Aujourd’hui</button>
   </div>
@@ -318,7 +315,7 @@ body:not(.large) #orne img{display:block}body:not(.large) #orne .haut{left:calc(
   <section id="mur9"><h3><i class="signe9" aria-hidden="true"></i><span></span></h3><ol id="scenes"></ol></section>
   <div id="bas">
     <section id="semaine"><h3 aria-label="Chaque jour, ses mystères"><span class="nb"><img class="ini9" src="images/titre-c.webp" alt="" width="320" height="307">haque jour,</span> <span class="nb">ses mystères</span></h3>
-      <div id="boulier"><canvas aria-hidden="true"></canvas><p class="joyeux"><b>Joyeux</b><small>l’enfance de Jésus</small></p><p class="lumineux"><b>Lumineux</b><small>sa mission</small></p><p class="douloureux"><b>Douloureux</b><small>sa mort sur la croix</small></p><p class="glorieux"><b>Glorieux</b><small>sa Résurrection</small></p><i id="rond" aria-hidden="true"></i></div>
+      <div id="boulier"><canvas aria-hidden="true"></canvas></div>
     </section>
     <section id="fetes"><canvas aria-hidden="true"></canvas><h3></h3><ul></ul><div id="paon" aria-hidden="true"></div></section>
     <section id="livre"><h3 aria-label="Le livre des douze mois"><span class="nb"><img class="ini9" src="images/titre-l.webp" alt="" width="320" height="307">e livre</span> des <span class="nb">douze mois</span></h3>
@@ -367,15 +364,16 @@ body:not(.large) #orne img{display:block}body:not(.large) #orne .haut{left:calc(
 .gestes li{display:grid;grid-template-columns:1.9em 1fr;align-items:baseline;padding:.2em 0;line-height:1.3;counter-increment:g;opacity:.3;transition:opacity .3s}
 .la .gestes li{opacity:1;transition:opacity .7s .35s}.la .gestes li+li{transition-delay:1.35s}.la .gestes li+li+li{transition-delay:2.35s}
 .gestes li::before{content:counter(g);font:700 1.45em/1 Isabelle,Copiste,Fondamento,"Palatino Linotype",Palatino,serif;color:var(--flamme)}
-#descends2{width:15px;height:15px;margin:16px auto 6px;border:solid var(--soft);border-width:0 3px 3px 0;transform:rotate(45deg);animation:descends 1.6s ease-in-out infinite}
+#descends2,#descends{background:var(--soft);-webkit-mask:var(--plume) 50% 50%/contain no-repeat;mask:var(--plume) 50% 50%/contain no-repeat}
+#descends2{width:15px;height:21px;margin:12px auto 4px;transform:rotate(90deg);animation:descends 1.6s ease-in-out infinite}
 /* le fil des dix grains : même rond et même lumière que dans Prier */
 #fildix{position:absolute;left:0;bottom:0;width:100%;aspect-ratio:2000/470;touch-action:pan-y}
 #fildix img{position:absolute;inset:0;width:100%;height:100%}#fildix .ombre{opacity:.4}
 #fildix svg{position:absolute;inset:0;pointer-events:none}
-#fildix ellipse{fill:none;stroke:var(--flamme);stroke-width:2.6;vector-effect:non-scaling-stroke;transition:stroke-width .3s}
-.montre #fildix ellipse{animation:montre 1.3s ease-in-out infinite}@keyframes montre{50%{stroke-width:6}}
+#fildix svg image{transform-box:fill-box;transform-origin:50% 50%;transition:scale .3s}
+.montre #fildix svg image{animation:montre 1.3s ease-in-out infinite}@keyframes montre{50%{scale:1.16}}
 #fildix button{position:absolute;top:-4%;height:108%;width:9.85%;padding:0;background:none}
-#bien #fildix button:focus-visible{outline:0}#fildix:has(button:focus-visible) ellipse{stroke-width:5}
+#bien #fildix button:focus-visible{outline:0}#fildix:has(button:focus-visible) svg image{scale:1.14}
 #credit{display:none}
 header::before{content:"";position:absolute;inset:0 0 -26px;background:linear-gradient(rgb(var(--b)) 30%,rgb(var(--b)/.86) 62%,rgb(var(--b)/0));opacity:0;transition:opacity .25s}header.defile::before{opacity:1}
 /* écran large : le texte et le fil à gauche, le tableau à droite */
@@ -389,22 +387,27 @@ header::before{content:"";position:absolute;inset:0 0 -26px;background:linear-gr
 
 /* Qui recommande le chapelet ? : la bougie devient le soleil, une voix après l'autre */
 #aube{position:relative}
-#ciel{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;contain:paint;background:#0c173e}
-#soleil{position:absolute;left:0;top:0;width:120vmax;height:120vmax;margin:-60vmax;border-radius:50%;background:radial-gradient(closest-side,#ffd38a8c,#ffbf6a45 26%,#ffb45c1a 55%,#ffb45c00);will-change:transform,opacity}
-#bien #ciel h2{position:absolute;z-index:2;left:24px;right:14px;top:84px;font-size:clamp(33px,9.2vw,46px);line-height:1.02;text-align:left}
-#rang{position:absolute;inset:0 auto 0 0;will-change:transform}#fil8{position:absolute;left:0;top:0;pointer-events:none}
-@media(min-width:760px) and (min-aspect-ratio:51/50){#bien #ciel h2{left:calc(2vw + 14px);top:max(64px,9.4svh);font-size:clamp(34px,min(4.7vw,9.4svh),104px)}}
-.temoin{--an:22px;position:absolute;left:var(--x);top:var(--y);width:var(--l);height:var(--hf);padding:0;border:0;background:none;color:var(--encre);text-align:center;rotate:var(--a);transform-origin:50% calc(var(--an)*-.5);touch-action:manipulation}
-.temoin>em{position:absolute;inset:0;border-radius:2px;background:#ecdec7 url(images/velin-page.webp) 50% 30%/cover;box-shadow:0 1px 0 #d8c7a2,0 2px 0 #b59f74,0 3px 1px #6f5c3e,0 18px 34px #060f3699}.temoin>em::after{content:"";position:absolute;inset:0;border:7px solid #ecdec7;border-image:url(images/filet.webp) 20 stretch}
-.temoin>i{position:absolute;z-index:1;left:50%;top:calc(var(--an)*-.86);box-sizing:border-box;width:calc(var(--an)*.86);height:var(--an);margin-left:calc(var(--an)*-.43);border:2.6px solid #e8c878;border-radius:50%;box-shadow:0 1px 2px #0a174a99,inset 0 1px 1px #0a174a66}
-.temoin>u{position:absolute;inset:-1px;border-radius:2px;background:#0b1538;opacity:.8;transition:opacity 1.1s ease-out;pointer-events:none}.temoin.la>u{opacity:0}
-.page8{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6% 8%;font-size:calc(var(--f8)*var(--serre,1))}
+#ciel{position:relative;height:100vh;height:100svh;overflow:hidden;contain:paint;background:#0c173e}
+#soleil{position:absolute;left:0;top:0;width:110vmax;height:110vmax;margin:-55vmax;border-radius:50%;background:radial-gradient(closest-side,#ffcf8a7a,#ffbf6a3d 24%,#ffb45c17 54%,#ffb45c00);will-change:transform,opacity}
+#tete9{position:absolute;z-index:4;left:24px;right:14px;top:84px;pointer-events:none}#bien #ciel h2{margin:0;font-size:clamp(33px,9.2vw,46px);line-height:1.02;text-align:left}
+#aide9{position:absolute;z-index:4;left:0;right:0;bottom:var(--ba,14px);margin:0;font:400 20px/1 Isabelle,Copiste,Fondamento,serif;color:#ffdf9e;text-align:center;pointer-events:none;transition:opacity .9s}.lus9 #aide9{opacity:0}
+@media(min-width:760px) and (min-aspect-ratio:51/50){#tete9{left:calc(2vw + 14px);top:max(64px,8.6svh)}#bien #ciel h2{font-size:clamp(34px,min(4vw,8svh),84px)}#aide9{font-size:clamp(17px,min(1.6vw,3.2svh),27px)}}
+#fil8{position:absolute;left:0;top:0;pointer-events:none}
+#fleurs9 i{position:absolute;width:var(--t);height:var(--t);margin:calc(var(--t)*-.5);background-size:800% 100%;transform:scale(0) rotate(-70deg);transition:transform .9s cubic-bezier(.3,1.6,.5,1) var(--r);filter:drop-shadow(0 2px 3px #0a174a80)}.jour9 #fleurs9 i{transform:rotate(var(--a))}
+.temoin{position:absolute;left:var(--x);top:var(--y);width:var(--l);height:calc(var(--u)*2.35 + var(--hf));padding:0;border:0;background:none;color:var(--encre);text-align:center;perspective:1100px;perspective-origin:50% 12%;touch-action:manipulation;cursor:pointer}
+.main9{position:absolute;inset:0;display:block;transform-origin:50% 0;transform:rotate(var(--a));will-change:transform,filter;filter:brightness(.36) saturate(.72)}
+.main9>em,.main9>u,.ombre9,.page8{top:calc(var(--u)*2.35)!important}
+.main9>em{position:absolute;inset:0;border-radius:2px;background:#ecdec7 url(images/velin-page.webp) 50% 30%/cover;box-shadow:0 1px 0 #d8c7a2,0 2px 0 #b59f74,0 3px 1px #6f5c3e}.main9>em::after{content:"";position:absolute;inset:0;border:7px solid #ecdec7;border-image:url(images/filet.webp) 20 stretch}
+.ombre9{position:absolute;inset:6px 8px -6px;border-radius:40px;background:#050b26;opacity:.62;filter:blur(15px);transform-origin:50% 0;will-change:transform,opacity}
+.main9>s{position:absolute;inset:0;top:calc(var(--u)*2.35);border-radius:2px;pointer-events:none;background:linear-gradient(176deg,#050b2600 18%,#050b26a8 88%)}
+.main9>u{position:absolute;inset:0;border-radius:2px;pointer-events:none;opacity:0;background:radial-gradient(70% 62% at var(--mx,50%) var(--my,30%),#fff6d9b0,#ffe6ae3d 48%,#ffe2a000 78%),linear-gradient(178deg,#0000 62%,#5a3a1430);mix-blend-mode:soft-light}
+.sceau9{position:absolute;left:calc(50% - var(--u)*3.7);top:calc(var(--u)*-1.75);width:calc(var(--u)*7.4);height:auto;pointer-events:none}
+.temoin:focus-visible{outline:0}.temoin:focus-visible .main9>em{outline:3px solid #ffd98a;outline-offset:4px}
+.page8{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(var(--u)*6.7) 6% calc(var(--u)*1.5);font-size:calc(var(--f8)*var(--serre,1))}
 .page8 b{display:flex;align-items:flex-end;justify-content:center;font:400 1.3em/1 Isabelle,Copiste,Fondamento,serif;white-space:nowrap}.page8 b img{display:block;width:auto;height:2.05em;margin:0 .1em -.12em 0;border-radius:2px;box-shadow:0 .06em .2em #2b190a66}
 .page8 small{display:block;margin-top:.8em;font:400 .56em/1.2 Fondamento,serif;color:#a92750;text-wrap:balance}
 .page8 q{display:block;margin-top:.62em;quotes:none;font:400 1.13em/1.1 Isabelle,Copiste,Fondamento,serif;text-wrap:balance}
-.temoin q i{font-style:normal;opacity:.05;transition:opacity .25s}.temoin.la q i{opacity:1;transition:opacity .6s calc(var(--k)*95ms + .5s)}
-.temoin.la{animation:balance8 3.4s ease-in-out}@keyframes balance8{14%{transform:rotate(1.5deg)}34%{transform:rotate(-1.1deg)}54%{transform:rotate(.7deg)}74%{transform:rotate(-.35deg)}}
-.temoin:focus-visible{outline:3px solid #ffd98a;outline-offset:5px}
+.temoin q i{font-style:normal;opacity:0;transition:opacity .8s calc(var(--k)*110ms + .45s)}.temoin.lu q i{opacity:1}
 #portes{--h6:clamp(88px,12.5vh,150px);position:relative;overflow-x:clip;padding:var(--h6) 20px 40px;background:rgb(var(--jour));--b:var(--jour);text-align:center}
 #portes>h2{font-size:clamp(43px,12vw,80px)}
 #portes>p{max-width:24em;margin:14px auto 0!important;font-size:19px;line-height:1.4;color:#dbe4ff;text-wrap:balance}
@@ -460,7 +463,7 @@ html:has(#salle[open]){overflow:hidden}
 #bien .peines blockquote{margin-top:9px}.peines b{display:block;margin-bottom:3px;font-size:21px;line-height:1.25}
 .serie{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:10px;min-height:52px;margin-top:14px;padding:0 18px 0 10px;border:6px solid #ecdec7!important;border-image:url(images/filet.webp) 20 stretch!important;background:#ecdec7 url(images/velin-page.webp) 50% 45%/520px auto;box-shadow:0 1px 0 #d8c7a2,0 2px 0 #b59f74,0 3px 0 #7d6947,0 4px 1px #4e3f28,0 12px 22px #060f368c;color:var(--encre);font:400 22px/1 Isabelle,Copiste,Fondamento,serif;transition:transform .2s cubic-bezier(.3,1.7,.5,1)}.serie:active{transform:translateY(4px);transition-duration:.07s}
 .serie::before{content:"";width:36px;height:36px;background:var(--signe) 50% 50%/contain no-repeat}
-@media(hover:hover){.serie:hover{background:#ffffff33}}
+@media(hover:hover){.serie:hover{filter:brightness(1.05)}}
 .annees>div{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:center;padding:18px 0}
 .annees>div+div{border-top:1px solid #ffffff2b}
 .annees dt{font:700 44px/.9 Isabelle,Copiste,Fondamento,"Palatino Linotype",Palatino,serif;color:var(--flamme)}.annees b{display:block;font-size:20px;line-height:1.2}.annees small{display:block;font-size:15.5px;line-height:1.3;color:var(--flamme)}
@@ -479,10 +482,10 @@ html:has(#salle[open]){overflow:hidden}
 #salle #oeuvre{position:fixed;z-index:1;left:26px;bottom:20px;margin:0;padding:0;max-width:27vw;color:#fff;text-shadow:0 0 14px #0a1434,0 0 5px #0a1434}#salle article,.seule article{max-width:720px;margin:0 auto!important;padding:clamp(76px,12vh,150px) 34px 20px 22px!important}#suite{max-width:664px;margin-bottom:70px}.seule .fond{padding-left:0!important}}
 /* sans animation : image puis texte */
 .calme2 #route{margin-top:0;height:auto!important}.calme2 #veille{position:static;height:auto;overflow:visible;padding-top:8px}
-.calme2 :is(#lueur,#vacille,#souffle,#fildix,#descends2,#credit,#soleil,#fil8,.temoin>u){display:none}
+.calme2 :is(#lueur,#vacille,#souffle,#fildix,#descends2,#credit,#soleil,#fil8,#fleurs9,#aide9,.ombre9,.main9>s){display:none}
 .calme2 .mot{position:static;translate:none;width:auto;max-width:560px;margin:0 auto 54px;padding:0 24px;opacity:1;pointer-events:auto}.calme2 .gestes li,.calme2 .temoin q i{opacity:1}
 .calme2 .mot>img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:22px;margin-bottom:16px}
-.calme2 #ciel{position:static;height:auto;padding:10px 24px 40px;contain:none}.calme2 :is(#ciel h2,#rang){position:static!important;transform:none!important}.calme2 #rang{display:flex;flex-wrap:wrap;justify-content:center;gap:44px 26px;width:auto!important;margin-top:46px}.calme2 .temoin{position:relative;left:auto;top:auto;rotate:none;--l:290px;--hf:350px;--f8:30px}
+.calme2 #ciel{position:static;height:auto;padding:10px 24px 40px;contain:none}.calme2 #ciel{display:flex;flex-wrap:wrap;justify-content:center;gap:30px 26px;background:none}.calme2 #tete9{position:static;flex:0 0 100%}.calme2 .temoin{position:relative;left:auto;top:auto;--l:290px;--u:9.4px;--hf:350px;--f8:29px}.calme2 .main9{filter:none;transform:none}.calme2 .sceau9{clip-path:inset(31% 0 0 0)}
 .calme2 .arche i,.calme2 .arche::after{display:none}
 </style>
 <section id="bien" hidden aria-label="Bienfaits du chapelet">
@@ -504,18 +507,17 @@ html:has(#salle[open]){overflow:hidden}
       <article class="mot"><small>Essayer</small><h3>À toi</h3><p class="just">Te voilà au dixième grain. Une vraie dizaine, c’est pareil, avec une prière sur chaque grain. La page te montre chaque mot.</p><button class="grand" data-serie="jour" data-d="0">Dire ma première dizaine</button></article>
     </div>
     <p id="credit"></p>
-    <div id="fildix" role="group" aria-label="Les dix grains de cette page"><img class="ombre" fetchpriority="low" data-src="images/dizaine.webp" width="3000" height="705" alt=""><img class="lumiere" fetchpriority="low" data-src="images/dizaine.webp" width="3000" height="705" alt=""><svg viewBox="0 0 2000 470" aria-hidden="true"><ellipse rx="96" ry="75"/></svg></div>
+    <div id="fildix" role="group" aria-label="Les dix grains de cette page"><img class="ombre" fetchpriority="low" data-src="images/dizaine.webp" width="3000" height="705" alt=""><img class="lumiere" fetchpriority="low" data-src="images/dizaine.webp" width="3000" height="705" alt=""><svg viewBox="0 0 2000 470" aria-hidden="true"><g><image href="images/anneau-g.webp" x="-133" y="-140" width="266" height="280"/></g></svg></div>
   </div></div>
 
   <div id="aube"><div id="ciel">
     <div id="soleil" aria-hidden="true"></div>
-    <h2 aria-label="Qui recommande le chapelet ?"><span class="nb"><img class="ini9" src="images/titre-q.webp" alt="" width="324" height="222">ui recommande</span> <span class="nb">le chapelet ?</span></h2>
-    <div id="rang"><canvas id="fil8" aria-hidden="true"></canvas>
-      <button class="temoin" aria-label="Léon XIII, pape, en 1891. « Une arme très puissante »"><i></i><em></em><span class="page8"><b><img src="images/titre-l.webp" alt="" width="320" height="307">éon XIII</b><small>pape, en 1891</small><q>« Une arme très puissante »</q></span><u></u></button>
-      <button class="temoin" aria-label="Marie, à Fatima, en 1917, selon les trois enfants qui disent l’avoir vue. « Récitez le chapelet tous les jours »"><i></i><em></em><span class="page8"><b><img src="images/titre-m.webp" alt="" width="320" height="307">arie</b><small>à Fatima, en 1917, selon les trois enfants qui disent l’avoir vue</small><q>« Récitez le chapelet tous les jours »</q></span><u></u></button>
-      <button class="temoin" aria-label="Jean-Paul II, pape, en 1978. « Le Rosaire est ma prière préférée »"><i></i><em></em><span class="page8"><b><img src="images/titre-j.webp" alt="" width="320" height="307">ean-Paul II</b><small>pape, en 1978</small><q>« Le Rosaire est ma prière préférée »</q></span><u></u></button>
-      <button class="temoin" aria-label="Léon XIV, le pape actuel, en 2026. « Un acte d’amour »"><i></i><em></em><span class="page8"><b><img src="images/titre-l.webp" alt="" width="320" height="307">éon XIV</b><small>le pape actuel, en 2026</small><q>« Un acte d’amour »</q></span><u></u></button>
-    </div>
+    <div id="tete9"><h2 aria-label="Qui recommande le chapelet ?"><span class="nb"><img class="ini9" src="images/titre-q.webp" alt="" width="324" height="222">ui recommande</span> <span class="nb">le chapelet ?</span></h2></div><p id="aide9">Prends un feuillet en main</p>
+    <canvas id="fil8" aria-hidden="true"></canvas><div id="fleurs9" aria-hidden="true"></div>
+    <button class="temoin" aria-label="Léon XIII, pape, en 1891. « Une arme très puissante »"><span class="main9"><i class="ombre9"></i><em></em><span class="page8"><b><img src="images/titre-l.webp" alt="" width="320" height="307">éon XIII</b><small>pape, en 1891</small><q>« Une arme très puissante »</q></span><s></s><u></u><img class="sceau9" src="images/sceau-1.webp" alt="" width="340" height="598"></span></button>
+    <button class="temoin" aria-label="Marie, à Fatima, en 1917, selon les trois enfants qui disent l’avoir vue. « Récitez le chapelet tous les jours »"><span class="main9"><i class="ombre9"></i><em></em><span class="page8"><b><img src="images/titre-m.webp" alt="" width="320" height="307">arie</b><small>à Fatima, en 1917, selon les trois enfants qui disent l’avoir vue</small><q>« Récitez le chapelet tous les jours »</q></span><s></s><u></u><img class="sceau9" src="images/sceau-2.webp" alt="" width="340" height="598"></span></button>
+    <button class="temoin" aria-label="Jean-Paul II, pape, en 1978. « Le Rosaire est ma prière préférée »"><span class="main9"><i class="ombre9"></i><em></em><span class="page8"><b><img src="images/titre-j.webp" alt="" width="320" height="307">ean-Paul II</b><small>pape, en 1978</small><q>« Le Rosaire est ma prière préférée »</q></span><s></s><u></u><img class="sceau9" src="images/sceau-3.webp" alt="" width="340" height="598"></span></button>
+    <button class="temoin" aria-label="Léon XIV, le pape actuel, en 2026. « Un acte d’amour »"><span class="main9"><i class="ombre9"></i><em></em><span class="page8"><b><img src="images/titre-l.webp" alt="" width="320" height="307">éon XIV</b><small>le pape actuel, en 2026</small><q>« Un acte d’amour »</q></span><s></s><u></u><img class="sceau9" src="images/sceau-4.webp" alt="" width="340" height="598"></span></button>
   </div></div>
 
   <div id="portes">
@@ -613,7 +615,7 @@ html:has(#salle[open]){overflow:hidden}
         <li><b>Jean-Paul II, 1978</b><a href="https://www.vatican.va/content/john-paul-ii/fr/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html">Rosarium Virginis Mariæ, n° 2, site du Vatican</a></li>
         <li><b>Léon XIV, 2026</b><a href="https://press.vatican.va/content/leo-xiv/en/homilies/2026/documents/20260508-pompei-messa.html">Homélie à Pompéi, 8 mai 2026, en anglais</a></li>
         <li><img class="marge mg" src="images/marge-fraisier.webp" alt="" width="376" height="1240" loading="lazy"><b>Prières et versets</b>Prières : traduction en usage dans l’Église de France. Versets : Bible Crampon (1923) et Vulgate clémentine.</li>
-        <li><b>L’écriture et les fleurs</b>Tout vient d’un vrai livre de prières, copié et peint à la main en Flandre vers 1500 : <a href="https://www.clevelandart.org/art/1963.256">les Heures d’Isabelle la Catholique</a>, au musée de Cleveland. Les grandes lettres des titres sont recomposées avec les morceaux d’une seule lettre peinte, folio 81 recto. Leurs fonds, et les feuilles d’argent de Prier, sont teintés pour suivre la couleur des mystères.</li>
+        <li><b>L’écriture et les fleurs</b>Tout vient d’un vrai livre de prières, copié et peint à la main en Flandre vers 1500 : <a href="https://www.clevelandart.org/art/1963.256">les Heures d’Isabelle la Catholique</a>, au musée de Cleveland. Les grandes lettres des titres sont recomposées avec les morceaux d’une seule lettre peinte, folio 81 recto ; l’anneau qui entoure les grains, avec ceux d’une autre, folio 99 verso. Les fonds, les feuilles d’argent et plusieurs fleurs sont teintés pour suivre la couleur des mystères. Les cachets de cire et les montures d’or sont des images 3D faites pour ce site.</li>
         <li><b>Les tableaux à la bougie</b>Georges de La Tour (1593-1652), ou d’après lui : Le Nouveau-né (Rennes), L’Adoration des bergers, L’Éducation de la Vierge, Saint Sébastien soigné par Irène et Saint Joseph charpentier (Louvre), La Madeleine pénitente (New York), Le Songe de saint Joseph (Nantes)</li>
         <li><b>Le calendrier</b>Les Très Riches Heures du duc de Berry, commencées vers 1411 par les frères de Limbourg, finies vers 1485 par Jean Colombe (musée Condé, Chantilly). En décembre, l’Annonce aux bergers remplace la chasse au sanglier. Six scènes des mystères sont d’autres peintres : Giotto, Simone Martini et Fra Angelico. Le paon vient de la page de septembre des Heures d’Isabelle.</li>
         <li><b>Les portes</b>Le nom de chaque tableau est écrit derrière sa porte. Toutes les reproductions viennent de Wikimedia Commons, domaine public.</li>
@@ -651,7 +653,7 @@ button.etiq{--g:54px;--t:23.5px;--p:var(--encre);position:relative;isolation:iso
 #voile{position:absolute;inset:-8px;background:linear-gradient(90deg,rgb(var(--b)) 13%,rgb(var(--b)/.72) 20%,rgb(var(--b)/.3) 29%,rgb(var(--b)/0) 41%),linear-gradient(rgb(var(--b)/.34),rgb(var(--b)/0) 14%),linear-gradient(rgb(var(--b)/0) 40%,rgb(var(--b)/.62) 52%,rgb(var(--b)/.93) 60%,rgb(var(--b)) 65%);pointer-events:none;will-change:transform}
 #fonds img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:86% 0;opacity:0;visibility:hidden;will-change:transform,opacity}
 #toile{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
-#descends{width:16px;height:16px;margin:18px auto 0;border:solid var(--soft);border-width:0 3px 3px 0;transform:rotate(45deg);animation:descends 1.6s ease-in-out infinite}@keyframes descends{50%{transform:translateY(8px) rotate(45deg)}}
+#descends{width:16px;height:22px;margin:14px auto 0;transform:rotate(90deg);animation:descends 1.6s ease-in-out infinite}@keyframes descends{50%{transform:translateY(8px) rotate(90deg)}}
 #hist .src{position:relative;max-width:640px;margin:10px auto 0;padding:0 16px 40px;font-size:15px;color:var(--soft)}#hist .src a{color:#fff;text-underline-offset:.18em}
 /* La bibliothèque : une armoire peinte, dans le noir. La bougie suit la main ; chaque livre éclairé est une source. */
 html[data-p=histoire] body{transition:background-color .9s}html.nuit6{--bg:#0b1433;--b:11 20 51;--deep:#0a1230;--line:#6078bd}
@@ -702,7 +704,7 @@ html[data-p=histoire] body{transition:background-color .9s}html.nuit6{--bg:#0b14
 #hist #debut h2{font-size:1.86em;line-height:1.22;text-align:left}
 #debut p{margin-top:.9em!important}
 #final .recit{font-size:1.16em}#final.mini .pr{display:none}#final.mini .recit{font-size:1.7em;text-align:center}#hist #final h2{font-size:1.75em}
-#descends{border-color:var(--titre)!important}
+#descends{background:var(--titre)!important}
 /* deux rameaux de la même page, de chaque côté du chapelet : ils s'écartent quand on s'approche */
 .coin{position:absolute;width:calc(var(--w)*var(--k));height:calc(var(--h)*var(--k));background:calc(var(--x)*var(--k)*-1) calc(var(--y)*var(--k)*-1)/calc(1482*var(--k)) auto no-repeat;pointer-events:none;will-change:transform,opacity}
 #legende{position:absolute;margin:0;text-align:right;color:#fff;opacity:0;pointer-events:none;text-shadow:0 0 14px var(--bg),0 0 5px var(--bg);z-index:2;font-size:15px;line-height:1.25;right:12px;max-width:70%;text-wrap:balance}#legende b{font-size:1.18em}
@@ -996,8 +998,8 @@ L.forEach((o, n) => {                                    // c : centre de l'él�
 });
 
 $("#ros").innerHTML = `<defs><mask id="mk" maskUnits="userSpaceOnUse" x="0" y="0" width="390" height="652"><rect x="12" y="538" width="70" height="114" fill="#fff"/><path id="fil" d="${GEO.path}" fill="none" stroke="#fff" stroke-width="34" pathLength="1000"/></mask></defs>
-  <image href="images/velin-boucle.webp" width="390" height="540"/><image id="loin" href="images/chapelet-eteint.webp" width="390" height="652"/><path id="halo"/>
-  <image href="images/chapelet-md.webp" width="390" height="652" mask="url(#mk)"/><g id="ring"><ellipse/></g><path id="fleche"/>`;
+  <image href="images/velin-boucle.webp" width="390" height="540"/><image id="loin" href="images/chapelet-eteint.webp" width="390" height="652"/><image id="gloire" x="4.5" y="522.3" width="85.6" height="123.6"/>
+  <image href="images/chapelet-md.webp" width="390" height="652" mask="url(#mk)"/><g id="ring"><g><image/></g></g><path id="fleche"/>`;
 const FLECHE = (() => {
   const q = [7, 8, 9, 10].map(n => { const o = L[n], t = o.an * Math.PI / 180; return [o.x + 23 * Math.sin(t), o.y - 23 * Math.cos(t)]; });
   const [a, b, c, d] = q, t = Math.atan2(d[1] - c[1], d[0] - c[0]), bec = u => `L${d[0] - 10 * Math.cos(t + u)} ${d[1] - 10 * Math.sin(t + u)}`;
@@ -1056,23 +1058,24 @@ function ajuste(){
 
 /* ---------- Une prière, une fleur : au pied du feuillet, et tout autour du chapelet une couronne qui grandit à chaque Je vous salue Marie ---------- */
 const BOUQUETS = {              // pour chaque série : la fleur des dix Je vous salue Marie, des trois premiers, du Gloire au Père et du signe de croix
-  joyeux: ["bouton rose-cote mauve rose pois2 bouton rose rose-cote mauve rose", "mauve bouton rose", "rose", "rose"],
-  lumineux: ["bleue1 bourrache2 campanule pensee-bleue bleue2 bleuet ancolie bleue3 bourrache2 bleuet", "bleue2 campanule bleuet", "bleuet", "bleue1"],
-  douloureux: ["rose-cote2 nielle oeillet2 fraise rose-carmin oeillet nielle rose-cote2 oeillet2 rose-carmin", "oeillet2 nielle rose-carmin", "oeillet", "rose-carmin"],
-  glorieux: ["souci1 souci3 papillon-jaune2 souci2 souci1 souci3 papillon-jaune souci2 souci1 souci3", "souci1 souci3 souci2", "papillon-jaune", "souci3"]
-}, LARGE = {bouton: .76, mauve: .79, rose: 1.12, "rose-cote": .56, pois2: .64, oeillet: .96, ancolie: .96, bleue1: .94, bleue2: .66, bleue3: .74, bleuet: 1.06, bourrache2: 1.08, campanule: .94, "pensee-bleue": .61, fraise: 1.54, nielle: 1.38, oeillet2: .42, "rose-carmin": .76, "rose-cote2": 1.28, souci1: 1.11, souci2: .78, souci3: .82, "papillon-jaune": 1.24, "papillon-jaune2": .59};      // largeur de chaque fleur pour une hauteur de 1
+  joyeux: ["bouton rose-blanche oeillet-rose rose-framboise eglantine pois2 mauve rose-cote paquerette-framboise rose", "pois2 eglantine paquerette-framboise", "lis-blanc", "rose"],
+  lumineux: ["bleue1 iris bourrache2 bleue2 violette bleue3 pensee-blanche bleuet pervenche pensee-bleue", "campanule bleuet bleue2", "bleue-blanche", "bleue1"],
+  douloureux: ["bouton-rouge nielle-blanche rose-cote2 oeillet-pourpre lis-ecarlate rose-corail oeillet2 nielle fraise rose-carmin", "rose-cote2 pois-carmin oeillet-pourpre", "pois-carmin", "oeillet"],
+  glorieux: ["souci1 paquerette souci-citron souci-orange papillon-jaune2 souci-creme souci3 fraisier papillon-orange souci2", "souci-creme souci-citron souci-orange", "papillon-jaune", "souci3"]
+}, LARGE = {"bleue-blanche": .94, "bouton-rouge": .70, eglantine: .98, fraisier: 1, iris: .82, "lis-blanc": .66, "lis-ecarlate": .82, "nielle-blanche": 1.02, "oeillet-pourpre": 1.09, "oeillet-rose": .77, "papillon-orange": .78, "paquerette-framboise": .67, paquerette: .58, "pensee-blanche": .47, pervenche: 1.10, "pois-carmin": 1.11, "rose-blanche": 1.14, "rose-corail": 1.28, "rose-framboise": 1.16, "souci-citron": .71, "souci-creme": 1.11, "souci-orange": .82, violette: 1.43,
+  bouton: .76, mauve: .79, rose: 1.12, "rose-cote": .56, pois2: .64, oeillet: .96, ancolie: .96, bleue1: .94, bleue2: .66, bleue3: .74, bleuet: 1.06, bourrache2: 1.08, campanule: .94, "pensee-bleue": .61, fraise: 1.54, nielle: 1.38, oeillet2: .42, "rose-carmin": .76, "rose-cote2": 1.28, souci1: 1.11, souci2: .78, souci3: .82, "papillon-jaune": 1.24, "papillon-jaune2": .59};      // largeur de chaque fleur pour une hauteur de 1
 const GRAINS = [];                                               // les 53 grains des Je vous salue Marie : [numéro sur le chapelet, fleur, taille]
-for (let n = 2; n < 5; n++) GRAINS.push([n, [3, 7, 3][n - 2], 19]);
+for (let n = 2; n < 5; n++) GRAINS.push([n, [0, 3, 1][n - 2], 19]);
 for (let d = 0; d < 5; d++) for (let n = 0; n < 10; n++) GRAINS.push([7 + 12 * d + n, [0, 3, 1, 4, 7, 5, 3, 2, 1, 0][n], [34, 25, 28, 32, 26, 30, 25, 34, 28, 36][n]]);
 $("#couronne").innerHTML = GRAINS.map(([l, k, t], q) => {
   const o = L[l], h = Math.hypot(o.x - GEO.cx, o.y - GEO.cy) || 1, e = l < 7 ? 0 : 11 + (q * 7 % 5) * .8, x = o.x + (o.x - GEO.cx) / h * e + (l < 7 ? 5 : 0), y = o.y + (o.y - GEO.cy) / h * e - (l < 7 ? 10 : 0), a = Math.atan2(o.y - GEO.cy, o.x - GEO.cx) * 180 / Math.PI + 90 + (q * 37 % 40 - 20);
   return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(0)})"><g class="eclot"><svg x="${-t / 2}" y="${-t / 2}" width="${t}" height="${t}" style="width:${t}px;height:${t}px;overflow:hidden" viewBox="${k * 120} 0 120 120" data-k="${k}"><image width="960" height="120"/></svg></g></g>`;
 }).join("");
 const ECLOT = [...document.querySelectorAll(".eclot")];
-let paree = ""; const marges9 = m => m === "j" ? ["rinceau-haut", "rinceau-roses"] : [`prier-${m}-haut`, `prier-${m}-bas`], SERIE = {joyeux: "j", lumineux: "l", douloureux: "d", glorieux: "g"};
+let paree = ""; const marges9 = m => [`prier-${m}-haut`, `prier-${m}-bas`], SERIE = {joyeux: "j", lumineux: "l", douloureux: "d", glorieux: "g"};
 function pare(){                                              // Prier se met aux couleurs de la série choisie
-  if (paree === set) return; const m = SERIE[set], debut = !paree; paree = set;
-  for (const v of document.querySelectorAll("#couronne svg")){ const k = +v.dataset.k, c = m === "d" ? [0, 1, 2, 3, 5, 5, 7, 7][k] : k; v.setAttribute("viewBox", `${c * 120} 0 120 120`); v.firstElementChild.setAttribute("href", `images/fleurettes-${m}.webp`); }
+  if (paree === set) return; const m = SERIE[set], debut = !paree; paree = set; $("#ring image").setAttribute("href", `images/anneau-${m}.webp`); $("#gloire").setAttribute("href", `images/gloire-${m}.webp`);
+  for (const v of document.querySelectorAll("#couronne svg")){ v.firstElementChild.setAttribute("href", `images/fleurettes-${m}.webp`); }
   ["haut", "roses"].forEach((c, i) => { const f = `images/${marges9(m)[i]}.webp`, O = $("#orne"), vieux = [...O.querySelectorAll("." + c)], n = Object.assign(new Image(), {className: c, alt: "", src: f}); n.style.opacity = debut ? 1 : 0; O.append(n); const la = () => { if (paree !== set || !n.isConnected) return; void n.offsetWidth; n.style.opacity = 1; for (const x of vieux){ x.style.opacity = 0; setTimeout(() => x.remove(), debut ? 0 : 900); } }; n.decode().then(la, la); });
 }
 function fleurit(){
@@ -1100,6 +1103,8 @@ function ecrit(){
   if (!plume.pret || !G || $("#stage").hidden) return;
   const o = $("#stage").getBoundingClientRect(); trace($("#txt"), $("#plume"), {left: o.left, top: o.top, width: o.width, height: o.height * .8});
 }
+const REVIENT = window.ResizeObserver ? new ResizeObserver(E => { for (const {target: c, contentRect: r} of E) if (r.width && c.width){ const x = c.getContext("2d"); if (!x) continue; x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, 1, 1); x.restore(); } }) : null;
+if (REVIENT) for (const c of document.querySelectorAll("canvas")) if (c.id !== "pierre") REVIENT.observe(c);
 function trace(T, C, o){                                          // T : le texte ; C : la toile posée dessus ; o : la place de la toile à l'écran
   const droit = t => /^((?=[IVX]*I)[IVX]+|Ils?)(?=\W*$)/.test(t) ? t.replace(/I/g, "Ⅰ") : t, F = plume.F, x = C.getContext("2d"), y = F.getContext("2d"), k = Math.min(3, Math.max(2, devicePixelRatio || 1));
   const W = Math.round(o.width * k), H = Math.round(o.height * k); if (C.width !== W || C.height !== H){ C.width = W; C.height = H; } if (F.width !== W || F.height !== H){ F.width = W; F.height = H; }
@@ -1183,12 +1188,11 @@ function vers(o){
 let derniere = "", elan = 0;      // elan : la dizaine choisie depuis un bouton d'une autre page
 function rendre(){
   const s = S[i], fin = i === S.length - 1;
-  const o = L[s.l], r = $("#ring"), e = r.firstElementChild, h = $("#halo");
-  r.style.opacity = "bpm".includes(o.t) ? 1 : 0;
-  const j = o.t === "p" ? 4.5 : 4;
-  e.setAttribute("rx", o.rx + j); e.setAttribute("ry", o.ry + j);
+  const o = L[s.l], r = $("#ring"), e = r.querySelector("image"), M = o.t === "m", x = o.rx ? M ? 13.6 / 9.2 : (o.rx + 1.2) / 11.8 : 1, y = o.ry ? M ? 13.6 / 9.2 : (o.ry + 1.2) / 9.2 : 1;
+  r.style.opacity = o.t === "x" ? 0 : o.t === "l" ? .55 : 1; $("#gloire").style.opacity = o.t === "x" ? 1 : 0;
+  for (const [k, v] of [["x", -17.6 * x], ["y", -18.5 * y], ["width", 35.2 * x], ["height", 37 * y]]) e.setAttribute(k, v); e.setAttribute("transform", M ? "rotate(90)" : "");
+  if (o !== but && !calme.matches){ r.classList.remove("pose"); void r.getBoundingClientRect(); r.classList.add("pose"); }
   $("#fleche").setAttribute("d", s.k === "passage" ? FLECHE : "");
-  h.setAttribute("class", o.t === "l" ? "vide" : ""); h.setAttribute("d", "cl".includes(o.t) ? o.d : o.t === "x" ? GEO.crux : ""); h.setAttribute("stroke-width", "cl".includes(o.t) ? 14 : 8);
   vers(o);
   $("#txt").dataset.k = s.k; $("#txt").innerHTML = vue(s); const neuve = s.k + set; if (neuve !== derniere){ derniere = neuve; $("#pane").classList.remove("neuf"); void $("#pane").offsetWidth; $("#pane").classList.add("neuf"); }
   document.querySelectorAll("#niveaux button").forEach((b, k) => b.setAttribute("aria-pressed", k === lv));
@@ -1226,14 +1230,14 @@ document.addEventListener("click", e => {                // toucher ailleurs ref
 let dernier = 0;
 document.addEventListener("keydown", e => {
   if (e.key === "Escape" && $("#choix").getAttribute("aria-expanded") === "true"){ panneau(false); return $("#choix").focus(); }
-  const v = {ArrowDown: 1, ArrowUp: -1}[e.key]; if (v && !SALLE.open && !e.repeat && page === "calendrier"){ if (pasZ(v)) e.preventDefault(); return; }
-  if (page === "bienfaits"){ const d = {ArrowRight: 1, ArrowLeft: -1}[e.key] || v; if (d && !SALLE.open && (pasB(d) || !v)) e.preventDefault(); return; }
-  const d = {ArrowRight: 1, ArrowLeft: -1}[e.key] || page === "histoire" && {ArrowDown: 1, ArrowUp: -1}[e.key], bouton = e.target.closest && e.target.closest("#nav") && (e.key === "Enter" || e.key === " ");
+  const sur = e.target.closest && e.target.closest("button,a"), v = page === "prier" || SALLE.open || e.ctrlKey || e.metaKey || e.altKey ? 0 : {ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1}[e.key] || (e.key === " " && !sur ? e.shiftKey ? -1 : 1 : 0) || (page !== "calendrier" && {ArrowRight: 1, ArrowLeft: -1}[e.key]) || 0;
+  if (v){ Z9 = null; if (avance(v) || /Left|Right/.test(e.key)) e.preventDefault(); return; }
+  if (page === "bienfaits" || page === "histoire") return;
+  const d = {ArrowRight: 1, ArrowLeft: -1}[e.key] , bouton = e.target.closest && e.target.closest("#nav") && (e.key === "Enter" || e.key === " ");
   if (!d && !(bouton && page === "prier")) return;
   if (d) e.preventDefault();
   if (e.repeat){ const t = performance.now(); if (t - dernier < 110) return e.preventDefault(); dernier = t; }   // touche maintenue : un pas à la fois
-  if (page === "histoire") pasH(d);
-  else if (page === "calendrier"){
+  if (page === "calendrier"){
     if (d){ choisi = new Date(choisi.getFullYear(), choisi.getMonth(), choisi.getDate() + d); mois = new Date(choisi.getFullYear(), choisi.getMonth(), 1); calendrier(); }
   } else if (d === 1) va(voisin(1)); else if (d && i) va(voisin(-1));
 });
@@ -1263,6 +1267,7 @@ const PAS = [...document.querySelectorAll(".pas")], NP = PAS.length - 1;        
 const ARRETS = [0, 1.8, ...PAS.slice(1).map((_, n) => 2.8 + n), 1.8 + NP + 1.9], FIN = ARRETS.length - 1;   // 0 : vu de loin ... FIN : vu de loin
 const [X12, Y12] = [GEO.L[52][1], GEO.L[52][2]], YG = [];                                   // le dernier grain est à sa vraie place sur le chapelet
 for (let n = NP, y = Y12; n; n--){ YG[n] = y; y -= (39.2 + BR.ln[(n + 2) % 4]) * BR.k; }
+const GRAINS52 = [51, 50, 49, 48, 47, 46, 45, 44, 43].map(n => ({x: GEO.L[n][1], y: GEO.L[n][2], a: Math.atan2(GEO.L[n - 1][1] - GEO.L[n + 1][1], GEO.L[n + 1][2] - GEO.L[n - 1][2])}));      // les vrais grains au-dessus du dernier : leur place et leur pente sur le chapelet
 const MED = [195, GEO.L[66][2]], DX = X12 - BR.axe, DY = YG[1] - 19.6 * BR.k - BR.bas; YG[0] = MED[1] + DY;
 const lis = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); }, mel = (a, b, t) => a + (b - a) * t;
 /* tableaux montrés sur ordinateur : titre, puis peintre, dates et lieu */
@@ -1289,6 +1294,7 @@ const TEL = [
   [.56, .80, 1.55, "La grotte de Lourdes, vers 1860"], [.40, .40, .93, "L’Angélus, par Millet", .22], [.63, .46, 1, "Une bergère, par Millet"], [.585, .30, 1.5, "La Transfiguration, par Raphaël"]
 ];
 const GLISSE = {0: 5, 7: 10, 9: 5, 10: 5, 11: 5, 12: 6};                                                       // de combien le tableau remonte pendant la lecture (en %, 21.8 par défaut) : moins quand le visage est tout en haut
+const PENTE = [169,169,169,176,185,186,192,196,200,210,213,222,232,234,248,255,261,273,276,282,289,291,300,304,308,316,317,321,324,326,332,334,336,342,343,348,352,354,357,358,361,366,366,368,370,371,376,377,378,380,380,380,380,381,383,384,384,384,384,384,384,384,382,382,380,379,378,378,377,376,374,373,370,366,366,361,358,357,354,353,350,347,346,342,339,337,333,332,327,322,321,316,314,312,308,306,303,299,298,292,289,287,282,281,276,270,269,262,259,255,247,246,235,227,224,214,210,202,189,187,180,174,173,167,164,163,160,159,158,157,157], PAS9 = 1.5089;      // le bout du chapelet, de la médaille au crucifix : sa direction, en centièmes de radian, tous les PAS9
 const QUEUE = [[-20, 480], [60, 480], [100, 492], [140, 508], [172, 523], [184, 529.5], [206, 529.5], [214, 540], [214, 700], [-20, 700]];      // contour de la queue : croix, grains et corde sous la médaille
 let sc = null, hs = 0, hr = 0, ht = 0, montreT = 0, enCoulisse = false;
 const ombre = f => { const c = document.createElement("canvas"), W = c.width = 72, H = c.height = 96, x = c.getContext("2d"), d = x.createImageData(W, H); for (let j = 0, p = 0; j < H; j++) for (let i = 0; i < W; i++, p += 4){ d.data[p] = 6; d.data[p + 1] = 16; d.data[p + 2] = 56; d.data[p + 3] = 255 * f((i + .5) / W * 2 - 1, (j + .5) / H * 2 - 1); } x.putImageData(d, 0, 0); return c; };
@@ -1351,7 +1357,7 @@ function regle(e){
   if (!i.src) i.src = `images/fleur-${FLEURS[n]}.webp`; i.style.height = v + "px"; i.style.top = sc.my + e.offsetHeight + (b - v) * .62 + "px";
 }
 function peintTexte(e){
-  let c = e.querySelector(".encre"); if (!c) e.append(c = Object.assign(document.createElement("canvas"), {className: "encre", ariaHidden: "true"}));
+  let c = e.querySelector(".encre"); if (!c){ e.append(c = Object.assign(document.createElement("canvas"), {className: "encre", ariaHidden: "true"})); if (REVIENT) REVIENT.observe(c); }
   const cle = sc ? sc.cle : "calme" + e.clientWidth; if (e.dataset.encre === cle && e.classList.contains("peint")) return; e.classList.remove("peint"); regle(e); const r = e.getBoundingClientRect(), m = 10; if (!r.width) return; e.dataset.encre = cle;
   pose4(c, -m, -m, r.width + 2 * m, r.height + 2 * m); trace(e, c, {left: r.left - m, top: r.top - m, width: r.width + 2 * m, height: r.height + 2 * m}); e.classList.add("peint");
 }
@@ -1375,11 +1381,11 @@ function monteHist(){
   if (calme.matches){
     sc = null; PAS.forEach((p, n) => p.querySelector(".vue") || p.insertAdjacentHTML("afterbegin", `<img class="vue t" loading="lazy" src="images/tableau-${n}.webp" alt=""><p class="cap"><b>${TABLEAUX[n][0]}</b><br>${TABLEAUX[n][1]}</p>`)); encre(); return;
   }
-  charge("tout", "images/chapelet-hd.webp"); charge("velin", "images/velin-boucle.webp"); charge("brin", "images/brin.webp"); charge("croix", "images/croix-hd.webp");
+  charge("tout", "images/chapelet-hd.webp"); charge("velin", "images/velin-boucle.webp"); charge("brin", "images/brin.webp"); charge("croix", "images/croix-hd.webp"); charge("queue", "images/queue.webp"); charge("bout", "images/queue-croix.webp");
   const cle = [$("#scene").clientWidth, $("#scene").clientHeight, devicePixelRatio, plume.pret, document.fonts ? document.fonts.status : ""] + ""; if (sc && sc.cle === cle){ hs = cibleH(); hv = 0; peint(); encre(); if (page === "histoire") attend(); return; }
   const F = $("#fonds"); if (!F.firstChild) for (let n = 0; n <= NP; n++) F.append(Object.assign(new Image(), {decoding: "async", alt: ""}));
   const ici = sc && page === "histoire" ? scrollY / sc.pas : -1, w = $("#scene").clientWidth, h = $("#scene").clientHeight, large = w >= 560 && w / h > 1.3, f = Math.min(w / 390, (h - 76) / 652, 1.35);
-  const R = large ? Math.min(100, h * .105) : Math.min(84, w * .172, h * .094), Z = R / (14.6 * BR.k), D = Math.min(devicePixelRatio || 1, 3, Math.sqrt(6e6 / (w * h)));
+  const R = large ? Math.min(128, h * .105) : Math.min(84, w * .172, h * .094), Z = R / (14.6 * BR.k), D = Math.min(devicePixelRatio || 1, 3, Math.sqrt(6e6 / (w * h)));
   const bord = 12.4 * Z + 20, bx = large ? Math.min(w * .5, Math.max(w * .42, 370 + bord)) : w * .25, g = large ? Math.max(36, bx - bord - Math.max(470, w * .28)) : 0;      // bord : demi-largeur de la médaille, plus une marge
   sc = {cle, w, h, large, f, Z, D, R, ox: (w - 390 * f) / 2, oy: 66 + (h - 72 - 652 * f) / 2, ax: large ? bx : w / 2, ay: large ? h * .52 : (64 + h * .452) / 2, bx, pas: h * .72};
   const S = $("#scene"); S.classList.toggle("cote", large); for (const [n, v] of [["--fil", bx], ["--g", g], ["--l", bx - bord - g]]) S.style.setProperty(n, v + "px");
@@ -1395,15 +1401,23 @@ function monteHist(){
   hs = cibleH(); hv = 0; miseEnPage(); peint(); encre(); if (page === "histoire") attend();
 }
 const cibleH = () => page === "histoire" ? Math.max(0, Math.min(ARRETS[FIN], scrollY / sc.pas)) : 0;
+/* les douze grains sur leur corde. glis : 0, écartés, un grain par époque ; 1, serrés à leur vraie place sur le chapelet. Entre les deux, ils glissent */
+function enfile9(c, pose, B, tx, ty, z, glis, vu, lueur){
+  const k = BR.k, q = BR.q, P = [], V = []; for (let n = 1; n <= NP; n++){ const o = n < NP && GRAINS52[Math.min(8, NP - n - 1)]; P[n] = !o || !glis ? [X12, YG[n], 0] : [mel(X12, o.x, glis), mel(YG[n], o.y, glis), glis * o.a]; if (vu(P[n][1])) V.push(n); }
+  const tourne = (n, f) => { const [x, y, a] = P[n]; if (!a) return f(x, y); c.save(); c.translate(tx + x * z, ty + y * z); c.rotate(a); c.translate(-tx - x * z, -ty - y * z); f(x, y); c.restore(); }, reste = n => n < NP ? Math.min(57 * k, P[n + 1][1] - P[n][1] - 20 * k) : 0;      // reste : la corde qu'on voit encore entre deux grains
+  for (const n of V){ const [x, y] = P[n], [a, b, l, m] = lueur ? [22, 25, 53, 66] : [25.5, 28, 48, 62]; if (reste(n) > 0) pose(OMBRE.corde, x - (lueur ? 12 : 13.5) * k, y + 8 * k, (lueur ? 28 : 24) * k, P[n + 1][1] - y - 10 * k); pose(OMBRE.grain, x - a * k, y - b * k, l * k, m * k); }      // ombres douces, sous les cordes puis sous les grains
+  for (const n of V){ const l = reste(n); if (l > 0) tourne(n, (x, y) => pose(B, x - 10 * k, y + 14.6 * k, 20 * k, l, ((n - 1) % 4) * 20 * q, 96 * q, 20 * q, l / k * q)); }
+  for (const n of V) tourne(n, (x, y) => pose(B, x - 18 * k, y - 24 * k, 36 * k, 48 * k, ((n - 1) % 6) * 36 * q, (n > 6 ? 48 : 0) * q, 36 * q, 48 * q));
+}
 /* position 0 à FIN : un entier à chaque arrêt */
 const etat = p => { let j = 0; while (j < FIN - 1 && p >= ARRETS[j + 1]) j++; return j + (p - ARRETS[j]) / (ARRETS[j + 1] - ARRETS[j]); };
 function peint(){
   const s = etat(hs), {w, h, large, f, Z, D, ox, oy, ax, ay, bx} = sc, k = BR.k, c = $("#toile").getContext("2d");
   /* caméra : (tx, ty) + z x (point du chapelet) */
-  let tx, ty, z = Z, dx = 0, dy = 0, tout = 0, queue = 0, brin = 1, gros = 1, haut = 1, bas = 1;
-  if (s < 1){ z = f * Math.pow(Z / f, s); tx = mel(ox + 195 * f, ax, s) - (MED[0] + DX) * z; ty = mel(oy + MED[1] * f, ay, s) - (MED[1] + DY) * z; dx = DX; dy = DY; tout = 1; queue = 1 - lis(.34, .62, s); gros = lis(.36, .60, s); brin = lis(.66, .90, s); bas = lis(.25, .85, s); }
+  let tx, ty, z = Z, dx = 0, dy = 0, tout = 0, queue = 0, brin = 1, gros = 1, glis = 0, bas = 1;
+  if (s < 1){ z = f * Math.pow(Z / f, s); tx = mel(ox + 195 * f, ax, s) - (MED[0] + DX) * z; ty = mel(oy + MED[1] * f, ay, s) - (MED[1] + DY) * z; dx = DX; dy = DY; tout = 1; queue = 0; gros = lis(.45, .66, s); brin = 0; bas = lis(.25, .85, s); }
   else if (s <= FIN - 1){ const n = Math.min(NP - 1, Math.floor(s - 1)), t = s - 1 - n; tx = mel(ax - (MED[0] + DX - X12) * Z, bx, Math.min(1, s - 1)) - X12 * z; ty = ay - mel(YG[n], YG[n + 1], t) * z; if (!n){ dx = DX; dy = DY; tout = 1; } }
-  else { const e = s - FIN + 1; gros = 0; z = Z * Math.pow(f / Z, e); tx = mel(bx, ox + X12 * f, e) - X12 * z; ty = mel(ay, oy + Y12 * f, e) - Y12 * z; tout = queue = lis(.06, .26, e); haut = 1 - lis(.02, .20, e); brin = 1 - lis(.36, .62, e); bas = 1 - lis(.05, .6, e); }
+  else { const e = s - FIN + 1; gros = 0; z = Z * Math.pow(f / Z, e); tx = mel(bx, ox + X12 * f, e) - X12 * z; ty = mel(ay, oy + Y12 * f, e) - Y12 * z; tout = queue = lis(.19, .30, e); glis = lis(0, .22, e); brin = 1 - lis(.33, .56, e); bas = 1 - lis(.05, .6, e); }
   const {width: L, height: H} = c.canvas, E = L / w;
   const pose = (i, x, y, l, m, ...q) => { if (i && ty + (y + m) * z > -9 && ty + y * z < h + 9) tire(c, i, E, ...(q.length ? q : [0, 0, i.width, i.height]), tx + x * z, ty + y * z, l * z, m * z); }; c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = "source-over"; c.clearRect(0, 0, L, H);      // tout effacer, dernière rangée de pixels comprise
   c.setTransform(L / w, 0, 0, H / h, 0, 0); c.imageSmoothingQuality = "low";
@@ -1415,16 +1429,9 @@ function peint(){
     if (tout){ c.globalCompositeOperation = "destination-out"; pose(TROU[+large], ...G); c.globalCompositeOperation = "lighter"; }
     pose(IM.med, ...G);
   }
-  c.globalCompositeOperation = "destination-over"; partie(true, queue); c.globalCompositeOperation = "source-over";
+  c.globalCompositeOperation = "destination-over"; partie(true, queue); if (s < 1) deplie(c, E, s, tx, ty, z, dx, dy, w, h); c.globalAlpha = 1; c.globalCompositeOperation = "source-over";
   if (brin && IM.brin){
-    const q = BR.q, vus = []; for (let n = 1; n <= NP; n++) if (Math.abs(ty + YG[n] * z - h / 2) < h / 2 + 70 * k * z) vus.push(n);
-    c.globalAlpha = brin; if (s > 2) pose(IM.croix, -3, 277.625, 50, 72);
-    for (const n of vus){                                                                   // ombres douces, sous les cordes puis sous les grains
-      c.globalAlpha = n < NP ? brin * haut : brin; if (n < NP) pose(OMBRE.corde, X12 - 13.5 * k, YG[n] + 8 * k, 24 * k, YG[n + 1] - YG[n] - 10 * k);
-      pose(OMBRE.grain, X12 - 25.5 * k, YG[n] - 28 * k, 48 * k, 62 * k);
-    }
-    for (const n of vus) if (c.globalAlpha = brin * haut, n < NP) pose(IM.brin, X12 - 10 * k, YG[n] + 14.6 * k, 20 * k, 57 * k, ((n - 1) % 4) * 20 * q, 96 * q, 20 * q, 57 * q);
-    for (const n of vus) c.globalAlpha = n < NP ? brin * haut : brin, pose(IM.brin, X12 - 18 * k, YG[n] - 24 * k, 36 * k, 48 * k, ((n - 1) % 6) * 36 * q, (n > 6 ? 48 : 0) * q, 36 * q, 48 * q);
+    c.globalAlpha = brin; if (s > 2) pose(IM.croix, -3, 277.625, 50, 72); enfile9(c, pose, IM.brin, tx, ty, z, glis, y => Math.abs(ty + y * z - h / 2) < h / 2 + 70 * k * z);
   }
   const la = lis(.36, .94, s) * (1 - lis(FIN - .92, FIN - .4, s));                          // place de la page écrite : 0 hors de l’écran, 1 posée
   if (!large && la){ c.globalAlpha = 1; c.globalCompositeOperation = "destination-out"; const y = sc.haut + (1 - la) * (h - sc.haut + 24) + 6, g = c.createLinearGradient(0, y, 0, y + 40); g.addColorStop(0, "#0000"); g.addColorStop(1, "#000"); c.fillStyle = g; c.fillRect(0, y, w, h); }      // le fil passe sous le parchemin
@@ -1447,6 +1454,16 @@ function peint(){
   const a = 1 - lis(.04, .34, s), b = lis(FIN - .3, FIN, s), A = $("#debut"), B = $("#final");
   A.style.opacity = a; A.style.transform = `translate(-50%,-50%) translateY(${(a - 1) * 40}px)`; B.style.opacity = b; B.style.transform = `translate(-50%,-50%) translateY(${(1 - b) * 24}px)`; $("#commence").style.pointerEvents = b > .6 ? "auto" : "none";
 }
+/* le bout du chapelet, tranche par tranche, le long d'un fil qui se redresse en commençant par le haut */
+function deplie(c, E, s, tx, ty, z, dx, dy, w, h){
+  const B = IM.queue, X = IM.bout; if (!B || !X) return; c.globalAlpha = 1; const m = PENTE.length * 2, l = PAS9 / 2, N = B.n || [B]; let k = 0; while (k < N.length - 1 && 26 * z * E <= N[k + 1].width * 1.02) k++; const i = N[k], u = i.width / 26, plus = Math.min(.34, .5 + .8 / (z * E)); let x = 194.75 + dx, y = 529.5 + dy, a = 0;
+  for (let j = 0; j < m; j++){
+    const t = j / m, p = (j - .5) / 2, n = Math.max(0, Math.min(PENTE.length - 2, Math.floor(p))), a0 = mel(PENTE[n], PENTE[n + 1], Math.max(0, Math.min(1, p - n))) / 100; a = a0 + (Math.PI / 2 - a0) * lis(.01 + .09 * t, .40 + .12 * t, s); const cx = tx + x * z, cy = ty + y * z;
+    if (cx > -14 * z && cx < w + 14 * z && cy > -14 * z && cy < h + 14 * z){ const C = Math.sin(a) * E, S = -Math.cos(a) * E; c.setTransform(C, S, -S, C, cx * E, cy * E); c.drawImage(i, 0, j * l * u, i.width, (l + plus) * u, -13 * z, 0, 26 * z, (l + plus) * z); }
+    x += Math.cos(a) * l; y += Math.sin(a) * l;
+  }
+  const cx = tx + x * z, cy = ty + y * z; c.setTransform(E, 0, 0, E, 0, 0); if (cy < h + 9 && cx > -40 * z) tire(c, X, E, 0, 0, X.width, X.height, cx - 34 * z, cy - 1.5 * z, 68 * z, 102.5 * z);
+}
 /* sous le doigt, l'image suit ; dès qu'on lâche, elle finit d'elle-même sur l'époque suivante ou revient à la précédente */
 let hv = 0; const arretH = p => { let j = 0; while (j < FIN - 1 && p >= ARRETS[j + 1]) j++; const l = ARRETS[j + 1] - ARRETS[j]; return ARRETS[suivant((p - ARRETS[j]) / l, l * sc.pas) ? j + 1 : j]; };
 function suitH(t){
@@ -1456,12 +1473,6 @@ function suitH(t){
   [hs, hv] = amorti(hs, c, hv, tenu ? .13 : .42, Math.max(2.8, 1.2 * Math.abs(c - hs)), dt); peint(); hr = hs === c && (!libre || pose) ? 0 : requestAnimationFrame(suitH);
 }
 const reveilH = () => { if (page === "histoire" && sc && !hr){ ht = performance.now(); hr = requestAnimationFrame(suitH); } }; addEventListener("scroll", reveilH, {passive: true});
-let versH = 0, versT = 0;
-function pasH(d){                                        // flèches : un arrêt à la fois
-  if (!sc) return; const p = cibleH(), t = performance.now(); if (t - versT > 1100) versH = ARRETS.reduce((m, a, j) => Math.abs(a - p) < Math.abs(ARRETS[m] - p) ? j : m, 0); versT = t;
-  if (scrollY > ARRETS[FIN] * sc.pas + 4 || versH === FIN && d > 0) return glisseVers(d < 0 ? ARRETS[FIN] * sc.pas : HAUT($("#biblio")));
-  versH = Math.max(0, Math.min(FIN, versH + d)); scrollTo(0, ARRETS[versH] * sc.pas); reveilH();
-}
 $("#commence").onclick = () => { location.hash = "prier"; ouvre("prier"); };
 
 /* ---------- Bienfaits : dix grains, une bougie, puis le jour se lève ---------- */
@@ -1498,7 +1509,7 @@ function amorti(x, c, v, tau, vmax, dt){
 const doux = t => (t = Math.max(0, Math.min(1, t)), .35 * t + .65 * t * t * (3 - 2 * t));
 const vole = T => { const t = Math.max(0, Math.min(1, (T - .1) / .8)); return .5 - .5 * Math.cos(Math.PI * t); };      // le vol de la flamme : départ et arrivée en douceur
 const NUIT = "12 23 62", chargeB = f => pot("images/" + f + ".webp");
-let vb = null, bs = 0, bv = 0, br = 0, bt = 0, allume = 0, saut = null, tenu = 0, bougeB = 0, sensB = 1, dernY = 0, attente = 0, BOIS = null, versB = 0, versBt = 0, penche = 0, dernX = null;
+let vb = null, bs = 0, bv = 0, br = 0, bt = 0, allume = 0, saut = null, tenu = 0, bougeB = 0, sensB = 1, dernY = 0, attente = 0, BOIS = null, penche = 0, dernX = null;
 const prete = n => { const q = SCENES[n]; return (q.k ? ["chapelet-hd", "chapelet-ombre", "table", "brin", "croix-hd"] : [q.f, q.vol && q.vol[0], n === 6 && GROS, "flammes"]).filter(Boolean).map(chargeB).every(Boolean); };
 const reveil = () => { if (!br && vb){ bt = performance.now(); br = requestAnimationFrame(suitB); } };
 function monteBien(){
@@ -1538,13 +1549,10 @@ const degrade = (g, L) => { for (const [p, a] of L) g.addColorStop(p, `rgb(${NUI
 /* du chapelet entier (e = 0) à un seul grain (e = 1), comme dans Histoire */
 function oeil(n, e){ const A = rosaire(n), G = grainVu(), Z = G.r / (14.6 * BR.k), z = A.f * Math.pow(Z / A.f, e); return {z, k: z / A.f, tx: mel(A.x + X12 * A.f, G.x, e) - X12 * z, ty: mel(A.y + Y12 * A.f, G.y, e) - Y12 * z}; }
 function plongee(c, O, e, a){
-  const k = BR.k, q = BR.q, {z, tx, ty} = O, pose = (i, x, y, l, m, ...s) => { if (i) tire(c, i, vb.E, ...(s.length ? s : [0, 0, i.width, i.height]), tx + x * z, ty + y * z, l * z, m * z); }, tout = 1 - lis(.74, .94, e), brin = lis(.38, .64, e), haut = lis(.8, .98, e);
+  const k = BR.k, q = BR.q, {z, tx, ty} = O, pose = (i, x, y, l, m, ...s) => { if (i) tire(c, i, vb.E, ...(s.length ? s : [0, 0, i.width, i.height]), tx + x * z, ty + y * z, l * z, m * z); }, tout = 1 - lis(.62, .74, e), brin = lis(.38, .62, e);
   if (tout){ c.globalAlpha = tout * a; pose(chargeB("chapelet-ombre"), 6, 9, 390, 652); pose(chargeB("chapelet-hd"), 0, 0, 390, 652); }
   const B = brin && chargeB("brin"); if (B){
-    const T = [NP - 2, NP - 1, NP]; c.globalAlpha = brin * a; pose(chargeB("croix-hd"), -3, 277.625, 50, 72);
-    for (const n of T){ c.globalAlpha = (n < NP ? brin * haut : brin) * a; if (n < NP) pose(OMBRE.corde, X12 - 12 * k, YG[n] + 9 * k, 28 * k, YG[n + 1] - YG[n] - 8 * k); pose(OMBRE.grain, X12 - 22 * k, YG[n] - 25 * k, 53 * k, 66 * k); }
-    for (const n of T) if (c.globalAlpha = brin * haut * a, n < NP) pose(B, X12 - 10 * k, YG[n] + 14.6 * k, 20 * k, 57 * k, ((n - 1) % 4) * 20 * q, 96 * q, 20 * q, 57 * q);
-    for (const n of T) c.globalAlpha = (n < NP ? brin * haut : brin) * a, pose(B, X12 - 18 * k, YG[n] - 24 * k, 36 * k, 48 * k, ((n - 1) % 6) * 36 * q, (n > 6 ? 48 : 0) * q, 36 * q, 48 * q);
+    c.globalAlpha = brin * a; pose(chargeB("croix-hd"), -3, 277.625, 50, 72); enfile9(c, pose, B, tx, ty, z, 1 - lis(.70, .97, e), y => y > YG[NP] - 110 && ty + (y + 26) * z > 0, 1);
   }
   c.globalAlpha = 1;
 }
@@ -1639,7 +1647,7 @@ function peintB(neuf, vite){
   if (L < 1){ const y = ici.y - ici.t * .45, r0 = Math.max(110, ici.t * 2.3), R = r0 * Math.pow(3.8 * Math.hypot(w, h) / r0, Math.pow(L, 1.2)); c.fillStyle = degrade(c.createRadialGradient(ici.x, y, 0, ici.x, y, R), [[0, 0], [.26, 0], [.5, .30], [.74, .76], [1, 1]]); c.fillRect(0, 0, w, h); }
   /* textes, grains et petits effets */
   const sens = Math.sign(B - A);
-  MOTS.forEach((x, i) => { const o = i === A ? 1 - lis(.03, .3, T) : i === B ? lis(.68, .97, T) : 0; x.style.opacity = o; x.style.transform = `translateY(${o ? (i === A ? -T : 1 - T) * sens * 64 : 0}px)`; x.style.pointerEvents = o > .6 ? "auto" : "none"; x.classList.toggle("la", i === p && d < .2); });
+  MOTS.forEach((x, i) => { const o = i === A ? 1 - lis(.03, .3, T) : i === B ? lis(.58, .9, T) : 0; x.style.opacity = o; x.style.transform = `translateY(${o ? (i === A ? -T : 1 - T) * sens * 64 : 0}px)`; x.style.pointerEvents = o > .6 ? "auto" : "none"; x.classList.toggle("la", i === p && d < .2); });
   const V = $("#veille"), calmeB = (1 - lis(.02, .14, bout)) * lis(.75, 1, L); if (neuf || V.dataset.n !== "" + p){ const l = flammeDe(p), z = q.cu && cadre(p); V.dataset.n = p; V.style.setProperty("--fx", (z ? z.x + q.cu * z.W * z.s : l.x) + "px"); V.style.setProperty("--fy", (z ? z.y + q.cv * z.H * z.s : l.y - l.t * .45) + "px"); $("#credit").textContent = q.c || ""; }
   $("#credit").style.opacity = calmeB; $("#vacille").style.opacity = calmeB;
   const S = $("#souffle"), s4 = p === 4 ? calmeB : 0; S.classList.toggle("on", !!s4); S.style.opacity = s4;
@@ -1647,7 +1655,7 @@ function peintB(neuf, vite){
 }
 function poseL(pos){                                     // le rond et la lumière suivent la corde de dizaine.webp
   const x = 113.5 + 197 * pos + 40 * Math.min(0, pos), u = x / 1000 - 1;
-  $("#fildix ellipse").setAttribute("transform", `translate(${x} ${112 + 200 * (1 - u * u)}) rotate(${Math.atan(-.4 * u) * 180 / Math.PI})`);
+  $("#fildix svg g").setAttribute("transform", `translate(${x} ${112 + 200 * (1 - u * u)}) rotate(${Math.atan(-.4 * u) * 180 / Math.PI})`);
   $("#fildix .lumiere").style.clipPath = `inset(0 ${Math.max(0, Math.min(100, 100 - (x + 82) / 20))}% 0 0)`;
 }
 /* Une image après l'autre. Tout près, la lumière suit le doigt ; plus loin, elle y zA d'un seul vol, toujours à la même allure */
@@ -1670,52 +1678,74 @@ function suitB(t){
     [bs, bv] = amorti(bs, v, bv, .5, .56, dt);
   }
   if (allume < 1 && chargeB("veillee-0")){ allume = Math.min(1, allume + dt / 1.9); if (allume > .75 && !AMBRE) ambre(); else if (allume > .5) bois($("#lueur").getContext("2d")); }
-  suitAube(dt, pose, y); const vole = saut || PB.etat(bs) % 1; if (!vole) dernX = null;
-  br = !pose || saut || bs !== c || allume < 1 || as !== ac ? requestAnimationFrame(suitB) : 0; if (y < PB.fin * vb.pas + vb.h) peintB(false, vole);
+  const vole = saut || PB.etat(bs) % 1; if (!vole) dernX = null;
+  br = !pose || saut || bs !== c || allume < 1 ? requestAnimationFrame(suitB) : 0; if (y < PB.fin * vb.pas + vb.h) peintB(false, vole);
 }
 const vaB = n => { scrollTo({top: n ? (PB.D[n] + .1) * vb.pas + 1 : 0, behavior: scrollY > PB.fin * vb.pas + 4 ? "smooth" : "auto"}); reveil(); };      // sur la route, l'écran est fixe : on change de place d'un coup, et la lumière fait le trajet
-function pasB(d){
-  if (!vb) return false; const y = scrollY, t = performance.now(), p = HAUT($("#portes"));
-  if (y > PB.fin * vb.pas + 40){                                                            // les voix, puis les portes ; au-delà, la page défile normalement
-    const n = Math.round(PA.etat(ac)) + d; if (y >= Math.min(p, FINP()) - 4){ if (d < 0 && y < p + 4) return glisseVers(zA.haut + (PA.D[PA.N] + .1) * zA.pas), true; return false; }
-    if (y >= zA.haut - 4 && n >= 0 && n <= PA.N) vaA(n); else glisseVers(d < 0 ? PB.fin * vb.pas : p); return true;
-  }
-  if (t - versBt > 1100) versB = Math.round(PB.etat(Math.min(PB.fin, y / vb.pas))); versBt = t; versB += d; if (versB > NB){ versB = NB; glisseVers(zA.haut + 2); return true; } versB = Math.max(0, versB); vaB(versB); return true;
-}
-/* ---------- Qui recommande le chapelet ? : la bougie devient le soleil, une voix après l'autre ---------- */
-const VOIX = [...document.querySelectorAll(".temoin")], PA = piste([.34, .34, .34, .3], [.8, .8, .8]), JOUR = [0, .36, .7, 1, 1];
-let zA = null, as = 0, av = 0, ac = 0;
+/* ---------- Qui recommande le chapelet ? : quatre feuillets pendent dans la nuit. On en prend un en main : il se penche vers nous et s'éclaire. Quand les quatre sont lus, le jour se lève ---------- */
+const VOIX = [...document.querySelectorAll(".temoin")], FE = VOIX.map((v, i) => ({v, m: v.querySelector(".main9"), o: v.querySelector(".ombre9"), n: v.querySelector("s"), u: v.querySelector(".main9>u"), r: [-1.4, 1.1, -.9, 1.3][i], p: 0, vp: 0, b: .36, a: 0, va: 0, x: 0, y: 0, tx: 0, ty: 0, cx: 0, cy: 0})), LUS = new Set(), MAIN = {x: 0, y: 0, la: 0, gx: 0, gy: 0, sx: -1, sy: -1};
+let zA = null, pris = -1, jourA = 0, ondeA = 0, luA = 0, rafA = 0, tA = 0, venu = 0;
 VOIX.forEach(v => { const q = v.querySelector("q"); q.innerHTML = q.textContent.split(" ").map((m, k) => `<i style="--k:${k}">${m}</i>`).join(" "); });
-function monteAube(){                                       // quatre feuillets côte à côte ; sur un téléphone, la corde glisse et les amène un par un
-  const C = $("#ciel"), w = C.clientWidth, h = C.clientHeight, R = $("#rang"), T = $("#ciel h2"), Q = $("#aube"), F = $("#fil8"), D = Math.min(devicePixelRatio || 1, 2.5), duo = w >= 760 && w / h > 1.02, haut = T.offsetTop + T.offsetHeight, A = [-1.5, 1.1, -.9, 1.4];
-  const g = duo ? w * .034 : 0, e = duo ? w * .026 : w * .07, l = duo ? (w - 2 * g - 3 * e) / 4 : Math.min(w * .78, 380), c0 = haut + (duo ? h * .055 : h * .06), an = Math.max(20, Math.min(36, w * .0175)), y = x => c0 + (duo ? h * .065 * 4 * (x / w) * (1 - x / w) + h * .05 * (x / w) : 5 * Math.sin(x / 90));
-  const L = duo ? w : l * 4 + e * 3 + (w - l), x = i => duo ? g + i * (l + e) : (w - l) / 2 + i * (l + e), bas = Math.max(...[0, 1, 2, 3].map(i => y(x(i) + l / 2))), hf = Math.min(l * 1.2, h - bas - an - (duo ? h * .055 : 40));
-  VOIX.forEach((v, i) => { for (const [k, q] of [["--x", x(i) + "px"], ["--y", y(x(i) + l / 2) + an * .5 + "px"], ["--l", l + "px"], ["--hf", hf + "px"], ["--a", A[i] + "deg"], ["--an", an + "px"], ["--f8", Math.min(l * .108, hf * .098) + "px"]]) v.style.setProperty(k, q); });
-  R.style.width = L + "px"; zA = {w, h, pas: h * .62, glisse: duo ? 0 : l + e}; Q.style.height = h + PA.fin * zA.pas + "px"; zA.haut = Q.offsetTop; zA.bas = zA.haut + Q.offsetHeight; zA.jour = getComputedStyle(document.documentElement).getPropertyValue("--jour").trim().split(/\s+/).map(Number);
-  let k = 1; for (const v of VOIX) v.style.setProperty("--serre", 1); while (k > .55 && VOIX.some(v => { const p = v.lastElementChild.previousElementSibling; return p.scrollHeight > p.clientHeight + 1 || p.scrollWidth > p.clientWidth + 1; })){ k -= .03; for (const v of VOIX) v.style.setProperty("--serre", k); }
-  const P = []; for (let q = -20; q < L + 30; q += 6) P.push([q, y(q)]); F.style.width = L + "px"; F.style.height = haut + h * .3 + "px"; F.width = Math.ceil(L * D); F.height = Math.ceil((haut + h * .3) * D); const c = F.getContext("2d"), B = imageC("brin"); if (!B) return;
-  const b = BR.q, z = duo ? Math.max(.075, Math.min(.15, w / 17500)) : .068, pas = 34 * b * z; let reste = 0, n = 0; c.setTransform(D, 0, 0, D, 0, 0); c.clearRect(0, 0, L, F.height); c.lineCap = c.lineJoin = "round"; for (const [t, a] of [[9, .16], [6, .22]]){ c.beginPath(); P.forEach(([q, r], i) => c[i ? "lineTo" : "moveTo"](q + 2, r + 4)); c.lineWidth = t * z / .1; c.strokeStyle = `rgb(6 14 46/${a})`; c.stroke(); }
-  for (let i = 1; i < P.length; i++){ const [ax, ay] = P[i - 1], [bx, by] = P[i]; reste += Math.hypot(bx - ax, by - ay); if (reste < pas) continue; reste -= pas; const a = sens(Math.atan2(by - ay, bx - ax)); c.save(); c.translate(bx, by); c.rotate(a); tire(c, B, D, (n++ % 4) * 20 * b, 96 * b, 20 * b, 57 * b, -10 * b * z, -28.5 * b * z, 20 * b * z, 57 * b * z); c.restore(); }
+function monteAube(){                                       // une corde et quatre feuillets ; sur un téléphone, deux cordes et deux fois deux feuillets
+  const C = $("#ciel"), w = C.clientWidth, h = C.clientHeight, T = $("#tete9"), Q = $("#aube"), F = $("#fil8"), D = Math.min(devicePixelRatio || 1, 2.5), duo = w >= 760 && w / h > 1.02, n = duo ? 4 : 2, R = 4 / n, haut = T.offsetTop + T.offsetHeight;
+  const bord = duo ? w * .045 : w * .045, e = duo ? w * .036 : w * .05, l = Math.min((w - 2 * bord - (n - 1) * e) / n, duo ? Math.max(330, Math.min(450, h * .36)) : Math.max(250, Math.min(370, h * .31))), g = (w - n * l - (n - 1) * e) / 2, H = (h - haut - (duo ? h * .03 : 14)) / R, u = Math.min(l * .0315, H * .0245, duo ? Math.max(10, l * .0285) : 10), creux = duo ? h * .035 : 7, hf = Math.min(l * 1.2, H - creux - 4.6 * u - (duo ? h * .03 : 6), duo ? 1e4 : (H - creux - 4.2 * u) / (w < 600 ? 1.12 : 1.15));
+  const fil = k => x => haut + k * H + 1.9 * u + (duo ? 0 : k * 2) + creux * 4 * (x / w) * (1 - x / w), y9 = i => fil(Math.floor(i / n));
+  FE.forEach((f, i) => { const x = g + (i % n) * (l + e), y = y9(i)(x + l / 2); f.cx = x + l / 2; f.cy = y + 2.35 * u + hf / 2; for (const [k, q] of [["--x", x + "px"], ["--y", y + "px"], ["--l", l + "px"], ["--u", u + "px"], ["--hf", hf + "px"], ["--a", f.r + "deg"], ["--f8", Math.min(l * .1, hf * .086) + "px"]]) f.v.style.setProperty(k, q); });
+  $("#aide9").style.setProperty("--ba", Math.max(9, (h - Math.max(...FE.map(f => f.cy + hf / 2))) * .42 - 8) + "px"); zA = {w, h, l, u, gros: duo ? .05 : w < 600 ? .15 : .07, pas: h, haut: Q.offsetTop, bas: Q.offsetTop + h, jour: getComputedStyle(document.documentElement).getPropertyValue("--jour").trim().split(/\s+/).map(Number)}; MAIN.gx = w / 2; MAIN.gy = h * .56;
+  let k = 1; for (const v of VOIX) v.style.setProperty("--serre", 1); while (k > .5 && VOIX.some(v => { const p = v.querySelector(".page8"); return p.scrollHeight > p.clientHeight + 1 || p.scrollWidth > p.clientWidth + 1; })){ k -= .03; for (const v of VOIX) v.style.setProperty("--serre", k); }
+  const B = imageC("brin"), c = F.getContext("2d"), b = BR.q, z = .00818 * u, pas = 34 * b * z; F.style.width = w + "px"; F.style.height = h + "px"; F.width = Math.ceil(w * D); F.height = Math.ceil(h * D); if (!B) return; c.setTransform(D, 0, 0, D, 0, 0); c.clearRect(0, 0, w, h); c.lineCap = c.lineJoin = "round"; let m = 0, fl = "", nf = 0;
+  for (let r = 0; r < R; r++){
+    const y = fil(r), P = []; for (let q = -24; q < w + 30; q += 4) P.push([q, y(q)]); let reste = 0;
+    for (const [t, a] of [[9, .18], [6, .24]]){ c.beginPath(); P.forEach(([q, s], i) => c[i ? "lineTo" : "moveTo"](q + 2, s + 5)); c.lineWidth = t * z / .085; c.strokeStyle = `rgb(4 10 34/${a})`; c.stroke(); }
+    for (let i = 1; i < P.length; i++){ const [ax, ay] = P[i - 1], [bx, by] = P[i]; reste += Math.hypot(bx - ax, by - ay); if (reste < pas) continue; reste -= pas; c.save(); c.translate(bx, by); c.rotate(sens(Math.atan2(by - ay, bx - ax))); tire(c, B, D, (m++ % 4) * 20 * b, 96 * b, 20 * b, 57 * b, -10 * b * z, -28.5 * b * z, 20 * b * z, 57 * b * z); c.restore(); }
+    /* la guirlande qui fleurira avec le jour : des fleurs des quatre séries, entre les attaches */
+    const t = duo ? Math.max(24, Math.min(38, w * .022)) : 23; for (let i = 0; i <= n; i++){ const x0 = i ? FE[r * n + i - 1].cx + 2.6 * u : 0, x1 = i < n ? FE[r * n + i].cx - 2.6 * u : w, q = Math.max(1, Math.round((x1 - x0) / (t * 1.55))); for (let j = 0; j < q; j++){ const x = x0 + (x1 - x0) * (j + .5) / q, s = "jldg"[(nf * 3 + r) % 4]; fl += `<i style="left:${x.toFixed(1)}px;top:${(y(x) + (nf % 2 ? 1 : -1) * t * .16).toFixed(1)}px;--t:${(t * (.86 + .3 * ((nf * 7) % 5) / 4)).toFixed(1)}px;--a:${(nf * 47) % 70 - 35}deg;--r:${(x / w * 1.1 + r * .25).toFixed(2)}s;background-image:url(images/fleurettes-${s}.webp);background-position:${((nf * 5 + r) % 8) / 7 * 100}% 0"></i>`; nf++; } }
+  }
+  $("#fleurs9").innerHTML = fl;
 }
-function suitAube(dt, pose, y){
-  if (!zA || y < zA.haut - zA.h || y > zA.bas){ ac = as; return; }
-  ac = Math.max(0, Math.min(PA.fin, (y - zA.haut) / zA.pas)); if (ac > 0 && ac < PA.fin){ const r = PA.aimant(ac, sensB); if (pose && r !== ac) scrollTo(0, zA.haut + r * zA.pas); if (!tenu) ac = r; }
-  [as, av] = amorti(as, ac, av, .45, Math.max(.75, Math.abs(ac - as) * .8), dt); peintAube();
+const reveilA = () => { if (!rafA && zA && page === "bienfaits"){ tA = performance.now(); rafA = requestAnimationFrame(animeA); } };
+function prends(i){
+  if (pris === i) return; if (pris >= 0) lache9(); pris = i; const f = FE[i]; f.va += i % 2 ? 16 : -16; VOIX[i].setAttribute("aria-pressed", true); if (!LUS.has(i)){ LUS.add(i); luA = performance.now(); VOIX[i].classList.add("lu"); $("#ciel").classList.add("lus9"); } reveilA();
 }
+function lache9(){ if (pris < 0) return; const f = FE[pris]; f.va += pris % 2 ? -22 : 22; f.tx = f.ty = 0; VOIX[pris].setAttribute("aria-pressed", false); pris = -1; reveilA(); }
 function peintAube(){
-  if (!zA) return; const {w, h, jour} = zA, s = PA.etat(as), n = Math.min(PA.N - 1, Math.floor(s)), T = s - n, j = mel(JOUR[n], JOUR[n + 1], doux(T)), N = [12, 23, 62], C = $("#ciel"), R = $("#rang"), S = $("#soleil");
-  C.style.backgroundColor = `rgb(${N.map((x, i) => Math.round(mel(x, jour[i], j))).join(" ")})`; S.style.transform = `translate(${(w * mel(.1, .9, Math.min(1, s / 3))).toFixed(1)}px,${(h * mel(.98, .34, Math.min(1, s / 3))).toFixed(1)}px)`; S.style.opacity = (.62 - .34 * j).toFixed(3);      // le soleil monte derrière les feuillets, de gauche à droite
-  R.style.transform = zA.glisse ? `translateX(${(-s * zA.glisse).toFixed(1)}px)` : ""; VOIX.forEach((x, i) => x.classList.toggle("la", s > i - .42));
+  if (!zA) return; const {w, h, jour} = zA, N = [12, 23, 62], C = $("#ciel"), S = $("#soleil").style; C.style.backgroundColor = `rgb(${N.map((x, i) => Math.round(mel(x, jour[i], jourA))).join(" ")})`; C.classList.toggle("jour9", jourA > .5 && LUS.size === 4);
+  S.transform = `translate(${MAIN.gx.toFixed(1)}px,${MAIN.gy.toFixed(1)}px)`; S.opacity = (.74 * (1 - .8 * jourA)).toFixed(3); $("#fil8").style.filter = jourA > .99 ? "none" : `brightness(${mel(.5, 1, jourA).toFixed(3)})`;
+  FE.forEach((f, i) => {
+    const p = Math.max(0, f.p), q = f.m.style; q.transform = `rotate(${(f.r * (1 - .85 * p) + f.a).toFixed(3)}deg) rotateX(${(p * (13 + 6 * f.y)).toFixed(2)}deg) rotateY(${(p * 11 * f.x).toFixed(2)}deg) scale(${(1 + zA.gros * p).toFixed(4)})`; q.filter = f.b > .995 && f.b < 1.005 ? "none" : `brightness(${f.b.toFixed(3)}) saturate(${(.62 + .38 * Math.min(1, f.b)).toFixed(3)})`;
+    f.o.style.transform = `translate(${(p * 10 - p * f.x * 14).toFixed(1)}px,${(p * 26).toFixed(1)}px) scale(${(1 + .05 * p).toFixed(3)})`; f.o.style.opacity = (.62 - .2 * p).toFixed(3); f.n.style.opacity = Math.max(0, 1.5 * (1 - f.b)).toFixed(3); f.u.style.opacity = p.toFixed(3); f.u.style.setProperty("--mx", (50 + 40 * f.x).toFixed(1) + "%"); f.u.style.setProperty("--my", (46 + 40 * f.y).toFixed(1) + "%"); f.v.style.zIndex = pris === i ? 3 : p > .03 ? 2 : 1;
+  });
 }
-const vaA = n => { scrollTo({top: zA.haut + (PA.D[n] + .1) * zA.pas, behavior: scrollY < zA.haut - 4 || scrollY > zA.bas - zA.h + 4 ? "smooth" : "auto"}); reveil(); };
-VOIX.forEach((v, i) => v.onclick = () => { if (zA) vaA(i); });
+function animeA(t){
+  rafA = 0; if (!zA || page !== "bienfaits") return; const dt = Math.min(48, Math.max(1, t - tA)) / 1000, y = scrollY, {haut, h, w, l} = zA; tA = t; if (y < haut - h || y > haut + h){ lache9(); venu = 0; return; }
+  let vit = 0; const vers = (o, k, c, tau, eps = .002) => { const d = c - o[k]; if (Math.abs(d) < eps) o[k] = c; else { o[k] += d * (1 - Math.exp(-dt / tau)); vit = 1; } };
+  if (!venu && Math.abs(y - haut) < 3){ venu = t; if (!LUS.size) ondeA = .001; } if (ondeA && ondeA < 1){ ondeA = Math.min(1, ondeA + dt / 2.7); vit = 1; }      // à l'arrivée, une lueur passe devant les quatre feuillets
+  const sort = lis(.06, .7, (y - haut) / h), tous = LUS.size === 4 && t - luA > 1500, j = {j: jourA}; if (LUS.size === 4 && !tous) vit = 1; vers(j, "j", Math.max(sort, tous ? 1 : LUS.size * .07), sort > jourA ? .1 : .8, .001); jourA = j.j;
+  const c = pris >= 0 ? FE[pris] : null; vers(MAIN, "gx", MAIN.la ? MAIN.x : c ? c.cx : ondeA && ondeA < 1 ? w * mel(-.1, 1.1, ondeA) : w / 2, .2, .3); vers(MAIN, "gy", MAIN.la ? MAIN.y : c ? c.cy : h * .56, .2, .3);
+  FE.forEach((f, i) => {
+    const m = pris === i ? 1 : 0; for (let k = 0; k < 4; k++){ f.vp += ((m - f.p) * 58 - 12.5 * f.vp) * dt / 4; f.p += f.vp * dt / 4; f.va += (-f.a * 30 - f.va * 1.7) * dt / 4; f.a += f.va * dt / 4; }
+    if (Math.abs(m - f.p) < .001 && Math.abs(f.vp) < .01){ f.p = m; f.vp = 0; } else vit = 1; if (Math.abs(f.a) < .015 && Math.abs(f.va) < .05) f.a = f.va = 0; else vit = 1;
+    vers(f, "x", f.tx, .1); vers(f, "y", f.ty, .1); const d = MAIN.la ? Math.hypot(MAIN.x - f.cx, MAIN.y - f.cy) / l : 9, pres = .2 * Math.exp(-d * d * 1.3), o = ondeA && ondeA < 1 ? .46 * Math.exp(-((((ondeA * 1.3 - .15) * w - f.cx) / (w * .13)) ** 2)) : 0;
+    vers(f, "b", m ? 1.03 : Math.min(1, mel(LUS.has(i) ? .64 : .36, 1, jourA) + (1 - jourA) * (pres + o)), m ? .3 : o ? .06 : .42);
+  });
+  peintAube(); if (vit) { rafA = requestAnimationFrame(animeA); }
+}
+const touche9 = e => e.pointerType === "touch";
+$("#ciel").addEventListener("pointermove", e => {                // la main : elle porte la lueur, et prend le feuillet qu'elle touche
+  if (!zA || touche9(e) || e.clientX === MAIN.sx && e.clientY === MAIN.sy) return; const neuf = MAIN.sx < 0; MAIN.sx = e.clientX; MAIN.sy = e.clientY; if (neuf || !venu || performance.now() - venu < 350) return;
+  const o = $("#ciel").getBoundingClientRect(); MAIN.x = e.clientX - o.left; MAIN.y = e.clientY - o.top; MAIN.la = 1; const v = e.target.closest(".temoin"), i = VOIX.indexOf(v); if (i < 0) lache9(); else { prends(i); const r = v.getBoundingClientRect(), f = FE[i]; f.tx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - .5) * 2)); f.ty = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - .5) * 2)); } reveilA();
+}, {passive: true});
+$("#ciel").addEventListener("pointerleave", e => { if (!touche9(e)){ MAIN.la = 0; MAIN.sx = -1; lache9(); reveilA(); } });
+let doigt9 = 0; $("#ciel").addEventListener("pointerdown", e => { doigt9 = touche9(e); });
+$("#ciel").addEventListener("click", e => { if (!zA) return; const i = VOIX.indexOf(e.target.closest(".temoin")); if (i < 0) lache9(); else if (pris !== i) prends(i); else if (doigt9 || !e.detail) lache9(); });
+let clavier9 = -1; VOIX.forEach((v, i) => { v.addEventListener("focus", () => { if (v.matches(":focus-visible")){ clavier9 = i; prends(i); } }); v.addEventListener("blur", () => { if (clavier9 === i){ clavier9 = -1; if (pris === i) lache9(); } }); });
 /* la page passe au bleu du jour quand les portes arrivent */
 function cielOuJour(){
   const y = scrollY, bien = page === "bienfaits", p = bien ? $("#portes").offsetTop - 60 : 0, jour = bien && y > p; document.documentElement.classList.toggle("jour", jour);
   document.documentElement.classList.toggle("nuit6", page === "histoire" && $("#biblio").getBoundingClientRect().top < innerHeight * .72);
   $("header").classList.toggle("defile", bien && (jour || (vb ? y > PB.fin * vb.pas + vb.h * .5 && y < zA.haut - 2 : y > 90)));
 }
-addEventListener("scroll", () => { const y = scrollY; if (y !== dernY) sensB = y > dernY ? 1 : -1; dernY = y; bougeB = performance.now(); cielOuJour(); if (page === "bienfaits") reveil(); }, {passive: true});
+addEventListener("scroll", () => { const y = scrollY; if (y !== dernY) sensB = y > dernY ? 1 : -1; dernY = y; bougeB = performance.now(); cielOuJour(); if (page === "bienfaits"){ reveil(); reveilA(); } }, {passive: true});
 for (const e of ["touchstart", "touchend", "touchcancel"]) addEventListener(e, x => { tenu = x.touches.length; bougeB = performance.now(); if (page === "bienfaits" && !tenu) reveil(); }, {passive: true});
 /* ---------- Sept portes ---------- */
 const VEUT = new IntersectionObserver(E => E.forEach(e => { if (e.isIntersecting) e.target.classList.add("ouverte"); }), {threshold: .3}); document.querySelectorAll("#arcade li").forEach(l => VEUT.observe(l));
@@ -1774,8 +1804,8 @@ const DECOR = document.createElement("canvas"), VUE = document.createElement("ca
 const nbJours = d => new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate(), jourMois = n => new Date(mois.getFullYear(), mois.getMonth(), n + 1);
 function monteCal(){
   const R = $("#roue"), C = $("#cal"), w = document.documentElement.clientWidth, h = innerHeight, duo = w >= 640 && w / h > 1.12, serre = duo && w < 1240; C.classList.toggle("duo", duo); C.classList.toggle("ample", w >= 1240); C.classList.toggle("serre", serre); C.classList.toggle("bas9", duo && h < 500);
-  const H = duo ? Math.max(290, Math.min(h - (serre ? 72 : 60), w * (serre ? .6 : .52))) : Math.max(330, Math.min(540, h - 64 - 192)), cote = duo && !serre ? 48 : 45, haut = duo ? 28 + H * .034 : 37, bas = duo ? 18 + H * .044 : 34;
-  const fy = (H - haut - bas) / 492, fx = duo ? fy * .97 : Math.min((Math.min(w, 520) - 2 * cote) / 356, fy * 1.12), W = 356 * fx + 2 * cote, D = Math.min(devicePixelRatio || 1, 3);
+  const H = duo ? Math.max(290, Math.min(h * .76, h - (serre ? 72 : 60), w * (serre ? .5 : .4), 900)) : Math.max(300, Math.min(470, h - 64 - 296)), cote = duo && !serre ? 48 : 45, haut = duo ? 28 + H * .034 : 37, bas = duo ? 18 + H * .044 : 34;
+  const fy = (H - haut - bas) / 492, fx = duo ? fy * .97 : Math.min((Math.min(w, 520) - 2 * cote) / 356, fy), W = 356 * fx + 2 * cote, D = Math.min(devicePixelRatio || 1, 3);
   R.style.width = W + "px"; R.style.height = H + "px";
   const P = TOUR.map(([x, y]) => [W / 2 + (x - 195) * fx, haut + (y - 17) * fy]), T = [0]; P.forEach((p, n) => n && T.push(T[n - 1] + Math.hypot(p[0] - P[n - 1][0], p[1] - P[n - 1][1])));
   const c = $("#perles"); c.width = Math.ceil(W * D); c.height = Math.ceil(H * D);
@@ -1829,13 +1859,13 @@ function decor(){
 }
 function peintC(){
   decor();
-  const {W, H, f, bas, marge, L} = ro, C = $("#perles"), c = C.getContext("2d"), nb = nbJours(mois), B = imageC("brin"), X = imageC("pieces"), t = fondu * fondu * (3 - 2 * fondu), E = $("#anneau ellipse");
+  const {W, H, f, bas, marge, L} = ro, C = $("#perles"), c = C.getContext("2d"), nb = nbJours(mois), B = imageC("brin"), X = imageC("pieces"), t = fondu * fondu * (3 - 2 * fondu), E = $("#anneau image");
   c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, C.width, C.height);
   if (t < 1){ c.globalAlpha = 1 - t; c.drawImage(VUE, 0, 0); c.globalCompositeOperation = "lighter"; } c.globalAlpha = t; c.drawImage(DECOR, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = "source-over";
   VUE.pret = 1; if (!B || !X){ E.style.opacity = 0; return; }
   c.scale(C.width / W, C.height / H); c.imageSmoothingQuality = "low"; morceaux(c, B, X, nb, 1); poseC(c, X, 320, 0, 320, 440, bas[0], bas[1] + 2 * f, 0, 46 * f / 367);
   const p = (L - 2 * marge) / nb, u = marge + (posC + .5) * p, a = surTour(u - p * .4), b = surTour(u + p * .4), [x, y] = surTour(u); E.style.opacity = posC > -.6 ? 1 : 0;
-  E.setAttribute("rx", p * .56); E.setAttribute("ry", p * .47); E.setAttribute("transform", `translate(${x} ${y}) rotate(${Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI})`);
+  const a9 = p * .0415; for (const [k, v] of [["x", -17.6 * a9], ["y", -18.5 * a9], ["width", 35.2 * a9], ["height", 37 * a9]]) E.setAttribute(k, v); E.setAttribute("transform", `translate(${x} ${y}) rotate(${Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI})`);
 }
 function animeC(){ if (!rafC){ avC = performance.now(); rafC = requestAnimationFrame(pasC); } }
 function pasC(t){
@@ -1862,13 +1892,13 @@ function calendrier(){
   if (moisVu !== y * 12 + m){ moisVu = y * 12 + m; posC = -1; }
   const T = $("#mois h2"); T.textContent = Maj(MOIS[m]) + (y === now.getFullYear() ? "" : " " + y); $("#mois").className = q.set; T.style.fontSize = ""; T.style.fontSize = Math.min(1, (T.clientWidth - 6) / T.scrollWidth) + "em";
   const J = $("#jours"), ici = J.contains(document.activeElement), cle = [y, m, ro.W, ro.H, ro.duo] + "";
-  if (J.dataset.cle !== cle){ J.dataset.cle = cle; J.innerHTML = Array.from({length: nb}, (_, n) => {
-    const d = jourMois(n), j = duJour(d), o = grainJour(n), nx = Math.sin(o.a), ny = -Math.cos(o.a), e = o.p * .37 + (ro.duo ? 17 : 14);      // le numéro se pose à l'extérieur de la boucle
-    return `<button data-j="${n + 1}" class="${j.set}${j.fete ? " fete" : ""}" aria-label="${dateFr(d)}, mystères ${j.set}${j.fete ? ", " + j.fete : ""}" style="left:${o.x + nx * 8}px;top:${o.y + ny * 8}px;width:${Math.max(o.p, 30)}px;height:46px;transform:translate(-50%,-50%) rotate(${o.a}rad)"><span style="font-size:${ro.duo ? Math.max(17, Math.min(23, o.p * .41)) : 16.5}px;margin:${-(e - 8)}px 0 0;transform:translate(-50%,-50%) rotate(${-o.a}rad)">${n + 1}</span></button>`;
+  if (J.dataset.cle !== cle){ J.dataset.cle = cle; J.style.setProperty("--dv", (grainJour(9).p * .27).toFixed(1) + "px"); J.innerHTML = Array.from({length: nb}, (_, n) => {
+    const d = jourMois(n), j = duJour(d), o = grainJour(n), nx = Math.sin(o.a), ny = -Math.cos(o.a), e = o.p * (d.getDay() ? .37 : .47) + (ro.duo ? 17 : 14);      // le numéro se pose à l'extérieur de la boucle
+    return `<button data-j="${n + 1}" class="${j.set}${j.fete ? " fete" : ""}" aria-label="${dateFr(d)}, mystères ${j.set}${j.fete ? ", " + j.fete : ""}" style="left:${o.x + nx * 8}px;top:${o.y + ny * 8}px;width:${Math.max(o.p, 30)}px;height:46px;transform:translate(-50%,-50%) rotate(${o.a}rad)"><span style="font-size:${ro.duo ? Math.max(15, Math.min(22, o.p * .4)) : 14.5}px;margin:${-(e - 8)}px 0 0;transform:translate(-50%,-50%) rotate(${-o.a}rad)">${n + 1}</span></button>`;
   }).join(""); }
   [...J.children].forEach((b, n) => { const x = n + 1 === choisi.getDate(); b.setAttribute("aria-pressed", x); b.tabIndex = x ? 0 : -1; if (x && ici) b.focus({preventScroll: true}); });      // au clavier : une seule étape pour tout le mois, puis les flèches
   for (const k of [m, m + 1, m + 11]) imageC("mois-" + (k % 12 + 1));      // le mois affiché, et ses deux voisins d'avance
-  $("#cal").dataset.set = q.set; $("#anneau").setAttribute("class", q.set); $("#jour").className = $("#scenes").className = q.set;
+  $("#cal").dataset.set = q.set; $("#anneau image").setAttribute("href", `images/anneau-${MYST[q.set]}.webp`); $("#jour").className = $("#scenes").className = q.set;
   const auj = meme(choisi, now);
   $("#quand").innerHTML = Maj(dateFr(choisi)).split(" ").slice(0, 2).join(" ").replace("1er", "1<sup>er</sup>"); $("#mauj").hidden = auj;
   const H9 = $("#jour h2"); if (H9.dataset.s !== q.set){ H9.dataset.s = q.set; H9.setAttribute("aria-label", "Mystères " + q.set); H9.querySelector("i").textContent = q.set.slice(1); H9.querySelector("img").src = `images/lettre-${MYST[q.set]}.webp`; $("#mur9 span").innerHTML = `Les cinq mystères <em>${q.set}</em>`; $("#marge9").className = $("#mur9").className = q.set; }
@@ -1886,56 +1916,52 @@ function calendrier(){
 const FETE = {"Sainte Marie, Mère de Dieu": "L'année commence avec Marie, la mère de Jésus.", "Épiphanie": "Des mages venus d'Orient trouvent l'Enfant Jésus et lui offrent de l'or, de l'encens et de la myrrhe.", "Baptême du Seigneur": "Jésus, adulte, est baptisé par Jean dans le Jourdain.", "Présentation du Seigneur": "Quarante jours après Noël, Marie et Joseph présentent Jésus au Temple. On l'appelle aussi la Chandeleur.", "Notre-Dame de Lourdes": "Le 11 février 1858, à Lourdes, Bernadette raconte la première apparition de Marie.", "Annonciation": "L'ange Gabriel annonce à Marie qu'elle sera la mère de Jésus.", "Jeudi saint": "Jésus prend son dernier repas avec les Apôtres et leur lave les pieds.", "Vendredi saint": "Jésus meurt sur la croix.", "Pâques": "Jésus est ressuscité. C'est la plus grande fête de l'année.", "Ascension": "Quarante jours après Pâques, Jésus monte au ciel.", "Pentecôte": "Cinquante jours après Pâques, l'Esprit Saint descend sur les Apôtres.", "Saint-Sacrement": "On fête Jésus présent dans le pain et le vin de la messe.", "Notre-Dame de Fatima": "Le 13 mai 1917, au Portugal, trois enfants racontent la première apparition de Marie.", "Visitation": "Marie, enceinte, va voir sa cousine Élisabeth.", "Transfiguration": "Sur une montagne, le visage de Jésus brille comme le soleil.", "Assomption": "À la fin de sa vie, Marie est élevée au ciel.", "Vierge Marie Reine": "Une semaine après l'Assomption, on fête Marie, Reine du ciel.", "Nativité de Marie": "Marie naît, neuf mois jour pour jour après le 8 décembre, fête de sa conception.", "Croix glorieuse": "On fête la croix, parce que Jésus y a vaincu la mort.", "Notre-Dame du Rosaire": "C'est la fête de cette prière, née après la victoire de Lépante, en 1571.", "Toussaint": "On fête tous les saints, connus et inconnus.", "Immaculée Conception": "On fête Marie, gardée du péché dès le premier instant de sa vie.", "Noël": "Jésus naît à Bethléem.", "Sainte Famille": "On fête Jésus, Marie et Joseph, et toutes les familles."};
 /* l'image de chaque fête : la scène du mystère, ou une Vierge */
 const IMAGE_FETE = {"Sainte Marie, Mère de Dieu": ["porte-promesses", 18], "Épiphanie": ["fete-mages", 40], "Baptême du Seigneur": ["scene-l1", 72], "Notre-Dame de Lourdes": ["porte-marie", 20], "Présentation du Seigneur": ["scene-j4", 62], "Annonciation": ["scene-j1", 66], "Notre-Dame de Fatima": ["porte-promesses", 18], "Visitation": ["scene-j2", 30], "Jeudi saint": ["scene-l5", 60], "Vendredi saint": ["scene-d5", 12], "Pâques": ["scene-g1", 22], "Ascension": ["scene-g2", 4], "Pentecôte": ["scene-g3", 60], "Saint-Sacrement": ["scene-l5", 60], "Transfiguration": ["scene-l4", 4], "Assomption": ["scene-g4", 60], "Vierge Marie Reine": ["scene-g5", 52], "Nativité de Marie": ["porte-marie", 20], "Croix glorieuse": ["scene-d4", 38], "Notre-Dame du Rosaire": ["porte-peines", 14], "Toussaint": ["scene-g5", 52], "Immaculée Conception": ["porte-marie", 20], "Noël": ["scene-j3", 66], "Sainte Famille": ["scene-j5", 30]};
-/* la semaine : un boulier de vrais grains, quatre cordes, sept jours */
-const RANGS = ["joyeux", "lumineux", "douloureux", "glorieux"], LMM = [1, 2, 3, 4, 5, 6, 0];
-let sm = null, glisse = 0, glisseT = 0, rafS = 0, etatS = "";
+/* la semaine : sept fleurs enfilées sur une corde, une par jour */
+const LMM = [1, 2, 3, 4, 5, 6, 0], DIT9 = {joyeux: "l’enfance de Jésus", lumineux: "sa mission", douloureux: "sa mort sur la croix", glorieux: "sa Résurrection"};
+const arc9 = u => u < 0 ? .5 * (Math.exp(8 * u) - 1) : u > 1 ? arc9(1 - u) : 4 * u * (1 - u);      // le creux d'une corde ; au-delà de ses deux attaches, elle continue en s'aplatissant
+let sm = null, glisse = 0;
+$("#boulier").insertAdjacentHTML("beforeend", LMM.map((j, k) => `<button data-s="${j}" style="--k:${k}"><em>${Maj(JOURS[j])}</em><i></i><p><b></b><small></small></p></button>`).join(""));
 function monteSem(){
-  const B = $("#boulier"), W = B.clientWidth; if (!W) return; const grand = ro && ro.duo, n = grand ? Math.max(170, Math.min(520, W * .205)) : Math.max(146, Math.min(236, W * .352)), p = (W - n) / 7, t = grand ? Math.max(38, innerHeight * .088) : 38, mini = B.querySelector("p").offsetHeight + 15, rh = grand ? Math.max(mini, Math.min(p * .82, (innerHeight - $("#semaine h3").getBoundingClientRect().bottom + $("#semaine").getBoundingClientRect().top - innerHeight * .12 - t) / 4)) : Math.max(56, Math.min(92, p * 1.12), mini), D = Math.min(devicePixelRatio || 1, 3), H = t + 4 * rh, c = B.querySelector("canvas"), pb = grand ? Math.min(p * .74, rh * .96) : Math.min(p * 1.04, rh * .92, 62), b = Math.ceil(pb * .34);
-  sm = {W, H, n, p, t, rh, pb, b}; B.style.height = H + "px"; c.style.width = W + b + "px"; c.style.height = H + "px"; c.width = Math.ceil((W + b) * D); c.height = Math.ceil(H * D);
-  B.querySelectorAll("p").forEach((x, k) => { x.style.top = t + rh * (k + .5) + "px"; });
-  if (!B.querySelector("button")) c.insertAdjacentHTML("beforebegin", LMM.map(j => `<button data-s="${j}" aria-label="${JOURS[j]}, mystères ${SEM[j]}"><span>${"DLMMJVS"[j]}<em>${JOURS[j].slice(1)}</em></span></button>`).join(""));
-  B.querySelectorAll("button").forEach((x, k) => { x.style.left = n + k * p + "px"; x.style.width = p + "px"; });
-  const R = $("#rond"); R.style.width = sm.pb * 1.24 + "px"; R.style.height = sm.pb * 1.02 + "px"; etatS = "";
+  const B = $("#boulier"), W = B.clientWidth, L = [...B.querySelectorAll("button")]; if (!W) return; const duo = ro && ro.duo, bord9 = Math.max(W * .08, (innerWidth - W) / 2 + 30), D = Math.min(devicePixelRatio || 1, 3), V = (e, n, v) => e.style.setProperty(n, v + "px"), P = [], p = W / 7;
+  const t = duo ? Math.min(p * .46, innerHeight * .135, 136) : 46, h = duo ? 0 : Math.max(62, Math.min(74, innerHeight * .088)); V(B, "--t", t); let H;
+  if (duo){ const e = L[0].querySelector("em").offsetHeight, y = x => e + t / 2 + t * .42 * arc9(x / W); L.forEach((b, k) => { V(b, "--p", p); V(b, "--x", k * p); V(b, "--y", y((k + .5) * p) - e - t / 2); }); for (let x = -bord9; x <= W + bord9; x += 4) P.push([x, y(x)]); H = y(W / 2) + t; B.style.height = Math.max(...L.map(b => b.offsetTop + b.offsetHeight)) + "px"; }
+  else { L.forEach((b, k) => { V(b, "--h", h); V(b, "--y", k * h); }); H = 7 * h; B.style.height = H + "px"; for (let y = -14; y <= H + 14; y += 4) P.push([t / 2 + 1.4 * Math.sin(y / 40), y]); }
+  sm = {W, H, P, duo, t, p, h, D}; const c = B.querySelector("canvas"), m = duo ? bord9 : 20; Object.assign(c.style, {left: -m + "px", top: "-20px", width: W + 2 * m + "px", height: H + 40 + "px"}); c.width = Math.ceil((W + 2 * m) * D); c.height = Math.ceil((H + 40) * D); sm.m = m; peintS();
 }
 function semaine(q){
-  if (!sm || Math.abs($("#boulier").clientWidth - sm.W) > .5) monteSem(); if (!sm) return;
-  const k = LMM.indexOf(choisi.getDay()), l = RANGS.indexOf(q.set), R = $("#rond"); [...document.querySelectorAll("#boulier button")].forEach((b, n) => b.setAttribute("aria-pressed", n === k));
-  R.className = q.set; R.style.transform = `translate(${sm.n + (k + .5) * sm.p}px,${sm.t + (l + .5) * sm.rh}px) translate(-50%,-50%)`;
-  const e = q.set === q.sem ? "" : k + "|" + l; if (e !== etatS || !glisse){ etatS = e; sm.fete = e && [k, l]; peintS(); }
+  if (!sm || Math.abs($("#boulier").clientWidth - sm.W) > .5) monteSem(); const k = LMM.indexOf(choisi.getDay());
+  document.querySelectorAll("#boulier button").forEach((b, n) => { const s = n === k ? q.set : SEM[LMM[n]]; if (b.className !== s){ b.className = s; b.querySelector("b").textContent = Maj(s); b.querySelector("small").textContent = DIT9[s]; b.setAttribute("aria-label", `${Maj(JOURS[LMM[n]])}, mystères ${s} : ${DIT9[s]}`); } b.setAttribute("aria-pressed", n === k); });      // une fête peut changer les mystères de ce jour-là
 }
-function peintS(){
-  const B = imageC("brin"); if (!sm || !B) return; if (!sombre) return void requestAnimationFrame(peintS);
-  const c = $("#boulier canvas").getContext("2d"), {W, H, n, p, t, rh, pb, b, fete} = sm, q = BR.q, e = .84 * pb / 565, s = sens(0); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, c.canvas.width, c.canvas.height); c.scale(c.canvas.width / (W + b), c.canvas.height / H); c.imageSmoothingQuality = "low";
-  RANGS.forEach((g, l) => {
-    const y = t + rh * (l + .5), G = LMM.map((j, k) => SEM[j] === g ? k : -1).filter(k => k >= 0), plus = fete && fete[1] === l;
-    const x0 = n - pb * .32 + pb * .534, x1 = W + pb * .32 - pb * .534, nc = Math.ceil((x1 - x0) / (pb * .56)); for (let i = 0; i <= nc; i++) poseC(c, B, (i % 4) * 20 * q, 96 * q, 20 * q, 57 * q, x0 + (x1 - x0) * i / nc, y, s, e * .9, .8);
-    G.concat(plus ? [fete[0]] : []).forEach((k, i) => {                                    // les grains glissent sur leur corde jusqu'à leur jour
-      const a = Math.max(0, Math.min(1, glisse * 1.7 - l * .16 - (G.length - 1 - Math.min(i, G.length - 1)) * .12)), x = mel(W + pb * (1 - i * 1.02), n + (k + .5) * p, 1 - Math.pow(1 - a, 3)), u = GR[(l * 4 + i * 5 + 2) % 12], eteint = fete && fete[0] === k && !plus;
-      poseC(c, OMBRE.grain, 0, 0, 72, 96, x + 1, y + pb * .09, s, pb * 1.3 / 96, .8); poseC(c, eteint ? sombre : B, (u % 6) * 36 * q, (u > 5 ? 48 : 0) * q, 36 * q, 48 * q, x, y, s, e * 1.04, eteint ? .8 : 1);
-    });
-  });
+function bout9(c, P, l = 34){ const x = P[0][0], a = P[0][1], b = P[P.length - 1][1]; c.save(); c.globalCompositeOperation = "destination-out"; for (const [u, v] of [[a, a + l], [b, b - l]]){ const g = c.createLinearGradient(0, u, 0, v); g.addColorStop(0, "#000"); g.addColorStop(1, "#0000"); c.fillStyle = g; c.fillRect(x - 40, Math.min(u, v) - 24, 80, l + 48); } c.restore(); }
+function peintS(){                                          // la corde, et un grain entre deux fleurs
+  const B = imageC("brin"); if (!sm || !B) return; const c = $("#boulier canvas").getContext("2d"), {P, duo, t, p, D, m} = sm, q = BR.q, k = duo ? .00082 * t : .036, pas = 34 * q * k; let reste = 0, n = 0;
+  c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, c.canvas.width, c.canvas.height); c.setTransform(D, 0, 0, D, m * D, 20 * D); c.imageSmoothingQuality = "low"; c.lineCap = c.lineJoin = "round";
+  for (const [l, a] of [[9, .1], [6, .16]]){ c.beginPath(); P.forEach(([x, y], i) => c[i ? "lineTo" : "moveTo"](x + 2, y + 4)); c.lineWidth = l * k / .1; c.strokeStyle = `rgb(6 16 56/${a})`; c.stroke(); }
+  for (let i = 1; i < P.length; i++){ const [ax, ay] = P[i - 1], [bx, by] = P[i]; reste += Math.hypot(bx - ax, by - ay); if (reste >= pas){ reste -= pas; poseC(c, B, (n++ % 4) * 20 * q, 96 * q, 20 * q, 57 * q, bx, by, sens(Math.atan2(by - ay, bx - ax)), k); } }
+  if (!duo) bout9(c, P);
+  if (duo) for (let j = 1; j < 7; j++){ const x = j * p, i = P.findIndex(v => v[0] >= x), [ax, ay] = P[i - 1], [bx, by] = P[i + 1], a = sens(Math.atan2(by - ay, bx - ax)), g = [2, 9, 0, 6, 11, 4][j - 1], e = k * 1.16; poseC(c, OMBRE.grain, 0, 0, 72, 96, x + 1, P[i][1] + 4, a, 48 * q * e * 1.3 / 96, .7); poseC(c, B, (g % 6) * 36 * q, (g > 5 ? 48 : 0) * q, 36 * q, 48 * q, x, P[i][1], a, e); }
 }
-const glisseS = T => { glisse = calme.matches ? 1 : Math.min(1, glisse + Math.min(50, T - glisseT) / 1150); glisseT = T; peintS(); $("#rond").style.opacity = lis(.8, 1, glisse); rafS = glisse < 1 ? requestAnimationFrame(glisseS) : 0; };
-new IntersectionObserver(L => { if (L[0].isIntersecting && !glisse && !rafS){ glisseT = performance.now(); rafS = requestAnimationFrame(glisseS); } }, {rootMargin: "0px 0px -22% 0px"}).observe($("#boulier"));
+new IntersectionObserver((L, o) => { if (L[0].isIntersecting){ $("#semaine").classList.add("vu9"); glisse = 1; o.disconnect(); } }, {rootMargin: "0px 0px -26% 0px"}).observe($("#boulier"));
 $("#boulier").onclick = e => { const b = e.target.closest("button"); if (b){ e.stopPropagation(); const d = (+b.dataset.s + 6) % 7 - (choisi.getDay() + 6) % 7; choisit(new Date(choisi.getFullYear(), choisi.getMonth(), choisi.getDate() + d)); } };
 /* les fêtes : la corde passe dans l'anneau de chaque médaille. Sur un écran large elle traverse la page, ailleurs elle descend */
 function monteFetes(neuf){
   const Z = $("#fetes"), L = [...Z.querySelectorAll("li")], C = Z.querySelector("canvas"); if (Z.hidden || !ro || !L.length) return; if (neuf){ Z.classList.remove("vu9"); FETE9.unobserve(Z); FETE9.observe(Z); }
-  const w = Z.clientWidth; if (!w) return; let P; const D = ro.D, o = Z.getBoundingClientRect();
+  const w = Z.clientWidth; if (!w) return; let P, e9 = 0; const D = ro.D, o = Z.getBoundingClientRect();
   if (ro.duo){
-    const H = Math.max(Z.clientHeight, innerHeight), n = L.length, g = parseFloat(getComputedStyle(Z).paddingLeft), paon = $("#paon"), bord = (getComputedStyle(paon).display === "none" ? w - 20 : paon.offsetLeft) - 16, l = Math.min((bord - g) / n, w * .26), t = Z.querySelector("h3"), haut = t.offsetTop + t.offsetHeight, a = haut + H * .055, b = Math.min(a, H * .2), y = x => a + (b - a) * x / w + H * .11 * 4 * (x / w) * (1 - x / w), d = Math.min(l * .66, H * .28, 280);
+    const H = Math.max(Z.clientHeight, innerHeight), n = L.length, g = parseFloat(getComputedStyle(Z).paddingLeft), paon = $("#paon"), bord = (getComputedStyle(paon).display === "none" ? w - 20 : paon.offsetLeft) - 16, l = Math.min((bord - g) / n, w * .26), t = Z.querySelector("h3"), haut = t.offsetTop + t.offsetHeight, a = haut + H * .12, b = Math.min(a, H * .26), y = x => a + (b - a) * x / w + H * .11 * arc9(x / w), d = Math.min(l * .5, H * .2, 230);
     L.forEach((e, i) => { const x = g + l * (i + .5); for (const [k, v] of [["--x", x - l / 2 + "px"], ["--y", y(x) + "px"], ["--l", l + "px"], ["--d", d + "px"], ["--r", i * .14 + "s"]]) e.style.setProperty(k, v); });
-    P = []; for (let x = -30; x < w + 40; x += 6) P.push([x, y(x)]);
+    e9 = Math.max(0, o.left, innerWidth - o.right); P = []; for (let x = -30 - e9; x < w + 40 + e9; x += 6) P.push([x, y(x)]);
   } else {
-    L.forEach((e, i) => { for (const k of ["--x", "--y", "--l", "--d"]) e.style.removeProperty(k); e.style.setProperty("--r", i * .14 + "s"); }); const r = L[0].querySelector(".medaille").getBoundingClientRect(), x = r.left - o.left + r.width / 2, U = Z.querySelector("ul"); P = []; for (let y = r.top - o.top - 46; y < U.offsetTop + U.offsetHeight + 46; y += 6) P.push([x + 1.6 * Math.sin(y / 47), y]);
+    L.forEach((e, i) => { for (const k of ["--x", "--y", "--l", "--d"]) e.style.removeProperty(k); e.style.setProperty("--r", i * .14 + "s"); }); const r = L[0].querySelector(".medaille").getBoundingClientRect(), x = r.left - o.left + r.width / 2 - 1.6 * Math.sin((r.top - o.top) / 47), U = Z.querySelector("ul"); P = []; for (let y = r.top - o.top - 46; y < U.offsetTop + U.offsetHeight + 46; y += 6) P.push([x + 1.6 * Math.sin(y / 47), y]);
   }
-  C.style.width = w + "px"; C.style.height = Z.clientHeight + "px"; C.width = Math.ceil(w * D); C.height = Math.ceil(Z.clientHeight * D); Z.fil9 = P; peintFetes();
+  Z.e9 = e9; C.style.left = -e9 + "px"; C.style.width = w + 2 * e9 + "px"; C.style.height = Z.clientHeight + "px"; C.width = Math.ceil((w + 2 * e9) * D); C.height = Math.ceil(Z.clientHeight * D); Z.fil9 = P; Z.k9 = .00045 * L[0].querySelector(".medaille").offsetWidth; peintFetes();
 }
 function peintFetes(){                                       // la même corde que le chapelet, bout à bout
-  const Z = $("#fetes"), P = Z.fil9, B = imageC("brin"), C = Z.querySelector("canvas"); if (!P || !B || !ro || Z.hidden) return; const c = C.getContext("2d"), q = BR.q, k = ro.duo ? Math.max(.075, Math.min(.15, innerWidth / 17500)) : .068, pas = 34 * q * k; let reste = 0, n = 0;
-  c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, C.width, C.height); c.setTransform(ro.D, 0, 0, ro.D, 0, 0); c.imageSmoothingQuality = "low";
+  const Z = $("#fetes"), P = Z.fil9, B = imageC("brin"), C = Z.querySelector("canvas"); if (!P || !B || !ro || Z.hidden) return; const c = C.getContext("2d"), q = BR.q, k = Z.k9, pas = 34 * q * k; let reste = 0, n = 0;
+  c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, C.width, C.height); c.setTransform(ro.D, 0, 0, ro.D, Z.e9 * ro.D, 0); c.imageSmoothingQuality = "low";
   c.lineCap = c.lineJoin = "round"; for (const [l, a] of [[9, .1], [6, .16]]){ c.beginPath(); P.forEach(([x, y], i) => c[i ? "lineTo" : "moveTo"](x + 2, y + 4)); c.lineWidth = l * k / .1; c.strokeStyle = `rgb(6 16 56/${a})`; c.stroke(); }
   for (let i = 1; i < P.length; i++){ const [ax, ay] = P[i - 1], [bx, by] = P[i], l = Math.hypot(bx - ax, by - ay); reste += l; if (reste >= pas){ reste -= pas; poseC(c, B, (n++ % 4) * 20 * q, 96 * q, 20 * q, 57 * q, bx, by, sens(Math.atan2(by - ay, bx - ax)), k); } }
+  if (!ro.duo) bout9(c, P);
 }
 const LUEUR = new IntersectionObserver(E => E.forEach(e => { if (e.isIntersecting) e.target.classList.remove("nuit"); }), {threshold: .5});
 const FETE9 = new IntersectionObserver(E => E.forEach(e => { if (e.isIntersecting){ e.target.classList.add("vu9"); FETE9.unobserve(e.target); } }), {threshold: .45});
@@ -1958,21 +1984,21 @@ const LIVRE = (() => {
     if (TITRE.parentNode !== (duo ? SEUIL : Z)){ if (duo){ SEUIL.prepend(TITRE); T.prepend(SEUIL); } else { Z.prepend(TITRE); SI.after(SEUIL); } }
     const cle = [w, H, D, duo, fige, document.fonts ? document.fonts.status : ""] + ""; if (g && g.cle === cle && !fige) return reveille();
     const m = {cle, w, H, D, duo, tient: !fige}, V = (n, v) => T.style.setProperty(n, v + "px");
-    const pince = () => { m.zoom = borne(1.7, 2.3, 1250 / m.bw); m.vue = Math.round(m.bw * 3.5); V("--vue", m.vue); };
+    const pince = () => { m.zoom = borne(1.75, 2.3, 1420 / (m.bw * m.D)); m.pierre = borne(66, 190, m.bw * (m.duo ? .27 : .30)); m.vue = Math.round(m.bw * 3.5); V("--vue", m.vue); };
     if (fige){
       K.style.height = ""; T.style.setProperty("--cg", getComputedStyle($("#cal")).columnGap); T.style.setProperty("--c1", $("#roue").offsetWidth + "px"); for (const e of [SEUIL, ...DA, ...TXT]) e.style.cssText = "";
       const b = F.getBoundingClientRect(); m.bw = b.width; m.bh = b.height;
       pince(); g = m; s = etape = 0; marque12(); return reveille();
     }
     if (duo){
-      const c1 = $("#roue").offsetWidth, tx = c1 + (parseFloat(getComputedStyle($("#cal")).columnGap) || 20), h0 = $("#cal").classList.contains("ample") ? 30 : 74, place = H - h0 - 40;
+      const c1 = borne(260, 860, w * .35), tx = c1 + (parseFloat(getComputedStyle($("#cal")).columnGap) || 20), h0 = $("#cal").classList.contains("ample") ? 30 : 74, place = H - h0 - 40;
       m.bh = Math.min(place, c1 * .86 * 22 / 15); m.bw = m.bh * 15 / 22; m.bx = Math.max(14, (c1 - m.bw) * .42); m.by = h0 + (place - m.bh) * .5; m.e = borne(1, 1.9, m.bw / 280); m.tx = tx; m.tw = w - tx; m.ys = 0;
-      m.yl = m.by + m.bh * .43; m.fd = Math.min(m.tw / 4.5, H * .26, 270); m.gap = borne(120, 250, H * .235); m.pas = borne(210, 340, H * .44);
-      const xd = m.bx + m.bw, ye = m.yl - borne(60, 130, m.bh * .17), x = m.xr = Math.min(xd + (tx - xd) * .5, tx - 38 * m.e), yv = m.yl - 14 * m.e; trace(m, [[xd - 80, ye - 6], [xd + (x - xd) * 1.08, ye - 12], [x, ye + (yv - ye) * .3], [x, yv]], yv);
+      m.yl = m.by + m.bh * .43; m.fd = Math.min(m.tw / 6.4, H * .155, 170); m.gap = borne(120, 250, H * .235); m.pas = borne(210, 340, H * .44);
+      const xd = m.bx + m.bw, ye = m.yl - borne(60, 130, m.bh * .17), x = m.xr = Math.min(xd + (tx - xd) * .5, tx - 50 * m.e), yv = m.yl - 14 * m.e; trace(m, [[xd - 80, ye - 6], [xd + (x - xd) * 1.08, ye - 12], [x, ye + (yv - ye) * .3], [x, yv]], yv);
     } else {
       const L = Math.min(w - 48, 512), xc = (w - L) / 2, zone = borne(206, 320, H * .31), h0 = 64 + 14, place = H - h0 - zone;
       m.bh = Math.min(place, L * .9 * 22 / 15); m.bw = m.bh * 15 / 22; m.bx = (w - m.bw) / 2; m.by = h0 + (place - m.bh) * .5; m.e = borne(.98, 1.6, H / 720); m.xr = xc + 19 * m.e; m.tx = xc + 60 * m.e; m.tw = xc + L - m.tx;
-      const yb = m.by + m.bh, x0 = Math.max(m.bx + 24, m.xr + 6); m.ys = yb + 26; m.fd = borne(46, 88, Math.min(w * .13, zone * .3)); m.yl = yb + 34 + m.fd * .56; m.gap = borne(84, 160, zone * .47); m.pas = borne(210, 330, H * .4);
+      const yb = m.by + m.bh, x0 = Math.max(m.bx + 24, m.xr + 6); m.ys = yb + 26; m.fd = borne(38, 70, Math.min(w * .108, zone * .26)); m.yl = yb + 34 + m.fd * .56; m.gap = borne(84, 160, zone * .47); m.pas = borne(210, 330, H * .4);
       const yv = m.yl - 6; trace(m, [[x0, yb - 80], [x0, yb + (yv - yb) * .55], [m.xr, yv - (yv - yb) * .62], [m.xr, yv]], yv);
     }
     for (const k of ["bx", "by", "bw", "bh", "tx", "tw", "ys", "yl", "fd"]) V("--" + k, m[k] = Math.round(m[k])); K.style.height = H + NB * m.pas + "px";
@@ -2006,7 +2032,8 @@ const LIVRE = (() => {
     if (!g.tient) return NB; const p = borne(0, NB, -haut / g.pas); if (tenu){ if (Math.abs(p - cran) > .55) cran = Math.round(p); return borne(0, NB, cran + (p - cran) * .16); }
     const n = Math.min(NB - 1, Math.floor(p + 1e-6)); cran = suivant(p - n, g.pas) ? n + 1 : n; if (haut < 0 && p < NB && (cran || g.duo) && t - bougeB > 130 && Math.abs(cran * g.pas + haut) > 1.5) scrollTo(0, scrollY + haut + cran * g.pas); return cran;
   };
-  const pas = d => { const n = cran + d; if (!g || !g.tient || haut > 2 || -haut > (NB + .5) * g.pas || n < 0 || n > NB) return false; scrollTo(0, scrollY + haut + n * g.pas); reveille(); return true; };
+  const pas9 = d => { if (!g || !g.tient) return null; lire(); if (haut > 2 || -haut > (NB + .5) * g.pas) return null; const n = borne(0, NB, Math.round(-haut / g.pas)), o = scrollY + haut, m = n + d; return m < (g.duo ? 0 : 1) || m > NB ? null : [o + n * g.pas, o + m * g.pas, 1]; };
+  const occupe = d => !!g && g.tient && (cran - s) * d > .3, pas = d => { const c = pas9(d); if (!c) return false; scrollTo(0, c[1]); reveille(); return true; };
   const feuillette = d => { if (g && g.tient) pas(d); else tourne(feuille + d, d); };      // au clic ou au doigt, comme en descendant
   function reveille(){ if (!raf && g && page === "calendrier"){ t0 = performance.now(); raf = requestAnimationFrame(suit); } }
   function suit(t){
@@ -2021,11 +2048,12 @@ const LIVRE = (() => {
     raf = bouge ? requestAnimationFrame(suit) : 0;
   }
   const poser = () => {
-    const tr = `translateZ(${(M.f * g.bw * .07).toFixed(2)}px) rotateY(${(penche * -26).toFixed(3)}deg) rotateX(${(penche * 7).toFixed(3)}deg)`;
+    const tr = `rotateY(${(penche * -26).toFixed(3)}deg) rotateX(${(penche * 7).toFixed(3)}deg)`;
     CORPS.style.transform = DOS.style.transform = tr; if (!g.tient) return;
     [SEUIL, ...DA].forEach((x, k) => { const d = k - s, o = 1 - (d < 0 ? lis(.08, g.duo ? .5 : .42, -d) : lis(.06, .58, d)); x.style.opacity = o.toFixed(3); x.style.visibility = o ? "visible" : "hidden"; x.style.transform = `translateY(${(d * g.gap).toFixed(1)}px)`; });
   };
 
+  let OR9 = null; { const i = new Image(); i.src = "images/anneau-g.webp"; i.decode().then(() => { OR9 = i; peint = ""; if (page === "calendrier") reveille(); }, () => 0); }
   /* ---- le signet : une vraie corde, quatre grains, et la croix au bout ---- */
   const toile = (w, h, f) => { const c = document.createElement("canvas"); c.width = Math.ceil(w); c.height = Math.ceil(h); const x = c.getContext("2d"); x.imageSmoothingQuality = "high"; f(x, c); return c; };
   function atelier(){                         // grains et corde sans couture, éteints puis allumés, préparés une fois à la bonne taille
@@ -2057,7 +2085,7 @@ const LIVRE = (() => {
         c.globalAlpha = .8; c.rotate(-a); c.drawImage(OMBRE.grain, -21 * e, -26 * e, 48 * e, 62 * e); c.rotate(a);
         const grain = i => { for (const r of m ? [0, 1] : [0]){ c.save(); if (r){ c.rotate(Math.PI); c.globalAlpha *= m; } c.drawImage(i, -18 * e * k, -24 * e * k, 36 * e * k, 48 * e * k); c.restore(); } };
         if (l < 1){ c.globalAlpha = 1; grain(j.L[0].grains[n]); } if (l){ c.globalAlpha = l; grain(j.L[1].grains[n]); }
-        if (vif){ c.globalAlpha = vif; c.lineWidth = 2.8; c.strokeStyle = "#ffd98a"; c.beginPath(); c.ellipse(0, 0, 18 * e * k + 3.5, 23 * e * k + 3.5, 0, 0, 7); c.stroke(); }
+        if (vif && OR9){ c.globalAlpha = vif; c.rotate(Math.PI / 2); const q = (23 * e * k + 2.6) / 11.8; c.drawImage(OR9, -17.6 * q, -18.5 * q, 35.2 * q, 37 * q); c.rotate(-Math.PI / 2); }
       });
     });
     if (bout < P.length + 10) pose(bout, () => { c.globalAlpha = 1; c.drawImage(j.croix, -47 * e, -3 * e, 110 * e, 160 * e); });
@@ -2078,15 +2106,44 @@ const LIVRE = (() => {
     if (d > 0) I.src = src(feuille); M.c = 0; clearTimeout(tourne.t); tourne.t = setTimeout(() => { M.c = 1; reveille(); }, 780 + 130 * k); reveille();
   }
 
-  /* ---- la page de près : l'image grandit sous la souris, autour du point visé, et le livre s'approche. Au doigt, en appuyant longtemps ---- */
-  const M = {x: .5, y: .5, bx: .5, by: .5, f: 0, vf: 0, b: 0, c: 1};      // x, y : le point visé ; f : l'agrandissement, de 0 à 1 ; c : 0 pendant qu'une page tourne
+  /* ---- la pierre de lecture : comme les moines, on pose un cristal sur la page. La peinture grossit sous la souris, et là seulement. Au doigt, en appuyant longtemps ---- */
+  const M = {x: .5, y: .5, bx: .5, by: .5, f: 0, vf: 0, b: 0, c: 1, doigt: 0}, LO = document.createElement("canvas"); LO.id = "pierre"; LO.setAttribute("aria-hidden", "true"); CORPS.append(LO);      // x, y : le point visé ; f : le cristal, de 0 (retiré) à 1 (posé) ; c : 0 pendant qu'une page tourne
+  let GL9 = null, sansGL = false;
+  function cristal(){
+    if (GL9 || sansGL) return GL9; const w = LO.getContext("webgl2", {premultipliedAlpha: true, antialias: false}) || LO.getContext("webgl", {premultipliedAlpha: true, antialias: false}); if (!w){ sansGL = true; return null; }
+    const ombre = (t, s) => { const o = w.createShader(t); w.shaderSource(o, s); w.compileShader(o); return o; }, P = w.createProgram();
+    w.attachShader(P, ombre(w.VERTEX_SHADER, "attribute vec2 a;varying vec2 p;void main(){p=vec2(a.x,-a.y)*1.3;gl_Position=vec4(a,0.,1.);}"));
+    w.attachShader(P, ombre(w.FRAGMENT_SHADER, `precision highp float;varying vec2 p;uniform sampler2D T;uniform vec2 c,k;uniform vec3 B;uniform float z,f,n;
+void main(){
+  float q=length(p),o=smoothstep(1.28,.80,length(p-vec2(.045,.085)))*.46*f;vec4 r=vec4(vec3(.10,.05,.02)*o,o);
+  if(q<1.){
+    float m=1.+(z-1.)*f*(1.-smoothstep(.50,1.,q));vec2 u=c+p*k/m,s=smoothstep(vec2(-.002),vec2(.002),u)*smoothstep(vec2(-.002),vec2(.002),1.-u);vec3 t=mix(B,texture2D(T,u).rgb,s.x*s.y);                      /* fort au milieu, nul au bord : la page continue sans marche */
+    vec2 d=p/max(q,1e-3);float h=dot(d,vec2(-.62,-.78)),b=smoothstep(.86,1.,q),l=smoothstep(.80,.95,q)*(1.-smoothstep(.955,1.,q));
+    t*=1.+.05*f*(1.-q*q);t*=1.-.30*f*b;t+=vec3(1.,.97,.90)*f*l*(.62*pow(max(h,0.),5.)+.30*pow(max(-h,0.),3.));      /* le verre : un bord un peu plus sombre, un reflet en haut à gauche, la lumière rassemblée en bas à droite */
+    vec2 g=p-vec2(-.43,-.56);t+=.16*f*exp(-dot(g*vec2(1.7,3.2),g*vec2(1.7,3.2))*9.);
+    float a=1.-smoothstep(1.-n,1.,q);r=mix(r,vec4(t,1.),a);
+  }
+  gl_FragColor=r*min(1.,f*3.);
+}`)); w.linkProgram(P); if (!w.getProgramParameter(P, w.LINK_STATUS)){ sansGL = true; return null; }
+    w.useProgram(P); w.bindBuffer(w.ARRAY_BUFFER, w.createBuffer()); w.bufferData(w.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), w.STATIC_DRAW); const a = w.getAttribLocation(P, "a"); w.enableVertexAttribArray(a); w.vertexAttribPointer(a, 2, w.FLOAT, false, 0, 0); w.bindTexture(w.TEXTURE_2D, w.createTexture());
+    const u = n => w.getUniformLocation(P, n); return GL9 = {w, c: u("c"), k: u("k"), z: u("z"), f: u("f"), n: u("n"), B: u("B"), page: ""};
+  }
+  LO.addEventListener("webglcontextlost", e => { e.preventDefault(); GL9 = null; }); LO.addEventListener("webglcontextrestored", () => { GL9 = null; reveille(); });
+  function pose9(){                                          // le cristal lit la page ouverte, en grand
+    const G = cristal(), f = Math.max(0, Math.min(1, M.f)); if (!G){ const z = (g.zoom - 1) * f; I.style.transform = z ? `translate(${(-z * M.x * 100).toFixed(3)}%,${(-z * M.y * 100).toFixed(3)}%) scale(${(1 + z).toFixed(4)})` : ""; return; }
+    LO.style.visibility = f > .01 ? "visible" : "hidden"; if (f <= .01) return; const {w} = G, v = VOIT[src(feuille)]; if (!v || !v.i.naturalWidth) return;
+    if (G.page !== src(feuille)){ G.page = src(feuille); w.pixelStorei(w.UNPACK_FLIP_Y_WEBGL, false); w.texImage2D(w.TEXTURE_2D, 0, w.RGB, w.RGB, w.UNSIGNED_BYTE, v.i); const g2 = window.WebGL2RenderingContext && w instanceof WebGL2RenderingContext; if (g2) w.generateMipmap(w.TEXTURE_2D); w.texParameteri(w.TEXTURE_2D, w.TEXTURE_MIN_FILTER, g2 ? w.LINEAR_MIPMAP_LINEAR : w.LINEAR); w.texParameteri(w.TEXTURE_2D, w.TEXTURE_MAG_FILTER, w.LINEAR); w.texParameteri(w.TEXTURE_2D, w.TEXTURE_WRAP_S, w.CLAMP_TO_EDGE); w.texParameteri(w.TEXTURE_2D, w.TEXTURE_WRAP_T, w.CLAMP_TO_EDGE); }
+    const R = g.pierre, t = Math.round(R * 2.6), D = Math.min(3, g.D * 1.15), n = Math.ceil(t * D); if (LO.width !== n){ LO.width = LO.height = n; LO.style.width = LO.style.height = t + "px"; }
+    LO.style.transform = `translate(${(M.x * g.bw - t / 2).toFixed(2)}px,${(M.y * g.bh - t / 2).toFixed(2)}px) scale(${(.72 + .28 * f).toFixed(4)})`; const e = .72 + .28 * f;
+    w.viewport(0, 0, n, n); w.uniform2f(G.c, M.x, M.y); w.uniform2f(G.k, R * e / g.bw, R * e / g.bh); w.uniform1f(G.z, g.zoom); w.uniform1f(G.f, f); w.uniform1f(G.n, 1.6 / (R * D)); w.uniform3f(G.B, .10, .21, .50); w.clearColor(0, 0, 0, 0); w.clear(w.COLOR_BUFFER_BIT); w.drawArrays(w.TRIANGLE_STRIP, 0, 4);
+  }
   function loupe(dt){
-    if (calme.matches) M.b = 0; const but = M.b * M.c, a = 1 - Math.exp(-dt / .08); M.x += (M.bx - M.x) * a; M.y += (M.by - M.y) * a;
-    for (let i = 0; i < 4; i++){ M.vf += ((but - M.f) * 81 - 18 * M.vf) * dt / 4; M.f += M.vf * dt / 4; } const fini = Math.abs(but - M.f) < .001 && Math.abs(M.vf) < .01; if (fini){ M.f = but; M.vf = 0; }
-    const z = (g.zoom - 1) * M.f; I.style.transform = z ? `translate(${(-z * M.x * 100).toFixed(3)}%,${(-z * M.y * 100).toFixed(3)}%) scale(${(1 + z).toFixed(4)})` : ""; return !fini || M.f && Math.abs(M.bx - M.x) + Math.abs(M.by - M.y) > 3e-4;
+    if (calme.matches) M.b = 0; const but = M.b * M.c, a = 1 - Math.exp(-dt / .028); M.x += (M.bx - M.x) * a; M.y += (M.by - M.y) * a;
+    for (let i = 0; i < 4; i++){ M.vf += ((but - M.f) * 130 - 21 * M.vf) * dt / 4; M.f += M.vf * dt / 4; } const fini = Math.abs(but - M.f) < .002 && Math.abs(M.vf) < .02; if (fini){ M.f = but; M.vf = 0; }
+    F.classList.toggle("pierre", M.f > .25 && !M.doigt); pose9(); return !fini || M.f > 0 && Math.abs(M.bx - M.x) + Math.abs(M.by - M.y) > 2e-4;
   }
   let pris = 0, prisX = 0, glisseF = 0;
-  const vise = (e, net) => { const r = F.getBoundingClientRect(); M.bx = borne(.02, .98, (e.clientX - r.left) / r.width); M.by = borne(.02, .98, (e.clientY - r.top) / r.height); if (net && M.f < .05){ M.x = M.bx; M.y = M.by; } reveille(); };
+  const vise = (e, net) => { const r = F.getBoundingClientRect(); M.doigt = e.pointerType === "touch"; M.bx = borne(.01, .99, (e.clientX - r.left) / r.width); M.by = borne(.01, .99, (e.clientY - r.top - (M.doigt ? g.pierre * .95 + 26 : 0)) / r.height); if (net && M.f < .05){ M.x = M.bx; M.y = M.by; } reveille(); };
   let sx = -1, sy = -1; addEventListener("pointermove", e => { sx = e.clientX; sy = e.clientY; }, {passive: true});
   F.addEventListener("pointermove", e => { if (calme.matches || (e.pointerType === "touch" ? !M.b : e.clientX === sx && e.clientY === sy || performance.now() - bougeB < 200)) return; const net = !M.b; M.b = 1; vise(e, net); });
   F.addEventListener("pointerdown", e => { if (e.button) return; pris = performance.now(); prisX = e.clientX; glisseF = 0; if (e.pointerType === "touch" && !calme.matches) relache.t = setTimeout(() => { M.b = 1; vise(e, 1); }, 260); });
@@ -2102,7 +2159,7 @@ const LIVRE = (() => {
   calme.addEventListener && calme.addEventListener("change", () => { if (page === "calendrier" && ro){ g = null; monte(); } });
   /* le mois choisi en haut est la page à laquelle le livre s'ouvre */
   const ouvreAu = m => { if (m === m0 && feuille >= 0) return; m0 = m; ecris(); if (g && g.tient) mesure(g); if (feuille < 0 || etape === 0) tourne(m, 0); marque12(); };
-  return {monte, reveille, ouvreAu, pas, NB};
+  return {monte, reveille, ouvreAu, pas, pas9, occupe, NB};
 })();
 const choisit = d => { choisi = d; mois = new Date(d.getFullYear(), d.getMonth(), 1); calendrier(); };
 /* en changeant de mois, on arrive sur le jour le plus proche d'aujourd'hui : le dernier d'un mois passé, le premier d'un mois à venir */
@@ -2125,20 +2182,20 @@ $("#cal").onclick = e => {
 };
 
 /* ---------- Butées : dès qu'on lâche, la page va d'elle-même à l'endroit suivant, ou revient au précédent, selon où l'on est ---------- */
-let doigtB = false, calT = 0, versR = 0; const FINP = () => document.documentElement.scrollHeight - innerHeight, HAUT = e => e.getBoundingClientRect().top + scrollY;
+let doigtB = false, calT = 0, versR = 0, versS = 0; const FINP = () => document.documentElement.scrollHeight - innerHeight, HAUT = e => e.getBoundingClientRect().top + scrollY;
 /* t : la part du chemin déjà faite ; l : sa longueur. On finit dans le sens du geste, sauf si l'on a à peine bougé */
 function suivant(t, l){ const d = Math.min(.2, (doigtB ? 90 : 40) / l); return t > (sensB < 0 ? 1 - d : d); }
 /* les endroits où l'on peut s'arrêter, du haut en bas de la page : [début, fin]. Plus grand que l'écran, un endroit se parcourt librement */
 function zones(){
   const f = FINP(), z = (a, b) => [Math.max(0, Math.min(a, f)), Math.max(0, Math.min(f, Math.max(a, b)))];
   if (page === "histoire") return sc && [z(0, ARRETS[FIN] * sc.pas), z(HAUT($("#biblio")), f)];
-  if (page === "bienfaits") return vb && zA && [z(0, PB.fin * vb.pas), z(zA.haut, zA.haut + PA.fin * zA.pas), z(HAUT($("#portes")), f)];
+  if (page === "bienfaits") return vb && zA && [z(0, PB.fin * vb.pas), z(zA.haut, zA.haut), z(HAUT($("#portes")), f)];
   if (page !== "calendrier" || !ro) return null;
   const S = $("#semaine"), F = $("#fetes"), K = $("#course-livre"), T = $("#livre>h3"), k = HAUT(K), c = k + K.offsetHeight - innerHeight, p = $("#livre").classList.contains("pose") ? 0 : (K.offsetHeight - $("#lutrin").offsetHeight) / LIVRE.NB, pied = e => HAUT(e) + e.offsetHeight - innerHeight;
   return [z(0, HAUT(ro.duo ? $("#mur9") : S) - innerHeight), ...ro.duo ? [z(HAUT($("#mur9")), pied($("#mur9"))), z(HAUT(S), pied(S)), ...F.hidden ? [] : [z(HAUT(F), pied(F))]] : [z(HAUT(S), HAUT($("#livre")) + 24 - innerHeight)], ...T && p ? [z(HAUT(T) - 84, 0), z(k + p, c)] : [z(T ? HAUT(T) - 84 : k, c)]];
 }
 function glisseVers(y){                                        // la page glisse toute seule jusqu'à y, en souplesse ; le moindre geste l'arrête
-  cancelAnimationFrame(versR); const a = scrollY, d = Math.min(FINP(), y) - a, T = Math.min(1250, 700 + .7 * Math.abs(d)); let t0 = 0;
+  cancelAnimationFrame(versR); const a = scrollY, d = Math.min(FINP(), y) - a; versS = Math.sign(d); if (Math.abs(d) < 1){ versR = 0; return; } const T = Math.min(1250, 700 + .7 * Math.abs(d)); let t0 = 0;
   const pas = t => { t0 = t0 || t; const k = Math.min(1, (t - t0) / T); scrollTo(0, a + d * Math.min(1, (1 - (1 + 7 * k) * Math.exp(-7 * k)) / .9927)); versR = k < 1 ? requestAnimationFrame(pas) : 0; }; versR = requestAnimationFrame(pas);
 }
 function cale(){
@@ -2146,14 +2203,58 @@ function cale(){
   for (let n = 1; n < Z.length; n++){ const a = Z[n - 1][1], b = Z[n][0]; if (y > a + 2 && y < b - 2) return glisseVers(suivant((y - a) / (b - a), b - a) ? b : a); }
 }
 const attend = () => { clearTimeout(calT); calT = setTimeout(cale, 90); };
-addEventListener("scroll", attend, {passive: true}); addEventListener("wheel", () => { doigtB = false; }, {passive: true}); addEventListener("touchstart", () => { doigtB = true; }, {passive: true});
-for (const e of ["wheel", "touchstart", "mousedown", "keydown"]) addEventListener(e, () => { cancelAnimationFrame(versR); versR = 0; }, {passive: true, capture: true});
+addEventListener("scroll", attend, {passive: true}); addEventListener("touchstart", () => { doigtB = true; }, {passive: true});
+for (const e of ["touchstart", "mousedown", "keydown"]) addEventListener(e, () => { cancelAnimationFrame(versR); versR = 0; }, {passive: true, capture: true});
 for (const e of ["touchend", "touchcancel"]) addEventListener(e, () => { if (tenu) return; attend(); reveilH(); if (page === "calendrier") LIVRE.reveille(); }, {passive: true});
-/* flèches haut et bas du clavier : d'un endroit à l'autre */
-function pasZ(d){
-  const Z = calme.matches ? null : zones(), y = scrollY; if (!Z || page === "calendrier" && LIVRE.pas(d)) return !!Z; let n = Z.findIndex(z => y <= z[1] + 2); if (n < 0) n = Z.length - 1;
-  if (d > 0 ? y < Z[n][1] - 2 && y >= Z[n][0] - 2 : y > Z[n][0] + 2) return false; const m = Z[n + (d > 0 && y < Z[n][0] - 2 ? 0 : d)]; if (!m) return false; glisseVers(d > 0 ? m[0] : m[1]); return true;
+
+/* ---------- Un geste, un pas : à la molette, au pavé tactile, au doigt ou au clavier, on va d'un arrêt au suivant, jamais plus loin ---------- */
+/* où mène un pas dans le sens d : [d'ici, jusque-là, 1 si l'écran reste fixe]. Rien quand la page défile librement */
+function pas9(d){
+  const y = scrollY, Z = zones(); if (!Z) return null;
+  if (page === "bienfaits" && y <= PB.fin * vb.pas + 2){ const lieu = n => n ? (PB.D[n] + .1) * vb.pas + 1 : 0, n = Math.round(PB.etat(Math.min(PB.fin, y / vb.pas))); return n + d < 0 ? null : n + d > NB ? [y, zA.haut] : [lieu(n), lieu(n + d), 1]; }
+  if (page === "histoire" && y <= ARRETS[FIN] * sc.pas + 2){ const p = y / sc.pas, n = ARRETS.reduce((m, a, j) => Math.abs(a - p) < Math.abs(ARRETS[m] - p) ? j : m, 0); return n + d < 0 ? null : n + d > FIN ? [y, Z[1][0]] : [ARRETS[n] * sc.pas, ARRETS[n + d] * sc.pas, 1]; }
+  const l = page === "calendrier" && LIVRE.pas9(d); if (l) return l;
+  let n = Z.findIndex(z => y <= z[1] + 2); if (n < 0) n = Z.length - 1; const [a, b] = Z[n], v = Z[n + d];
+  if (y < a - 2) return [y, d > 0 ? a : Z[n - 1] ? Z[n - 1][1] : 0];
+  return (d > 0 ? y < b - 2 : y > a + 2) || !v ? null : [y, d > 0 ? v[0] : v[1]];
 }
+/* on est encore en chemin dans ce sens : ce geste-là n'ajoute rien */
+function enRoute(d){
+  if (versR) return versS === d;
+  if (page === "bienfaits" && scrollY <= PB.fin * vb.pas + 2) return !!saut || (PB.etat(Math.min(PB.fin, scrollY / vb.pas)) - PB.etat(bs)) * d > .3;
+  if (page === "histoire" && scrollY <= ARRETS[FIN] * sc.pas + 2) return (etat(cibleH()) - etat(hs)) * d > .3;
+  return page === "calendrier" && LIVRE.occupe(d);
+}
+const rends = c => { if (c[2]){ scrollTo(0, c[1]); if (page === "bienfaits") reveil(); else if (page === "histoire") reveilH(); else LIVRE.reveille(); } else glisseVers(c[1]); };
+function avance(d){ const c = calme.matches ? null : pas9(d); if (!c) return false; if (!enRoute(d)){ sensB = d; rends(c); } return true; }
+/* un coup de molette, si fort soit-il, est un seul geste : tant que son élan retombe, rien de neuf. Un nouveau geste : un silence, un autre sens, ou une reprise franche */
+const MOL = {t: 0, v: 0, haut: 0, bas: 0, pas: 0, sens: 0, ou: 0, arme: false}, pointsM = e => e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode ? innerHeight : 1);
+function neufM(x, t){                 // t : l'heure du geste lui-même, même si la page a pris un peu de retard
+  const dt = t - MOL.t, s = Math.sign(x); x = Math.abs(x); MOL.t = t; MOL.v = MOL.v * Math.exp(-dt / 110) + x; let n = dt > 180 || s !== MOL.sens;
+  if (!n && MOL.v >= MOL.haut) MOL.haut = MOL.bas = MOL.v; else if (!n){ MOL.bas = Math.min(MOL.bas, MOL.v); n = MOL.bas < MOL.haut * .5 && MOL.v > MOL.bas * 1.9 + 40; }
+  if (!n && t - MOL.pas > 2600 && MOL.v > MOL.haut * .6) n = true;                          // la molette tourne toujours : on continue, un arrêt après l'autre
+  MOL.sens = s; if (n){ MOL.haut = MOL.bas = MOL.v = x; MOL.pas = t; } return n;
+}
+addEventListener("wheel", e => {
+  doigtB = false; if (e.ctrlKey || calme.matches || SALLE.open || page === "prier" || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+  const x = pointsM(e), d = Math.sign(x), neuf = neufM(x, e.timeStamp || performance.now()), c = pas9(d);
+  if (c){ e.preventDefault(); if (neuf) MOL.arme = true; if (MOL.arme && MOL.v > 9 && !enRoute(d)){ MOL.arme = false; sensB = d; rends(c); } return; }
+  if (versR){ cancelAnimationFrame(versR); versR = 0; } const Z = zones(), y = scrollY, n = Z ? Z.findIndex(z => y >= z[0] - 2 && y <= z[1] + 2) : -1; if (n < 0 || !Z[n + d]) return;
+  if (neuf) MOL.ou = y; MOL.ou = (d > 0 ? Math.max : Math.min)(MOL.ou, y) + x; const bord = Z[n][d > 0 ? 1 : 0]; if ((MOL.ou - bord) * d > 0){ e.preventDefault(); MOL.arme = false; glisseVers(bord); }      // la page défile, puis s'arrête au bord de la partie
+}, {passive: false});
+/* au doigt : l'image suit un peu, puis va d'elle-même à l'arrêt suivant, ou revient */
+let T9 = null, Z9 = null;
+addEventListener("touchstart", e => { const t = e.touches[0]; T9 = e.touches.length > 1 || calme.matches || SALLE.open || page === "prier" ? null : {x: t.clientX, y: t.clientY, L: [], mode: 0}; const Z = T9 && zones(), y = scrollY; Z9 = Z && Z.find(z => y >= z[0] - 2 && y <= z[1] + 2 && z[1] > z[0] + 4) || null; }, {passive: true});
+addEventListener("touchmove", e => {
+  const q = T9; if (!q || q.mode === 2 || e.touches.length > 1) return; const t = e.touches[0], dy = q.y - t.clientY, dx = q.x - t.clientX;
+  if (!q.mode){ if (!dy && !dx) return; const d = Math.sign(dy); q.c = Math.abs(dy) > Math.abs(dx) && pas9(d); if (!q.c || !e.cancelable){ q.mode = 2; return; } q.d = d; q.mode = enRoute(d) ? 3 : 1; q.y = t.clientY; Z9 = null; return void e.preventDefault(); }
+  e.preventDefault(); if (q.mode === 3) return; q.L.push([performance.now(), dy]); if (q.L.length > 6) q.L.shift(); const [a, b] = q.c, f = Math.max(0, Math.min(.42, dy * q.d / Math.abs(b - a))); q.fait = dy * q.d; sensB = q.d; scrollTo(0, a + (b - a) * f);
+}, {passive: false});
+for (const n of ["touchend", "touchcancel"]) addEventListener(n, e => {
+  const q = T9; if (e.touches.length || !q) return; T9 = null; if (q.mode !== 1) return; const [t0, y0] = q.L[0] || [0, 0], [t1, y1] = q.L[q.L.length - 1] || [1, 0], v = performance.now() - t1 > 90 ? 0 : (y1 - y0) / Math.max(1, t1 - t0) * q.d;
+  if (n === "touchend" && (q.fait > 34 || q.fait > 7 && v > .28)) rends(q.c); else rends([q.c[1], q.c[0], q.c[2]]);
+}, {passive: true});
+addEventListener("scroll", () => { if (Z9 && !tenu && !versR && doigtB && page !== "prier"){ const y = scrollY, b = Math.max(Z9[0], Math.min(Z9[1], y)); if (Math.abs(b - y) > 1 && b !== FINP()) scrollTo(0, b); } }, {passive: true});      // l'élan d'une partie s'arrête à son bord
 
 /* ---------- La bibliothèque : les sources de l'histoire, à la bougie ---------- */
 /* le titre, l'auteur, l'adresse, le contour du livre dans le tableau (900 x 1002), le pied de la flamme */
@@ -2215,7 +2316,7 @@ for (const b of ETIQ){ const t = b.getAttribute("aria-label") || b.textContent; 
   b.addEventListener("pointerdown", e => { if (!e.button) b.classList.add("presse"); }); for (const e of ["pointerup", "pointercancel", "pointerleave", "blur"]) b.addEventListener(e, () => b.classList.remove("presse")); }
 function etiquettes(){                                       // le texte des boutons reçoit lui aussi les vraies lettres du copiste
   if (!plume.pret) return; for (const b of ETIQ){ const s = b.querySelector(".say"), r = s.getBoundingClientRect(), m = 8, cle = [r.width.toFixed(1), r.height.toFixed(1), devicePixelRatio] + ""; if (!r.width || b.dataset.cle === cle && b.classList.contains("peint")) continue; b.dataset.cle = cle;
-    let c = s.querySelector("canvas"); if (!c) s.append(c = document.createElement("canvas")); b.classList.remove("peint"); pose4(c, -m, -m, r.width + 2 * m, r.height + 2 * m); trace(b, c, {left: r.left - m, top: r.top - m, width: r.width + 2 * m, height: r.height + 2 * m}); b.classList.add("peint"); }
+    let c = s.querySelector("canvas"); if (!c){ s.append(c = document.createElement("canvas")); if (REVIENT) REVIENT.observe(c); } b.classList.remove("peint"); pose4(c, -m, -m, r.width + 2 * m, r.height + 2 * m); trace(b, c, {left: r.left - m, top: r.top - m, width: r.width + 2 * m, height: r.height + 2 * m}); b.classList.add("peint"); }
 }
 Promise.all([document.fonts ? document.fonts.ready : 0, ...plume.im.map(i => i.decode()), ...ETIQ.map(b => b.querySelector("img").decode().catch(() => 0))]).then(() => requestAnimationFrame(() => { for (const b of ETIQ) b.dataset.cle = ""; etiquettes(); }), () => {});
 
@@ -2226,16 +2327,16 @@ const marque = v => { document.querySelectorAll("nav a").forEach(a => a.hash ===
 /* ce qu'il faut pour ouvrir une page sans rien voir arriver ; puis ce qui viendra quand on descendra */
 const peintes = L => L.map(f => prepare("images/" + f + ".webp")), posees = L => L.map(f => voit("images/" + f + ".webp")), couche9 = () => innerWidth >= 560 && innerWidth / innerHeight > 1.3;
 const ESSENTIEL = {
-  prier: () => posees(["chapelet-md", "chapelet-eteint", "velin-boucle", "velin-page", "filet", "or", "fleurettes-" + SERIE[set], ...marges9(SERIE[set])]),
-  bienfaits: () => [...peintes(["veillee-0", "flammes", "table", "chapelet-ombre", "chapelet-hd", "brin", "croix-hd", "veillee-6", "volee-6"]), ...posees(["dizaine"])],
-  calendrier: () => [...peintes(["brin", "pieces", "mois-" + (mois.getMonth() + 1)]), ...(m => posees([...[1, 2, 3, 4, 5].map(n => "scene-" + m + n), "lettre-" + m, "signe-" + m, "titre-c", "titre-l", ...PAUME ? [] : [{j: "marge-roses", l: "marge-bleue", d: "marge-oeillets", g: "marge-soucis"}[m]]]))(MYST[duJour(choisi).set])],
-  histoire: () => [...peintes(["chapelet-hd", "velin-boucle", couche9() ? "medaille-large" : "medaille-hd", "brin", "croix-hd"]), ...posees(["grand-D", "velin-page", "filet", "tableau-0", "tableau-1", ...couche9() ? ["rinceau-samedi"] : ["rinceau-oiseau", "rinceau-frise"]])]
+  prier: () => posees(["chapelet-md", "chapelet-eteint", "velin-boucle", "velin-page", "filet", "or", "anneau-" + SERIE[set], "gloire-" + SERIE[set], "fleurettes-" + SERIE[set], ...marges9(SERIE[set])]),
+  bienfaits: () => [...peintes(["veillee-0", "flammes", "table", "chapelet-ombre", "chapelet-hd", "brin", "croix-hd", "veillee-6", "volee-6"]), ...posees(["dizaine", "anneau-g"])],
+  calendrier: () => [...peintes(["brin", "pieces", "mois-" + (mois.getMonth() + 1)]), ...(m => posees([...[1, 2, 3, 4, 5].map(n => "scene-" + m + n), "lettre-" + m, "signe-" + m, "anneau-" + m, "titre-c", "titre-l", ...PAUME ? [] : [{j: "marge-roses", l: "marge-bleue", d: "marge-oeillets", g: "marge-soucis"}[m]]]))(MYST[duJour(choisi).set])],
+  histoire: () => [...peintes(["chapelet-hd", "velin-boucle", couche9() ? "medaille-large" : "medaille-hd", "brin", "croix-hd", "queue", "queue-croix"]), ...posees(["grand-D", "velin-page", "filet", "tableau-0", "tableau-1", ...couche9() ? ["rinceau-samedi"] : ["rinceau-oiseau", "rinceau-frise"]])]
 };
 const RESTE = ["veillee-0", "volee-6", "veillee-6"].map(f => "images/" + f + ".webp");
 const ENSUITE = {
-  prier: () => ["j", "l", "d", "g"].map(m => () => Promise.all(posees(["fleurettes-" + m, "bouts-" + m, "signe-" + m, ...marges9(m)]))),
-  bienfaits: () => [...PAUME ? [] : [["veillee-3", "volee-3"], ["veillee-1", "volee-1", "veillee-7"], ["veillee-4", "volee-4"], ["veillee-2", "volee-2"], ["veillee-5"]].map(L => () => Promise.all(peintes(L))), () => Promise.all(posees(["titre-q", "titre-l", "titre-m", "titre-j", "velin-page", "filet", "marge-soucis"])), () => Promise.all(posees(["porte-mal", "porte-corps", "porte-peines", "porte-leon"])), () => Promise.all(posees(["porte-marie", "porte-miracles", "porte-promesses"]))],
-  calendrier: () => [() => Promise.all(posees(["paon", ...[0, 1, 2, 3].map(k => "page-" + ((mois.getMonth() + k) % 12 + 1))])), () => Promise.all(peintes(["crucifix", "mois-" + ((mois.getMonth() + 1) % 12 + 1), "mois-" + ((mois.getMonth() + 11) % 12 + 1)])), ...["j", "l", "d", "g"].map(m => () => Promise.all(posees(["lettre-" + m, "signe-" + m]))), () => Promise.all(posees(["marge-roses", "marge-bleue", "marge-oeillets", "marge-soucis"])), ...["j", "l", "d", "g"].map(m => () => Promise.all(posees([1, 2, 3, 4, 5].map(n => "scene-" + m + n)))), ...PAUME ? [] : [4, 5, 6, 7, 8, 9, 10, 11].map(k => () => voit(`images/page-${(mois.getMonth() + k) % 12 + 1}.webp`))],
+  prier: () => ["j", "l", "d", "g"].map(m => () => Promise.all(posees(["anneau-" + m, "gloire-" + m, "fleurettes-" + m, "bouts-" + m, "signe-" + m, ...marges9(m)]))),
+  bienfaits: () => [...PAUME ? [] : [["veillee-3", "volee-3"], ["veillee-1", "volee-1", "veillee-7"], ["veillee-4", "volee-4"], ["veillee-2", "volee-2"], ["veillee-5"]].map(L => () => Promise.all(peintes(L))), () => Promise.all(posees(["titre-q", "titre-l", "titre-m", "titre-j", "velin-page", "filet", "sceau-1", "sceau-2", "sceau-3", "sceau-4", "fleurettes-j", "fleurettes-l", "fleurettes-d", "fleurettes-g", "marge-soucis"])), () => Promise.all(posees(["porte-mal", "porte-corps", "porte-peines", "porte-leon"])), () => Promise.all(posees(["porte-marie", "porte-miracles", "porte-promesses"]))],
+  calendrier: () => [() => Promise.all(posees([PAUME ? "monture-v" : "monture", "paon", ...[0, 1, 2, 3].map(k => "page-" + ((mois.getMonth() + k) % 12 + 1))])), () => Promise.all(peintes(["crucifix", "mois-" + ((mois.getMonth() + 1) % 12 + 1), "mois-" + ((mois.getMonth() + 11) % 12 + 1)])), ...["j", "l", "d", "g"].map(m => () => Promise.all(posees(["lettre-" + m, "signe-" + m, "anneau-" + m]))), () => Promise.all(posees(["marge-roses", "marge-bleue", "marge-oeillets", "marge-soucis"])), ...["j", "l", "d", "g"].map(m => () => Promise.all(posees([1, 2, 3, 4, 5].map(n => "scene-" + m + n)))), ...PAUME ? [] : [4, 5, 6, 7, 8, 9, 10, 11].map(k => () => voit(`images/page-${(mois.getMonth() + k) % 12 + 1}.webp`))],
   histoire: () => [...Array(11)].map((_, n) => () => voit(`images/tableau-${n + 2}${!couche9() && (n === 8 || n === 10) ? "t" : ""}.webp`)).concat(() => voit("images/biblio.webp"))
 };
 const PRET = {}, FILE = []; let ouvriers = 0;
@@ -2243,7 +2344,7 @@ function essentiel(v){
   if (PRET[v]) return PRET[v]; const p = PRET[v] = Promise.all(ESSENTIEL[v]()).then(() => { if (v === "bienfaits"){ ambre(); bois($("#lueur").getContext("2d")); } else if (v === "histoire") coulisse(); }).catch(() => 0).then(() => { p.fini = true; }); return p;
 }
 function ouvrier(){ while (ouvriers < 2 && FILE.length){ ouvriers++; Promise.resolve().then(FILE.shift()).catch(() => 0).then(() => { ouvriers--; ouvrier(); }); } }
-const arrive = () => { if (page === "bienfaits"){ if (vb && !br) reveil(); } else if (page === "calendrier" && ro){ animeC(); if (glisse) peintS(); peintFetes(); LIVRE.reveille(); } };
+const arrive = () => { if (page === "bienfaits"){ if (vb && !br) reveil(); } else if (page === "calendrier" && ro){ animeC(); peintS(); peintFetes(); LIVRE.reveille(); } };
 /* Histoire se met en place derrière le décor : la mise en page, les textes du copiste, et quelques images de répétition pour que la carte graphique connaisse son rôle */
 const BARRE = (() => { const d = document.createElement("div"); d.style.cssText = "position:absolute;width:90px;height:90px;overflow:scroll;visibility:hidden"; document.body.append(d); const b = d.offsetWidth - d.clientWidth; d.remove(); return b; })();
 const derriere = e => { e.style.setProperty("--lp", innerWidth - BARRE + "px"); e.classList.add("coulisse"); e.hidden = false; };
@@ -2263,8 +2364,8 @@ function ouvre(v){                                           // le curseur part 
 function installe(v){
   const change = v !== page; page = v; if (SALLE.open) SALLE.close(); rentre(); for (const e of document.querySelectorAll("main>section.coulisse")) e.classList.remove("coulisse");
   document.documentElement.dataset.p = v; $("#stage").hidden = v !== "prier"; $("#bien").hidden = v !== "bienfaits"; $("#cal").hidden = v !== "calendrier"; $("#hist").hidden = v !== "histoire";
-  marque(v); panneau(false); if (change){ vb = zA = saut = ro = sm = null; hs = hv = allume = bs = bv = as = av = ac = 0; sensB = 1; posC = -1; glisse = 0; feuille = -1; scrollTo(0, 0); }
-  if (PAUME && change){ const g = new Set(["veillee-0", "flammes", "table", "chapelet-ombre", "chapelet-hd", "brin", "croix-hd", "veillee-6", "volee-6", "velin-boucle", "medaille-large", "medaille-hd", "pieces"].map(f => "images/" + f + ".webp")); for (const f of Object.keys(POT)) if (!g.has(f) && !(v === "calendrier" && /mois-|crucifix/.test(f))) jette(f); }
+  marque(v); panneau(false); if (change){ vb = zA = saut = ro = sm = null; hs = hv = allume = bs = bv = jourA = ondeA = venu = 0; pris = -1; LUS.clear(); for (const f of FE){ f.p = f.vp = f.a = f.va = f.x = f.y = 0; f.b = .36; f.v.classList.remove("lu"); } $("#ciel").classList.remove("lus9", "jour9"); sensB = 1; posC = -1; feuille = -1; scrollTo(0, 0); }
+  if (PAUME && change){ const g = new Set(["veillee-0", "flammes", "table", "chapelet-ombre", "chapelet-hd", "brin", "croix-hd", "veillee-6", "volee-6", "velin-boucle", "medaille-large", "medaille-hd", "pieces", "queue", "queue-croix"].map(f => "images/" + f + ".webp")); for (const f of Object.keys(POT)) if (!g.has(f) && !(v === "calendrier" && /mois-|crucifix/.test(f))) jette(f); }
   if (v === "prier"){ dessine(); rendre(); } else if (v === "calendrier") calendrier(); else if (v === "bienfaits") monteBien(); else { montreT = 3; monteHist(); BIBLIO.monte(); const f = () => { if (--montreT > 0) requestAnimationFrame(f); else if (sc && !hr && page === "histoire") peint(); }; requestAnimationFrame(f); } etiquettes();
   cielOuJour(); if (change) FILE.unshift(...PAUME ? v === "calendrier" ? ["j", "l", "d", "g"].map(m => () => Promise.all(posees(["lettre-" + m, "signe-" + m, "scene-" + m + 1]))) : [] : ENSUITE[v]()); if (document.documentElement.classList.contains("leve")) ouvrier();
 }

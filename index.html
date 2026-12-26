@@ -268,7 +268,8 @@ body:not(.large) #orne img{display:block}body:not(.large) #orne .haut{left:calc(
 #livre :is(.face,.feuillet){position:absolute;inset:0;overflow:hidden;border-radius:2px 5px 5px 2px;background:#efe4c8}
 #livre :is(.face,.feuillet) img{position:absolute;inset:0;width:100%;height:100%}
 #livre :is(.face,.feuillet)::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,#3b210c66,#3b210c24 2.5%,#3b210c00 9%);box-shadow:inset 0 0 0 1px #0002}
-#livre .face img{transform-origin:0 0}#pierre{position:absolute;left:0;top:0;z-index:4;visibility:hidden;pointer-events:none;will-change:transform}#feuille.pierre{cursor:none}
+#livre .face img{transform-origin:0 0}#verre{position:absolute;left:0;top:0;z-index:4;border-radius:50%;pointer-events:none;background:#1f4196 0 0/100% no-repeat;box-shadow:inset 0 0 0 1.4px #fff8e6b3,inset 7px 9px 16px #ffffff4d,inset -8px -10px 22px #2b190a73,0 12px 24px #2b190a80}
+#pierre{position:absolute;left:0;top:0;z-index:4;visibility:hidden;pointer-events:none;will-change:transform}#feuille.pierre{cursor:none}
 #livre .feuillet{transform-origin:0 50%;backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform;animation:tourne .95s var(--r,0s) cubic-bezier(.45,.05,.4,1) both}#livre .feuillet::after{background:linear-gradient(90deg,#2b1608,#2b160833);animation:assombrit .95s var(--r,0s) cubic-bezier(.45,.05,.4,1) both}
 #livre .revient,#livre .revient::after{animation-direction:reverse}
 @keyframes tourne{to{transform:rotateY(-104deg)}}@keyframes assombrit{from{opacity:0}to{opacity:.5}}
@@ -2129,10 +2130,16 @@ void main(){
     const u = n => w.getUniformLocation(P, n); return GL9 = {w, c: u("c"), k: u("k"), z: u("z"), f: u("f"), n: u("n"), B: u("B"), page: ""};
   }
   LO.addEventListener("webglcontextlost", e => { e.preventDefault(); GL9 = null; }); LO.addEventListener("webglcontextrestored", () => { GL9 = null; reveille(); });
+  let VERRE = null;
+  function verre9(f){
+    if (!VERRE){ if (f <= .01) return; CORPS.append(VERRE = Object.assign(document.createElement("div"), {id: "verre", ariaHidden: "true"})); } const s = VERRE.style, R = g.pierre * .94, z = 1 + (g.zoom - 1) * f;
+    s.visibility = f > .01 ? "visible" : "hidden"; if (f <= .01) return; s.opacity = Math.min(1, f * 3); s.width = s.height = 2 * R + "px"; s.transform = `translate(${(M.x * g.bw - R).toFixed(2)}px,${(M.y * g.bh - R).toFixed(2)}px) scale(${(.72 + .28 * f).toFixed(4)})`;
+    s.backgroundImage = `url("${src(feuille)}")`; s.backgroundSize = `${(g.bw * z).toFixed(1)}px ${(g.bh * z).toFixed(1)}px`; s.backgroundPosition = `${(R - M.x * g.bw * z).toFixed(2)}px ${(R - M.y * g.bh * z).toFixed(2)}px`;
+  }
   function pose9(){                                          // le cristal lit la page ouverte, en grand
-    const G = cristal(), f = Math.max(0, Math.min(1, M.f)); if (!G){ const z = (g.zoom - 1) * f; I.style.transform = z ? `translate(${(-z * M.x * 100).toFixed(3)}%,${(-z * M.y * 100).toFixed(3)}%) scale(${(1 + z).toFixed(4)})` : ""; return; }
+    const G = cristal(), f = Math.max(0, Math.min(1, M.f)); if (!G) return verre9(f);
     LO.style.visibility = f > .01 ? "visible" : "hidden"; if (f <= .01) return; const {w} = G, v = VOIT[src(feuille)]; if (!v || !v.i.naturalWidth) return;
-    if (G.page !== src(feuille)){ G.page = src(feuille); w.pixelStorei(w.UNPACK_FLIP_Y_WEBGL, false); w.texImage2D(w.TEXTURE_2D, 0, w.RGB, w.RGB, w.UNSIGNED_BYTE, v.i); const g2 = window.WebGL2RenderingContext && w instanceof WebGL2RenderingContext; if (g2) w.generateMipmap(w.TEXTURE_2D); w.texParameteri(w.TEXTURE_2D, w.TEXTURE_MIN_FILTER, g2 ? w.LINEAR_MIPMAP_LINEAR : w.LINEAR); w.texParameteri(w.TEXTURE_2D, w.TEXTURE_MAG_FILTER, w.LINEAR); w.texParameteri(w.TEXTURE_2D, w.TEXTURE_WRAP_S, w.CLAMP_TO_EDGE); w.texParameteri(w.TEXTURE_2D, w.TEXTURE_WRAP_T, w.CLAMP_TO_EDGE); }
+    if (G.page !== src(feuille)){ G.page = src(feuille); w.pixelStorei(w.UNPACK_FLIP_Y_WEBGL, false); try { w.texImage2D(w.TEXTURE_2D, 0, w.RGB, w.RGB, w.UNSIGNED_BYTE, v.i); } catch (e){ sansGL = true; GL9 = null; LO.remove(); return verre9(f); } const g2 = window.WebGL2RenderingContext && w instanceof WebGL2RenderingContext; if (g2) w.generateMipmap(w.TEXTURE_2D); w.texParameteri(w.TEXTURE_2D, w.TEXTURE_MIN_FILTER, g2 ? w.LINEAR_MIPMAP_LINEAR : w.LINEAR); w.texParameteri(w.TEXTURE_2D, w.TEXTURE_MAG_FILTER, w.LINEAR); w.texParameteri(w.TEXTURE_2D, w.TEXTURE_WRAP_S, w.CLAMP_TO_EDGE); w.texParameteri(w.TEXTURE_2D, w.TEXTURE_WRAP_T, w.CLAMP_TO_EDGE); }
     const R = g.pierre, t = Math.round(R * 2.6), D = Math.min(3, g.D * 1.15), n = Math.ceil(t * D); if (LO.width !== n){ LO.width = LO.height = n; LO.style.width = LO.style.height = t + "px"; }
     LO.style.transform = `translate(${(M.x * g.bw - t / 2).toFixed(2)}px,${(M.y * g.bh - t / 2).toFixed(2)}px) scale(${(.72 + .28 * f).toFixed(4)})`; const e = .72 + .28 * f;
     w.viewport(0, 0, n, n); w.uniform2f(G.c, M.x, M.y); w.uniform2f(G.k, R * e / g.bw, R * e / g.bh); w.uniform1f(G.z, g.zoom); w.uniform1f(G.f, f); w.uniform1f(G.n, 1.6 / (R * D)); w.uniform3f(G.B, .10, .21, .50); w.clearColor(0, 0, 0, 0); w.clear(w.COLOR_BUFFER_BIT); w.drawArrays(w.TRIANGLE_STRIP, 0, 4);

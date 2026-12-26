@@ -29,7 +29,7 @@
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}html{overscroll-behavior:none;touch-action:manipulation}
 /* rien ne se sélectionne ni ne se tire : ni le texte, ni les images */
-html{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}a{-webkit-touch-callout:default}img,a{-webkit-user-drag:none}
+html{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}a{-webkit-touch-callout:default}img,a{-webkit-user-drag:none}
 /* le lever de rideau : la page apparaît d'un seul coup, quand tout ce qu'on va voir est prêt. Si la connexion est lente, le logo s'allume en attendant */
 main{transition:opacity .75s ease-out}html:not(.leve) main{opacity:.002;will-change:opacity;animation:secours 0s 12s forwards}@keyframes secours{to{opacity:1}}
 #patience{position:fixed;left:50%;top:46%;width:74px;height:99px;margin:-50px 0 0 -37px;pointer-events:none;opacity:0;animation:patience 1.1s 1s ease-out forwards;transition:opacity .4s}.leve #patience{opacity:0!important;animation:none}#patience ellipse{animation:grain9 2.4s calc(1.2s + var(--n)*.16s) ease-in-out infinite}@keyframes patience{to{opacity:1}}@keyframes grain9{0%,60%,100%{opacity:.38}25%{opacity:1}}
@@ -768,20 +768,37 @@ const vierge = (w, h) => Object.assign(document.createElement("canvas"), {width:
 const TEMOIN = vierge(1, 1).getContext("2d", {willReadFrequently: true}), force = c => { try { TEMOIN.drawImage(c, 0, 0, 1, 1); TEMOIN.getImageData(0, 0, 1, 1); } catch(e){} };      // oblige la carte graphique à finir tout de suite
 const POT = {}, VOIT = {}; let presse = 0;                          // presse : quelqu'un attend, on ne remet rien à plus tard
 function pyramide(a){ const N = [a]; while (N.length < 6 && Math.max(a.width, a.height) > 240){ const b = vierge(a.width / 2, a.height / 2); b.getContext("2d").drawImage(a, 0, 0, b.width, b.height); N.push(a = b); } force(a); N[0].n = N; return N[0]; }
+const trame = () => new Promise(f => { let fait = false; const g = () => { if (!fait){ fait = true; f(); } }; requestAnimationFrame(g); setTimeout(g, 70); });
+const PRES = PAUME ? {"images/chapelet-hd.webp": [340, 2200, 1660, 1712]} : {}, finesse = (f, W, H) => !PAUME || W * H < 1.5e6 || f === "images/veillee-1.webp" ? 1 : PRES[f] ? .5 : Math.min(1, Math.max(.5, .25 * (devicePixelRatio || 1)));
+/* une image prête à peindre : ses tailles, de la plus grande à la plus petite. i : l'image ouverte (peut-être déjà réduite) ; W, H : ses vraies dimensions ; gros : le morceau à garder en pleine taille */
+async function pyramide9(f, i, W, H, gros){
+  const k = finesse(f, W, H), N = []; let a = vierge(W * k, H * k); const x = a.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(i, 0, 0, a.width, a.height); N.push(a); let pres = null;
+  if (PRES[f]){ const [X, Y, l, m] = PRES[f]; pres = Object.assign(vierge(l, m), {X0: X, Y0: Y}); if (!presse) await trame(); pres.getContext("2d").drawImage(gros || i, gros ? 0 : -X, gros ? 0 : -Y); }
+  while (N.length < 6 && Math.max(a.width, a.height) > 240){ if (!presse) await trame(); const b = vierge(a.width / 2, a.height / 2); b.getContext("2d").drawImage(a, 0, 0, b.width, b.height); N.push(a = b); }
+  if (!presse) await trame(); force(a); return k < 1 ? {width: W, height: H, n: N, pres} : Object.assign(N[0], {n: N, pres});
+}
+let OUV = null, nOuv = 0; const ATT = new Map();
+function ouvreImage(f){
+  if (OUV === null) try { if (location.protocol === "file:") throw 0; const w = new Worker(URL.createObjectURL(new Blob(["postMessage([0]);onmessage=async e=>{const [n,u,p]=e.data;try{const r=await fetch(u);if(!r.ok)throw 0;let b=await createImageBitmap(await r.blob()),g=null;const W=b.width,H=b.height,k=W*H<1.5e6?1:e.data[3];if(p)g=await createImageBitmap(b,p[0],p[1],p[2],p[3]);if(k<1){const q=await createImageBitmap(b,{resizeWidth:Math.round(W*k),resizeHeight:Math.round(H*k),resizeQuality:'high'});b.close();b=q}postMessage([n,b,W,H,g],g?[b,g]:[b])}catch(x){postMessage([n])}}"], {type: "text/javascript"}))); let vit = false; setTimeout(() => { if (!vit) w.onerror(); }, 1200); w.onmessage = e => { vit = true; const [n, b, W, H, g] = e.data, a = ATT.get(n); if (!a){ if (b) b.close(); if (g) g.close(); return; } ATT.delete(n); b ? a[0]([b, W, H, g]) : a[1](); }; w.onerror = () => { OUV = false; for (const a of ATT.values()) a[1](); ATT.clear(); }; OUV = w; } catch(e){ OUV = false; }
+  if (!OUV) return Promise.reject(); const n = ++nOuv; return new Promise((bon, mal) => { ATT.set(n, [bon, mal]); OUV.postMessage([n, new URL(f, location.href).href, PRES[f], finesse(f, 9e3, 9e3)]); setTimeout(() => { if (ATT.delete(n)) mal(); }, 9000); });
+}
 function prepare(f){
   if (POT[f]) return POT[f].fini; const q = POT[f] = {toile: null};
-  return q.fini = fetch(f).then(x => x.ok ? x.blob() : Promise.reject()).then(b => createImageBitmap(b)).catch(() => { const i = new Image(); i.src = f; return i.decode().then(() => i); })
-    .then(i => new Promise(bon => { const range = () => { if (POT[f] === q){ const c = vierge(i.width, i.height); c.getContext("2d").drawImage(i, 0, 0); q.toile = pyramide(c); } if (i.close) i.close(); bon(q.toile); if (q.toile) arrive(); }; presse ? range() : oisif(range); }))
+  return q.fini = ouvreImage(f).catch(() => fetch(f).then(x => x.ok ? x.blob() : Promise.reject()).then(b => createImageBitmap(b)).catch(() => { const i = new Image(); i.src = f; return i.decode().then(() => i); }).then(i => [i, i.width, i.height]))
+    .then(([i, W, H, g]) => new Promise(bon => { const range = async () => { if (POT[f] === q) try { const t = await pyramide9(f, i, W, H, g); if (POT[f] === q) q.toile = t; else vide9(t); } catch(e){} for (const b of [i, g]) if (b && b.close) b.close(); if (!q.toile && POT[f] === q) delete POT[f]; bon(q.toile); if (q.toile) arrive(); }; presse ? range() : oisif(range); }))
     .catch(() => { setTimeout(() => { if (POT[f] === q) delete POT[f]; }, 4000); return null; });
 }
 const pot = f => { const q = POT[f]; if (q) return q.toile; prepare(f); return null; };
-const jette = f => { const q = POT[f]; if (!q || !q.toile) return; for (const c of q.toile.n) c.width = c.height = 1; delete POT[f]; };
+const vide9 = t => { for (const c of [...t.n, t.pres]) if (c) c.width = c.height = 1; }, jette = f => { const q = POT[f]; if (!q || !q.toile) return; vide9(q.toile); delete POT[f]; };
 const differees = () => { document.querySelectorAll("[data-srcset]").forEach(i => { i.srcset = i.dataset.srcset; i.removeAttribute("data-srcset"); }); document.querySelectorAll("[data-src]").forEach(i => { i.src = i.dataset.src; i.removeAttribute("data-src"); }); };      // les images des autres onglets laissent passer celles qu'on voit d'abord
 const voit = f => (VOIT[f] || (() => { const i = Object.assign(new Image(), {src: f}); return VOIT[f] = {i, fini: i.decode().catch(() => { delete VOIT[f]; })}; })()).fini;
 /* peint une image préparée avec la plus petite de ses tailles qui reste nette. E : points d'écran par unité ; sx, sy, sw, sh : le morceau, en points de l'image entière */
 function tire(c, P, E, sx, sy, sw, sh, x, y, l, m){
   const N = P.n; if (!N) return c.drawImage(P, sx, sy, sw, sh, x, y, l, m);
   const W = P.ref || P.width, H = P.refH || P.height, voulu = l * E / sw * W; let k = 0; while (k < N.length - 1 && voulu <= N[k + 1].width * 1.02) k++;
+  if (P.pres && !k && voulu > N[0].width * 1.02){      // de tout près : le morceau gardé en pleine taille, s'il couvre ce qu'on voit
+    const q = P.pres, a = sw / l, b = sh / m; if (sx + Math.max(0, -x) * a >= q.X0 && sy + Math.max(0, -y) * b >= q.Y0 && sx + Math.min(l, c.canvas.width / E - x) * a <= q.X0 + q.width && sy + Math.min(m, c.canvas.height / E - y) * b <= q.Y0 + q.height) return c.drawImage(q, 0, 0, q.width, q.height, x + (q.X0 - sx) / a, y + (q.Y0 - sy) / b, q.width / a, q.height / b);
+  }
   const i = N[k], u = i.width / W, v = i.height / H; c.drawImage(i, sx * u, sy * v, sw * u, sh * v, x, y, l, m);
 }
 
@@ -2371,9 +2388,17 @@ const ENSUITE = {
   calendrier: () => [() => Promise.all(posees([PAUME ? "monture-v" : "monture", "paon", ...[0, 1, 2, 3].map(k => "page-" + ((mois.getMonth() + k) % 12 + 1))])), () => Promise.all(peintes(["crucifix", "mois-" + ((mois.getMonth() + 1) % 12 + 1), "mois-" + ((mois.getMonth() + 11) % 12 + 1)])), ...["j", "l", "d", "g"].map(m => () => Promise.all(posees(["lettre-" + m, "signe-" + m, "anneau-" + m]))), () => Promise.all(posees(["marge-roses", "marge-bleue", "marge-oeillets", "marge-soucis"])), ...["j", "l", "d", "g"].map(m => () => Promise.all(posees([1, 2, 3, 4, 5].map(n => "scene-" + m + n)))), ...PAUME ? [] : [4, 5, 6, 7, 8, 9, 10, 11].map(k => () => voit(`images/page-${(mois.getMonth() + k) % 12 + 1}.webp`))],
   histoire: () => [...Array(11)].map((_, n) => () => voit(`images/tableau-${n + 2}${!couche9() && (n === 8 || n === 10) ? "t" : ""}.webp`)).concat(() => voit("images/biblio.webp"))
 };
+const AVALE = new Set(), avale = L => () => L.reduce((p, f) => p.then(() => { if (AVALE.has(f) || POT[`images/${f}.webp`] || VOIT[`images/${f}.webp`]) return; AVALE.add(f); return fetch(`images/${f}.webp`, {priority: "low"}).then(x => x.blob()).catch(() => AVALE.delete(f)); }), Promise.resolve());      // fait venir des images sans les ouvrir
+const ECO = () => !!(navigator.connection && navigator.connection.saveData), VIENT = {
+  prier: () => ["j", "l", "d", "g"].map(m => avale([`anneau-${m}`, `gloire-${m}`, `fleurettes-${m}`, `bouts-${m}`, `signe-${m}`, ...marges9(m)])),
+  bienfaits: () => [avale(["veillee-3", "volee-3", "veillee-1", "volee-1", "veillee-7", "veillee-4", "volee-4"]), avale(["veillee-2", "volee-2", "veillee-5", "titre-q", "titre-l", "titre-m", "titre-j", "sceau-1", "sceau-2", "sceau-3", "sceau-4"]), avale(["porte-mal", "porte-corps", "porte-peines", "porte-leon", "porte-marie", "porte-miracles", "porte-promesses"])],
+  calendrier: () => [avale([0, 1, 11].map(k => `page-${(mois.getMonth() + k) % 12 + 1}`)), avale([2, 3, 4, 5, 6].map(k => `page-${(mois.getMonth() + k) % 12 + 1}`)), avale([7, 8, 9, 10].map(k => `page-${(mois.getMonth() + k) % 12 + 1}`))],
+  histoire: () => [avale([2, 3, 4].map(n => `tableau-${n}`)), avale([5, 6, 7, 8, 9].map(n => `tableau-${n}`)), avale([`tableau-${couche9() ? 10 : "10t"}`, "tableau-11", `tableau-${couche9() ? 12 : "12t"}`, "biblio"])]
+};
+const repos = () => !tenu && !versR && !saut && performance.now() - bougeB > 700 && (page !== "bienfaits" || !br) && (page !== "histoire" || !hr), quandCalme = f => new Promise(fin => { const t = () => repos() ? fin(f()) : setTimeout(t, 130); t(); });
 const PRET = {}, FILE = []; let ouvriers = 0;
 function essentiel(v){
-  if (PRET[v]) return PRET[v]; const p = PRET[v] = Promise.all(ESSENTIEL[v]()).then(() => { if (v === "bienfaits"){ ambre(); bois($("#lueur").getContext("2d")); } else if (v === "histoire") coulisse(); }).catch(() => 0).then(() => { p.fini = true; }); return p;
+  if (PRET[v]) return PRET[v]; const p = PRET[v] = Promise.all(ESSENTIEL[v]()).then(() => { if (v === "bienfaits"){ ambre(); bois($("#lueur").getContext("2d")); } else if (v === "histoire") quandCalme(coulisse); }).catch(() => 0).then(() => { p.fini = true; }); return p;
 }
 function ouvrier(){ while (ouvriers < 2 && FILE.length){ ouvriers++; Promise.resolve().then(FILE.shift()).catch(() => 0).then(() => { ouvriers--; ouvrier(); }); } }
 const arrive = () => { if (page === "bienfaits"){ if (vb && !br) reveil(); } else if (page === "calendrier" && ro){ animeC(); peintS(); peintFetes(); LIVRE.reveille(); } };
@@ -2382,12 +2407,12 @@ const BARRE = (() => { const d = document.createElement("div"); d.style.cssText 
 const derriere = e => { e.style.setProperty("--lp", innerWidth - BARRE + "px"); e.classList.add("coulisse"); e.hidden = false; };
 function coulisse(){
   if (page === "histoire" || calme.matches || !plume.pret) return; derriere($("#hist")); enCoulisse = true; monteHist();
-  const S = [.2, .45, .62, .85, 1, 1.5, FIN - .6, FIN - .2]; const suite = () => { if (!enCoulisse || !sc) return; if (!S.length){ hs = 0; return void peint(); } const p = S.shift(), n = Math.min(FIN - 1, Math.floor(p)); hs = mel(ARRETS[n], ARRETS[n + 1], p - n); peint(); force($("#toile")); oisif(suite); }; oisif(suite);
+  const S = [.2, .45, .62, .85, 1, 1.5, FIN - .6, FIN - .2]; const suite = () => { if (!enCoulisse || !sc) return; if (!S.length){ hs = 0; return void peint(); } const p = S.shift(), n = Math.min(FIN - 1, Math.floor(p)); hs = mel(ARRETS[n], ARRETS[n + 1], p - n); peint(); force($("#toile")); quandCalme(() => oisif(suite)); }; oisif(suite);
 }
 function rentre(){ if (!enCoulisse) return; enCoulisse = false; const H = $("#hist"); H.classList.remove("coulisse"); if (page !== "histoire") H.hidden = true; }
 function repete(){                                           // Bienfaits joue ses premiers passages, sans public
   if (page === "bienfaits" || calme.matches || vb) return; const B = $("#bien"); derriere(B); monteBien(); const S = PAUME ? [.2, .5, .75, 1.4] : [.1, .3, .5, .72, 1.3, 1.7, 2.2, 2.5, 2.75, 3.12, 3.5, 3.9, 5.5];
-  return new Promise(fin => { const suite = () => { if (page === "bienfaits" || !vb) return fin(); if (!S.length){ B.classList.remove("coulisse"); B.hidden = true; vb = zA = null; allume = bs = 0; return fin(); } const p = S.shift(), n = Math.floor(p); bs = PB.F[n] + (p - n) * PB.P[n]; allume = 1; peintB(true); force($("#lueur")); oisif(suite); }; oisif(suite); });
+  return new Promise(fin => { const suite = () => { if (page === "bienfaits" || !vb) return fin(); if (!S.length){ B.classList.remove("coulisse"); B.hidden = true; vb = zA = null; allume = bs = 0; return fin(); } const p = S.shift(), n = Math.floor(p); bs = PB.F[n] + (p - n) * PB.P[n]; allume = 1; peintB(true); force($("#lueur")); quandCalme(() => oisif(suite)); }; oisif(suite); });
 }
 function ouvre(v){                                           // le curseur part tout de suite ; la page le suit dès qu'elle est prête
   if (!PAGES.includes(v)) v = "prier"; const n = ++appel; marque(v); if (v === page) return;
@@ -2397,9 +2422,10 @@ function installe(v){
   const change = v !== page; page = v; if (SALLE.open) SALLE.close(); rentre(); for (const e of document.querySelectorAll("main>section.coulisse")) e.classList.remove("coulisse");
   document.documentElement.dataset.p = v; $("#stage").hidden = v !== "prier"; $("#bien").hidden = v !== "bienfaits"; $("#cal").hidden = v !== "calendrier"; $("#hist").hidden = v !== "histoire";
   marque(v); panneau(false); if (change){ vb = zA = saut = ro = sm = null; hs = hv = allume = bs = bv = jourA = ondeA = venu = 0; pris = -1; LUS.clear(); for (const f of FE){ f.p = f.vp = f.a = f.va = f.x = f.y = 0; f.b = .36; f.v.classList.remove("lu"); } $("#ciel").classList.remove("lus9", "jour9"); sensB = 1; posC = -1; feuille = -1; scrollTo(0, 0); }
+  if (PAUME && change && v !== "calendrier"){ for (const e of [$("#perles"), $("#boulier>canvas"), $("#fetes>canvas"), DECOR, VUE]) if (e) e.width = e.height = 1; DECOR.cle = null; VUE.pret = 0; }
   if (PAUME && change){ const g = new Set(["veillee-0", "flammes", "table", "chapelet-ombre", "chapelet-hd", "brin", "croix-hd", "veillee-6", "volee-6", "velin-boucle", "medaille-large", "medaille-hd", "pieces", "queue", "queue-croix"].map(f => "images/" + f + ".webp")); for (const f of Object.keys(POT)) if (!g.has(f) && !(v === "calendrier" && /mois-|crucifix/.test(f))) jette(f); }
   if (v === "prier"){ dessine(); rendre(); } else if (v === "calendrier") calendrier(); else if (v === "bienfaits") monteBien(); else { montreT = 3; monteHist(); BIBLIO.monte(); const f = () => { if (--montreT > 0) requestAnimationFrame(f); else if (sc && !hr && page === "histoire") peint(); }; requestAnimationFrame(f); } etiquettes();
-  cielOuJour(); if (change) FILE.unshift(...PAUME ? v === "calendrier" ? ["j", "l", "d", "g"].map(m => () => Promise.all(posees(["lettre-" + m, "signe-" + m, "scene-" + m + 1]))) : [] : ENSUITE[v]()); if (document.documentElement.classList.contains("leve")) ouvrier();
+  cielOuJour(); if (change) FILE.unshift(...PAUME ? v === "calendrier" ? [...VIENT[v](), ...["j", "l", "d", "g"].map(m => () => Promise.all(posees(["lettre-" + m, "signe-" + m, "scene-" + m + 1])))] : VIENT[v]() : ENSUITE[v]()); if (document.documentElement.classList.contains("leve")) ouvrier();
 }
 addEventListener("hashchange", () => ouvre(location.hash.slice(1)));
 $("nav").onclick = e => { const a = e.target.closest("a"); if (!a || !a.hash || e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); location.hash = a.hash; ouvre(a.hash.slice(1)); };
@@ -2424,7 +2450,7 @@ $("nav").addEventListener("click", e => { if (performance.now() - fini < 350){ e
   if (appel && page && page !== v) return void document.documentElement.classList.add("leve");
   memo.clear(); if (page === "prier"){ marque(page); dessine(); rendre(); } else installe(v); await Promise.race([Promise.all([...document.querySelectorAll("#txt img,#fleur:not([hidden])")].map(i => i.decode().catch(() => 0))), delai(1500)]);
   presse--; requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add("leve")));
-  await delai(900); differees(); for (const p of PAGES) if (p !== page) FILE.push(() => essentiel(p)); FILE.push(repete); if (!PAUME) for (const p of PAGES) if (p !== page) FILE.push(...ENSUITE[p]()); ouvrier();
+  await delai(900); differees(); for (const p of PAGES) if (p !== page) FILE.push(() => essentiel(p)); FILE.push(() => quandCalme(repete)); if (!PAUME){ for (const p of PAGES) if (p !== page) FILE.push(...ENSUITE[p]()); } else if (!ECO()) for (const p of PAGES) if (p !== page && p !== "prier") FILE.push(VIENT[p]()[0]); ouvrier();
 })();
 /* la carte graphique a tout oublié (mise en veille, pilote relancé) : on reprend la page au début */
 $("#lueur").addEventListener("contextrestored", () => location.reload()); $("#toile").addEventListener("contextrestored", () => location.reload());
@@ -2454,6 +2480,6 @@ addEventListener("resize", () => {
 if (document.fonts) document.fonts.ready.then(() => { memo.clear(); pion(); if (page === "bienfaits") monteBien(); if (page === "calendrier" && ro) monteCal(); if (page === "prier"){ dessine(); rendre(); } });
 }
 </script>
-<script>if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js");</script>
+<script>if ("serviceWorker" in navigator && location.protocol.startsWith("http")) setTimeout(() => navigator.serviceWorker.register("sw.js").catch(() => 0), 6000);</script>
 </body>
 </html>

@@ -757,6 +757,7 @@ html:has(#volume[open]){overflow:hidden}
 @media(max-height:480px){#frise9{display:none!important}#volume h3{font-size:1.7em}#volume .pr9{margin-top:.6em;font-size:1.12em}#volume a.etiq{margin-top:.9em;height:3.1em}#gauche9 .mini9{bottom:15%}}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) :is(#droite9,#gauche9,.feuille9 .recto9,.feuille9 .verso9)>*{}}
 @media(prefers-reduced-motion:reduce){#droite9::after,#gauche9::after{animation:none}#volume::before{transition:none}}
+#hist u,#fiche6 u{text-decoration:none;white-space:nowrap}#fiche6 span{font-family:Isabelle,Copiste,Fondamento,"Palatino Linotype",Palatino,serif}
 #hist #cred6{position:absolute;right:26px;bottom:12px;font-size:13.5px;color:#8f9fd6}
 @media(max-width:820px),(max-aspect-ratio:1/1){#biblio{grid-template-columns:minmax(0,1fr);justify-items:center;align-content:center;padding:76px 20px 30px;row-gap:16px;text-align:center}#lecture{display:contents}#hist #lecture h2{order:-2;font-size:clamp(38px,11vw,72px)}#hist #mode6{order:-1;margin:-4px 0 0;font-size:clamp(23px,6.4vw,38px)}
 #armoire{width:min(100vw - 24px,640px,calc((100svh - 366px)*.898));min-width:min(100%,236px)}@media(max-height:480px) and (min-aspect-ratio:5/4){#biblio #armoire{width:min(100%,460px)}}#fiche6{width:100%;max-width:560px;min-height:104px;margin-top:0}#fiche6 b{font-size:clamp(29px,7.6vw,46px)}#hist #cred6{position:static;margin-top:2px;text-align:center}}
@@ -2000,6 +2001,7 @@ PLI.addEventListener("scroll", () => { if (MU.raf || !MUSEE.open || !MU.w) retur
 PAN.addEventListener("focusin", e => { const b = e.target.closest(".oe3"); if (b && b.matches(":focus-visible") && MU.ici < 0){ PLI.scrollLeft = PLI.scrollLeft; va3(pan3(b.o)); } });
 addEventListener("resize", () => { if (MUSEE.open && (PLI.clientWidth !== MU.w || PLI.clientHeight !== MU.h)){ arrete3(); accroche(); if (MUSEE.classList.contains("jour3")) allume3(MU.but); } });
 new IntersectionObserver((E, O) => { if (E.some(e => e.isIntersecting)){ O.disconnect(); quandCalme(async () => { for (const f of ["musee-bois", "musee-soie", "musee-cordon", "velin-page", "ini-S"]) await voit("images/" + f + ".webp"); monteMur(); for (const o of MUR.slice(0, PAUME ? 2 : 5)) await charge3(o); }); } }, {rootMargin: "60% 0px"}).observe($("#vers9"));
+let gy3 = null; PLI.addEventListener("touchstart", e => { const t = e.touches[0]; gy3 = e.touches.length > 1 ? null : [t.clientX, t.clientY]; }, {passive: true}); PLI.addEventListener("touchend", e => { const t = e.changedTouches[0], g = gy3; gy3 = null; if (!g) return; const x = t.clientX - g[0], y = t.clientY - g[1]; if (Math.abs(y) > 40 && Math.abs(y) > 1.5 * Math.abs(x)) va3(MU.n + (y < 0 ? 1 : -1)); }, {passive: true});
 /* Dix lettres de Léon XIII sur le rosaire : année, nom, adresse, une phrase */
 const LEON = [
   ["1883", "Supremi apostolatus officio", "01091883_supremi-apostolatus-officio", "Le grand Dominique introduisit le Rosaire de Marie comme un baume sur les blessures de ses contemporains."],

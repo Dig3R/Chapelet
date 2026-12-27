@@ -722,7 +722,7 @@ html[data-p=histoire] body{transition:background-color .9s}html.nuit6{--bg:#0b14
 #descends{background:var(--titre)!important}
 /* deux rameaux de la même page, de chaque côté du chapelet : ils s'écartent quand on s'approche */
 .coin{position:absolute;width:calc(var(--w)*var(--k));height:calc(var(--h)*var(--k));background:calc(var(--x)*var(--k)*-1) calc(var(--y)*var(--k)*-1)/calc(1482*var(--k)) auto no-repeat;pointer-events:none;will-change:transform,opacity}
-#ch{position:absolute;display:none;aspect-ratio:1736/2600;right:8px;bottom:4px;background:url(images/coin-argent.webp) 50% 50%/contain no-repeat;pointer-events:none;will-change:transform,opacity}
+#ch{position:absolute;display:none;aspect-ratio:1522/2528;right:8px;bottom:4px;background:url(images/coin-octobre.webp) 50% 50%/contain no-repeat;pointer-events:none;will-change:transform,opacity}
 #legende{position:absolute;margin:0;text-align:right;color:#fff;opacity:0;pointer-events:none;text-shadow:0 0 14px var(--bg),0 0 5px var(--bg);z-index:2;font-size:15px;line-height:1.25;right:12px;max-width:70%;text-wrap:balance}#legende b{font-size:1.18em}
 .cote #legende{right:26px;bottom:18px!important;max-width:calc(100% - var(--fil) - 130px);font-size:clamp(16px,.95vw,25px);line-height:1.35;z-index:0}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) :is(#ecrin,.coin,.plein img,.calme .recit){filter:brightness(.84)}}:root[data-theme=dark] :is(#ecrin,.coin,.plein img,.calme .recit){filter:brightness(.84)}
@@ -1368,7 +1368,7 @@ function miseEnPage(){
   if (large){
     const cote = (w - 390 * f) / 2, k = Math.min(cote * .94 / 1464, h * .36 / 592), v = Math.min((h - 40) / 1318, cote * .5 / 392);
     coin("#cg", [1064, 254, 392, 1318], v, {left: cote * .42 - 196 * v + "px", top: (h - 1318 * v) / 2 + "px", clipPath: "polygon(0 0,82% 0,82% 6%,100% 6%,100% 100%,0 100%)"}); coin("#cd", [14, 1572, 1468, 592], k, {right: "10px", bottom: "8px", clipPath: "polygon(9% 0,100% 0,100% 100%,0 100%,0 7.5%,9% 7.5%)"});
-    $("#ch").style.cssText = `display:block;height:${Math.min(h - 14, cote * .97 * 2600 / 1736)}px`; $("#cd").style.display = "none";
+    $("#ch").style.cssText = `display:block;height:${Math.min(h - 14, cote * .97 * 2528 / 1522)}px`; $("#cd").style.display = "none";
   } else { $("#ch").style.display = "none"; $("#cd").style.display = "";                                                                                   // téléphone : le haut de la page passe derrière le chapelet, l'oiseau se pose en bas à droite
     const k = Math.min(w, 620) / 1440, y0 = sc.oy + 652 * f; coin("#cg", [0, 0, 1482, 404], k, {left: (w - 1482 * k) / 2 + "px", top: "60px", backgroundImage: "url(images/rinceau-frise.webp)"}); $("#cg").style.setProperty("--y", 0);
     coin("#cd", [0, 1574, 1482, 590], k * 1.12, {left: sc.ox + 196 * f + "px", top: Math.min(h - 505 * k, y0 - 74 * f) + "px", clipPath: "polygon(9% 0,100% 0,100% 100%,0 100%,0 7.5%,9% 7.5%)"});
@@ -2413,7 +2413,7 @@ const ESSENTIEL = {
   prier: () => posees(["chapelet-md", "chapelet-eteint", "velin-boucle", "velin-page", "filet", "or", "anneau-" + SERIE[set], "gloire-" + SERIE[set], "fleurettes-" + SERIE[set], ...marges9(SERIE[set])]),
   bienfaits: () => [...peintes(["veillee-0", "flammes", "table", "chapelet-ombre", "chapelet-hd", "brin", "croix-hd", "veillee-6", "volee-6"]), ...posees(["dizaine", "anneau-g"])],
   calendrier: () => [...peintes(["brin", "pieces", "mois-" + (mois.getMonth() + 1)]), ...(m => posees([...[1, 2, 3, 4, 5].map(n => "scene-" + m + n), "lettre-" + m, "signe-" + m, "anneau-" + m, "titre-c", "titre-l", ...PAUME ? [] : [{j: "marge-roses", l: "marge-bleue", d: "marge-oeillets", g: "marge-soucis"}[m]]]))(MYST[duJour(choisi).set])],
-  histoire: () => [...peintes(["chapelet-hd", "velin-boucle", couche9() ? "medaille-large" : "medaille-hd", "brin", "croix-hd", "queue", "queue-croix"]), ...posees(["grand-D", "velin-page", "filet", "tableau-0", "tableau-1", ...couche9() ? ["rinceau-samedi", "coin-argent"] : ["rinceau-oiseau", "rinceau-frise"]])]
+  histoire: () => [...peintes(["chapelet-hd", "velin-boucle", couche9() ? "medaille-large" : "medaille-hd", "brin", "croix-hd", "queue", "queue-croix"]), ...posees(["grand-D", "velin-page", "filet", "tableau-0", "tableau-1", ...couche9() ? ["rinceau-samedi", "coin-octobre"] : ["rinceau-oiseau", "rinceau-frise"]])]
 };
 const RESTE = ["veillee-0", "volee-6", "veillee-6"].map(f => "images/" + f + ".webp");
 const ENSUITE = {

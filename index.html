@@ -502,6 +502,26 @@ html:has(#salle[open]){overflow:hidden}
 .calme2 .mot>img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:22px;margin-bottom:16px}
 .calme2 #ciel{position:static;height:auto;padding:10px 24px 40px;contain:none}.calme2 #ciel{display:flex;flex-wrap:wrap;justify-content:center;gap:30px 26px;background:none}.calme2 #tete9{position:static;flex:0 0 100%}.calme2 .temoin{position:relative;left:auto;top:auto;--l:290px;--u:9.4px;--hf:350px;--f8:29px}.calme2 .main9{filter:none;transform:none}.calme2 .sceau9{clip-path:inset(31% 0 0 0)}
 .calme2 .arche i,.calme2 .arche::after{display:none}
+/* tout est écrit par le copiste */
+#bien{--cop:Isabelle,Copiste,Fondamento,"Palatino Linotype",Palatino,serif}
+.mot :is(p,li,small),#portes>p,.porte small,#portes .lien,.page8 small,#aide9,#credit,#salle,#salle :is(p,li,dd,small,b,a,cite,button){font-family:var(--cop)}
+.mot p{font-size:1.15em;line-height:1.32}.mot li{font-size:1.18em;line-height:1.24}.mot small{font-size:1.12em!important;font-weight:400;line-height:1.1}
+#portes>p{font-size:1.12em!important;line-height:1.3}.porte small{font-size:17px!important;line-height:1.2}#credit{font-size:clamp(15px,1.02vw,25px)!important}#portes .lien{font-size:18.5px}
+@media(min-width:700px){.cote2 .mot p{font-size:1.42em}.cote2 .mot li{font-size:1.46em}}.page8 small{font-size:1.16em}
+.pr9{--lh:1.32;position:relative}.pr9 .ini{position:relative;float:left;height:calc(.60em + var(--lh)*1em);margin:calc(var(--lh)*.5em - .37em) .32em .1em 0;font-weight:inherit}.pr9 .ini span{position:absolute;opacity:0}.pr9 .ini img{display:block;height:100%;width:auto;border-radius:1.5px}
+.bout9{position:absolute;background:url(images/bouts.webp) no-repeat;border-radius:1.5px;pointer-events:none}#bien .bout9{margin:0!important}
+/* derrière la porte : un feuillet de parchemin, à l'encre brune et rouge */
+#salle{--enc:#33210f;--rub9:#a3283f;--azur9:#1c4390;--vel:0}
+#salle article{max-width:640px;margin:-76px 10px 0;padding:26px 17px 24px;border:9px solid #ecdec7;border-image:url(images/filet.webp) 20 round;background:linear-gradient(rgb(18 20 52/var(--vel)),rgb(18 20 52/var(--vel))),#ecdec7 url(images/velin-page.webp) 50% 0/820px auto;box-shadow:0 1px 0 #d8c7a2,0 2px 0 #b59f74,0 3px 0 #7d6947,0 22px 44px #060f3699;color:var(--enc);font-size:20px;line-height:1.36}
+@media(min-width:660px){#salle article{margin-left:auto;margin-right:auto}}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #salle{--vel:.13}}:root[data-theme=dark] #salle{--vel:.13}
+#salle h3{color:var(--rub9);text-shadow:none;font-size:clamp(37px,10.2vw,58px)}#salle h4{color:var(--rub9)}
+#salle article a{color:var(--azur9)}#salle article .src{font-size:17px;line-height:1.3;color:#5b4126;padding-top:4px}
+#salle blockquote{font:400 1.1em/1.34 var(--cop);color:var(--azur9)}#salle cite{font:400 17px/1.3 var(--cop);color:var(--rub9)}
+#salle .annees dt{color:var(--rub9)}#salle .annees b{font-weight:400;font-size:23px;line-height:1.1}#salle .annees small{font-size:17px;color:var(--azur9)}#salle .annees>div+div{border-top-color:#7d694755}#salle .liste li+li{border-top-color:#7d694755}
+#salle ol li::marker{color:var(--rub9)}#salle .peines b{font-weight:400;font-size:25px;line-height:1.1;color:var(--rub9)}#salle .appels b{font-weight:400}#bien .appels a{font-weight:400;font-size:22px}
+#salle #oeuvre{font-size:16px}
+@media(min-width:900px){#salle article{max-width:700px;margin:clamp(64px,8vh,96px) auto 0!important;padding:38px 46px 34px!important;font-size:21px}#suite{max-width:700px}#salle #oeuvre{font-size:17px}}
 </style>
 <section id="bien" hidden aria-label="Bienfaits du chapelet">
   <div id="route"><div id="veille">
@@ -509,17 +529,17 @@ html:has(#salle[open]){overflow:hidden}
     <div id="vacille" aria-hidden="true"><i></i></div>
     <div id="souffle" aria-hidden="true"><i></i><p><b>Inspire</b><b>Expire</b></p></div>
     <div id="mots">
-      <article class="mot"><h2>À quoi sert le chapelet ?</h2><p class="just">Tu n’y connais rien ? Descends : dix grains suffisent pour comprendre.</p><div id="descends2" aria-hidden="true"></div></article>
-      <article class="mot"><small>Comprendre</small><h3>C’est quoi ?</h3><p class="just">Une corde avec des grains et une croix. Les doigts avancent dessus, grain après grain, pendant qu’on prie.</p></article>
-      <article class="mot"><small>Comprendre</small><h3>Un grain, une prière</h3><p class="just">Sur chaque grain, on dit un « Je vous salue Marie » : on demande à Marie, la mère de Jésus, de prier pour nous. Puis on passe au suivant, comme toi en ce moment.</p></article>
-      <article class="mot"><small>Comprendre</small><h3>Dix grains, une scène</h3><p class="just">Dix grains font une dizaine, trois minutes environ. Pendant ce temps, on pense à un moment de la vie de Jésus. Ici, sa naissance. Cinq dizaines font un chapelet, et quatre chapelets un rosaire.</p></article>
-      <article class="mot"><small>Ce que ça change</small><h3>Il apaise</h3><p class="just">Dit lentement, le chapelet ralentit le souffle : six respirations par minute environ. Des chercheurs l’ont mesuré en 2001. Essaie, respire avec la bougie.</p></article>
-      <article class="mot"><small>Ce que ça change</small><h3>C’est une arme</h3><p class="just">Pornographie, alcool, écrans : contre tout ce qui commande à ta place, il occupe tes mains et ta tête, et tu appelles Dieu à l’aide. À Rome, un exorciste, le père Amorth, le faisait même réciter pendant ses exorcismes.</p></article>
+      <article class="mot"><h2>À quoi sert le chapelet ?</h2><p class="just pr9"><b class="ini"><span>D</span><img data-src="images/ini-D.webp" alt="" width="327" height="168"></b>ix grains suffisent pour comprendre, même quand on n’y connaît rien. Descends.</p><div id="descends2" aria-hidden="true"></div></article>
+      <article class="mot"><small>Comprendre</small><h3>C’est quoi ?</h3><p class="just pr9"><b class="ini"><span>C</span><img data-src="images/ini-C.webp" alt="" width="472" height="313"></b>’est une corde, avec des grains et une croix. Les doigts avancent dessus, grain après grain, pendant qu’on prie.</p></article>
+      <article class="mot"><small>Comprendre</small><h3>Un grain, une prière</h3><p class="just pr9"><b class="ini"><span>S</span><img data-src="images/ini-S.webp" alt="" width="350" height="175"></b>ur chaque grain, on dit un « Je vous salue Marie » : on demande à Marie, la mère de Jésus, de prier pour nous. Puis on passe au suivant, comme toi en ce moment.</p></article>
+      <article class="mot"><small>Comprendre</small><h3>Dix grains, une scène</h3><p class="just pr9"><b class="ini"><span>D</span><img data-src="images/ini-D.webp" alt="" width="327" height="168"></b>ix grains font une dizaine, trois minutes environ. Pendant ce temps, on pense à un moment de la vie de Jésus. Ici, sa naissance. Cinq dizaines font un chapelet, et quatre chapelets un rosaire.</p></article>
+      <article class="mot"><small>Ce que ça change</small><h3>Il apaise</h3><p class="just pr9"><b class="ini"><span>D</span><img data-src="images/ini-D.webp" alt="" width="327" height="168"></b>it lentement, le chapelet ralentit le souffle : six respirations par minute environ. Des chercheurs l’ont mesuré en 2001. Essaie, respire avec la bougie.</p></article>
+      <article class="mot"><small>Ce que ça change</small><h3>C’est une arme</h3><p class="just pr9"><b class="ini"><span>P</span><img data-src="images/ini-P.webp" alt="" width="299" height="168"></b>ornographie, alcool, écrans : contre tout ce qui commande à ta place, il occupe tes mains et ta tête, et tu appelles Dieu à l’aide. À Rome, un exorciste, le père Amorth, le faisait même réciter pendant ses exorcismes.</p></article>
       <article class="mot"><small>Ce que ça change</small><h3>Quand la tentation vient</h3><ol class="gestes"><li>Pose l’écran et change de pièce.</li><li>Dis une dizaine, même sur tes doigts.</li><li>Tu as craqué ? Recommence, sans honte.</li></ol><button class="grand" data-serie="douloureux" data-d="1">Dire cette dizaine</button></article>
-      <article class="mot"><small>Ce que ça change</small><h3>Il donne du courage</h3><p class="just">Maladie, rupture, échec : Jésus aussi a eu peur, et il a souffert. Le prier, c’est ne plus porter ça tout seul.</p></article>
-      <article class="mot"><small>Ce que ça change</small><h3>Il rassemble</h3><p class="just">On peut le dire à plusieurs : l’un commence la prière, les autres la finissent. En famille, entre amis, même quand on débute.</p></article>
-      <article class="mot"><small>Ce que ça change</small><h3>Il donne de l’espoir</h3><p class="just">Quand on perd quelqu’un, le chapelet rappelle que la mort n’est pas la fin. On prie pour cette personne, et on espère la retrouver.</p></article>
-      <article class="mot"><small>Essayer</small><h3>À toi</h3><p class="just">Te voilà au dixième grain. Une vraie dizaine, c’est pareil, avec une prière sur chaque grain. La page te montre chaque mot.</p><button class="grand" data-serie="jour" data-d="0">Dire ma première dizaine</button></article>
+      <article class="mot"><small>Ce que ça change</small><h3>Il donne du courage</h3><p class="just pr9"><b class="ini"><span>M</span><img data-src="images/ini-M.webp" alt="" width="333" height="164"></b>aladie, rupture, échec : Jésus aussi a eu peur, et il a souffert. Le prier, c’est ne plus porter ça tout seul.</p></article>
+      <article class="mot"><small>Ce que ça change</small><h3>Il rassemble</h3><p class="just pr9"><b class="ini"><span>O</span><img data-src="images/ini-O.webp" alt="" width="344" height="162"></b>n peut le dire à plusieurs : l’un commence la prière, les autres la finissent. En famille, entre amis, même quand on débute.</p></article>
+      <article class="mot"><small>Ce que ça change</small><h3>Il donne de l’espoir</h3><p class="just pr9"><b class="ini"><span>Q</span><img data-src="images/ini-Q.webp" alt="" width="312" height="150"></b>uand on perd quelqu’un, le chapelet rappelle que la mort n’est pas la fin. On prie pour cette personne, et on espère la retrouver.</p></article>
+      <article class="mot"><small>Essayer</small><h3>À toi</h3><p class="just pr9"><b class="ini"><span>D</span><img data-src="images/ini-D.webp" alt="" width="327" height="168"></b>ix grains, et te voilà arrivé. Une vraie dizaine, c’est pareil, avec une prière sur chaque grain. La page te montre chaque mot.</p><button class="grand" data-serie="jour" data-d="0">Dire ma première dizaine</button></article>
     </div>
     <p id="credit"></p>
     <div id="fildix" role="group" aria-label="Les dix grains de cette page"><img class="ombre" fetchpriority="low" data-src="images/dizaine.webp" width="3000" height="705" alt=""><img class="lumiere" fetchpriority="low" data-src="images/dizaine.webp" width="3000" height="705" alt=""><svg viewBox="0 0 2000 470" aria-hidden="true"><g><image href="images/anneau-g.webp" x="-133" y="-140" width="266" height="280"/></g></svg></div>
@@ -555,7 +575,7 @@ html:has(#salle[open]){overflow:hidden}
   <dialog id="salle"><button id="ferme" aria-label="Fermer"></button><div class="fond" tabindex="-1" autofocus>
     <figure><img alt=""></figure>
     <article data-p="mal"><h3>Une arme contre le mal</h3>
-      <p class="just">Un exorcisme est une prière par laquelle l’Église demande à Dieu de délivrer une personne du démon.</p>
+      <p class="just pr9"><b class="ini"><span>O</span><img data-src="images/ini-O.webp" alt="" width="344" height="162"></b>n appelle exorcisme la prière par laquelle l’Église demande à Dieu de délivrer une personne du démon.</p>
       <p class="just">Le père Gabriele Amorth était exorciste à Rome. Il demandait à ceux qui l’aidaient de réciter le chapelet pendant qu’il priait, et il y voyait une arme extrêmement puissante contre le diable.</p>
       <dl class="annees"><div><dt>2018</dt><dd><b>Un mois d’octobre pas comme les autres</b></dd><dd class="just">Le pape François demande aux catholiques du monde entier de dire le chapelet chaque jour, pour que Marie et saint Michel protègent l’Église du diable.</dd></div></dl>
       <p class="just">Seul un prêtre autorisé par son évêque peut célébrer un grand exorcisme, et il doit d’abord s’assurer que la personne n’est pas malade. Si quelqu’un va très mal, appelle un médecin, ou le 15 en urgence : le chapelet n’est ni une formule magique, ni un traitement.</p>
@@ -563,7 +583,7 @@ html:has(#salle[open]){overflow:hidden}
       <p class="src just">Sources : <a href="https://catholicexchange.com/?p=8536">le père Amorth, extrait de son livre, en anglais</a> ; <a href="https://opusdei.org/fr/article/le-pape-francois-nous-invite-a-reciter-le-chapelet-tous-les-jours/">l’appel du pape François</a> ; <a href="https://www.vatican.va/archive/FRA0013/__P52.HTM">Catéchisme, n° 1673</a>.</p>
     </article>
     <article data-p="corps"><h3>Sortir des addictions</h3>
-      <p class="just">Pornographie, alcool, drogue, jeux d’argent, écrans : une addiction finit par commander à ta place. Tu n’es pas le seul, même si la honte te le fait croire. Le chapelet donne à tes mains et à ta tête quelque chose à tenir, au moment où l’envie revient.</p>
+      <p class="just pr9"><b class="ini"><span>P</span><img data-src="images/ini-P.webp" alt="" width="299" height="168"></b>ornographie, alcool, drogue, jeux d’argent, écrans : une addiction finit par commander à ta place. Tu n’es pas le seul, même si la honte te le fait croire. Le chapelet donne à tes mains et à ta tête quelque chose à tenir, au moment où l’envie revient.</p>
       <blockquote><p class="just">« Ce désir passionné et sans frein d’une vie de plaisir affaiblit les esprits. »</p><cite>Léon XIII, 1893</cite></blockquote>
       <dl class="annees">
         <div><dt>1884</dt><dd><b>Matt Talbot, l’alcool</b><small>Déclaré vénérable par l’Église</small></dd><dd class="just">Cet ouvrier de Dublin boit depuis l’enfance. À 28 ans, il arrête pour de bon. Le soulagement qu’il cherchait dans l’ivresse, il le trouve dans le chapelet et la communion.</dd></div>
@@ -584,7 +604,7 @@ html:has(#salle[open]){overflow:hidden}
       <p class="src just">Lignes anonymes, tous les jours de 8 h à 2 h, <a href="https://www.santepubliquefrance.fr/services/aide-a-distance-en-sante-loffre-de-service">Santé publique France</a>. Sources : <a href="https://www.denvercatholic.org/venerable-matt-talbot-the-saint-of-sobriety">Matt Talbot</a> et <a href="https://www.catholicworldreport.com/2026/01/03/catholic-lay-evangelist-says-the-rosary-is-the-greatest-prayer-for-overcoming-vice/">Gabriel Castillo</a>, en anglais ; <a href="https://www.rcf.fr/articles/vie-spirituelle/franco-gedda-quand-dieu-libere-des-chaines-de-la-dependance">la communauté du Cénacle, sur RCF</a> ; Catéchisme, <a href="https://www.vatican.va/archive/FRA0013/__P80.HTM">la maîtrise de soi</a> et <a href="https://www.vatican.va/archive/FRA0013/__P8M.HTM">le combat pour la pureté</a> ; <a href="https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_08091893_laetitiae-sanctae.html">Léon XIII, lettre de 1893, en anglais</a>.</p>
     </article>
     <article data-p="peines"><h3>Quelle prière pour quelle peine ?</h3>
-      <p class="just">Les scènes à méditer s’appellent des mystères. Il y en a vingt, en quatre séries. En 1893, Léon XIII reliait déjà trois de ces séries aux maux de son époque.</p>
+      <p class="just pr9"><b class="ini"><span>C</span><img data-src="images/ini-C.webp" alt="" width="472" height="313"></b>haque scène à méditer s’appelle un mystère. Il y en a vingt, en quatre séries. En 1893, Léon XIII reliait déjà trois de ces séries aux maux de son époque.</p>
       <ul class="peines">
         <li><b>La vie de tous les jours te pèse</b><p class="just">Les mystères joyeux emmènent à Nazareth, dans une maison comme les autres, où Dieu a grandi.</p><blockquote><p class="just">« On y voit la simplicité, la pureté des mœurs, une entente et une harmonie sans faille, le respect et l’amour mutuels. »</p></blockquote><button class="serie joyeux" data-serie="joyeux">Prier les mystères joyeux</button></li>
         <li><b>Ta foi faiblit</b><p class="just">Les mystères lumineux suivent Jésus, de son baptême à son dernier repas. Jean-Paul II les a ajoutés en 2002. En 1896, Léon XIII disait déjà du chapelet entier :</p><blockquote><p class="just">« Le chrétien peut y puiser nourriture et force pour sa foi. »</p></blockquote><button class="serie lumineux" data-serie="lumineux">Prier les mystères lumineux</button></li>
@@ -594,7 +614,7 @@ html:has(#salle[open]){overflow:hidden}
       <p class="src just">Sources : lettres de Léon XIII <a href="https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_08091893_laetitiae-sanctae.html">de 1893</a> et <a href="https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_20091896_fidentem-piumque-animum.html">de 1896</a>, en anglais. Phrases traduites pour cette page.</p>
     </article>
     <article data-p="leon"><h3>Léon XIII, le pape du chapelet</h3>
-      <p class="just">Pape de 1878 à 1903, il écrit au monde entier une lettre sur le rosaire presque chaque année, à l’approche d’octobre. En voici dix. Le pape Léon XIV a choisi son nom en pensant à lui.</p>
+      <p class="just pr9"><b class="ini"><span>P</span><img data-src="images/ini-P.webp" alt="" width="299" height="168"></b>ape de 1878 à 1903, il écrit au monde entier une lettre sur le rosaire presque chaque année, à l’approche d’octobre. En voici dix. Le pape Léon XIV a choisi son nom en pensant à lui.</p>
       <dl class="annees" id="lettres"></dl>
       <p class="src just">Phrases traduites de l’anglais pour cette page. L’original est en latin.</p>
     </article>
@@ -617,7 +637,7 @@ html:has(#salle[open]){overflow:hidden}
       <p class="src just">Sources : <a href="https://www.vatican.va/content/benedict-xv/en/encyclicals/documents/hf_ben-xv_enc_29061921_fausto-appetente-die.html">Benoît XV, sur Lépante</a> ; <a href="https://www.asianews.it/en/south-east-asia/philippines/manila-feast-of-our-lady-of-la-naval-helper-of-christian-navies">AsiaNews, sur Manille</a> ; <a href="https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_01091883_supremi-apostolatus-officio.html">Léon XIII, sur Temesvár et Corfou</a> ; <a href="https://www.lasalle.org/fr/leon-xiv-canonise-le-laic-italien-bartolo-longo-affilie-a-linstitut/?print=pdf">lasalle.org</a> et <a href="https://www.op.org/former-satanic-priest-lay-dominican-canonized/">les Dominicains</a>, sur Bartolo Longo.</p>
     </article>
     <article data-p="promesses"><h3>Les quinze promesses</h3>
-      <p class="just">On lit souvent quinze promesses que Marie aurait faites à ceux qui disent le rosaire. La tradition les rattache à Alain de la Roche, au XV<sup>e</sup> siècle, mais leur source exacte n’a pas été retrouvée. Les voici, en résumé. Ce n’est pas une formule magique, et personne n’est obligé d’y croire.</p>
+      <p class="just pr9"><b class="ini"><span>O</span><img data-src="images/ini-O.webp" alt="" width="344" height="162"></b>n lit souvent quinze promesses que Marie aurait faites à ceux qui disent le rosaire. La tradition les rattache à Alain de la Roche, au XV<sup>e</sup> siècle, mais leur source exacte n’a pas été retrouvée. Les voici, en résumé. Ce n’est pas une formule magique, et personne n’est obligé d’y croire.</p>
       <ol><li>Des grâces particulières.</li><li>Sa protection spéciale.</li><li>Une armure contre l’enfer, qui détruit les vices et délivre du péché.</li><li>Les vertus et les bonnes œuvres refleurissent.</li><li>Qui se confie à elle ne périra pas.</li><li>Qui prie le rosaire ne sera pas écrasé par le malheur ; le pécheur se convertira.</li><li>Ne pas mourir sans les sacrements.</li><li>La lumière de Dieu, dans la vie et à la mort.</li><li>La délivrance du purgatoire.</li><li>Une grande gloire au ciel.</li><li>Ce qu’on demande par le rosaire, on l’obtient.</li><li>Son secours pour ceux qui le font connaître.</li><li>L’amitié des saints, dans la vie et à la mort.</li><li>Être ses enfants, frères et sœurs de Jésus.</li><li>Un grand signe de salut.</li></ol>
       <p class="src just">Source : <a href="https://udsecure.udayton.edu/imri/mary/f/fifteen-promises-origin-of.php">l’origine des quinze promesses, université de Dayton, en anglais</a>.</p>
     </article>
@@ -1557,7 +1577,7 @@ function monteBien(){
   const w = V.clientWidth, h = V.clientHeight, large = w >= 700 && w / h > 1.1, ras = h < 440 && large, fil = ras ? 0 : (large ? w * .44 : w) * .235, D = Math.min(devicePixelRatio || 1, 3, Math.sqrt(6e6 / (w * h)));
   V.classList.toggle("cote2", large); V.classList.toggle("ras", ras); V.style.setProperty("--fil10", fil + "px");
   const O = $("#mots"); O.style.fontSize = ""; let t = parseFloat(getComputedStyle(O).fontSize); while (t > 12.5 && Math.max(...MOTS.map(m => m.offsetHeight)) > h - 74 - fil - (large ? 4 : 0)) O.style.fontSize = (t -= .5) + "px";      // petit écran : le texte se serre
-  vb = {cle, w, h, large, fil, pas: h * .62, bas: MOTS.map(m => Math.max(h * .34, Math.min(h * .74, h - fil - 12 - m.offsetHeight + 30)))};
+  comble9(O); vb = {cle, w, h, large, fil, pas: h * .62, bas: MOTS.map(m => Math.max(h * .34, Math.min(h * .74, h - fil - 12 - m.offsetHeight + 30)))};
   vb.D = D; vb.Dm = D > 2 ? 2 : D > 1.5 ? 1.5 : D; vb.X = large ? Math.round(w * .22) * 2 : 0;                                    // moins de points pendant le mouvement, toute la netteté à l'arrêt
   R.style.height = h + PB.fin * vb.pas + "px";
   V.style.setProperty("--sx", (large ? w * .72 : w / 2) + "px"); V.style.setProperty("--sy", (large ? h * .11 : 84) + "px");
@@ -1784,6 +1804,15 @@ function cielOuJour(){
 }
 addEventListener("scroll", () => { const y = scrollY; if (y !== dernY) sensB = y > dernY ? 1 : -1; dernY = y; bougeB = performance.now(); cielOuJour(); if (page === "bienfaits"){ reveil(); reveilA(); } }, {passive: true});
 for (const e of ["touchstart", "touchend", "touchcancel"]) addEventListener(e, x => { tenu = x.touches.length; bougeB = performance.now(); if (page === "bienfaits" && !tenu) reveil(); }, {passive: true});
+/* ---------- La fin des lignes : le copiste remplit la place qui reste, avec un vrai bout de ligne du manuscrit ---------- */
+function comble9(ou){
+  for (const q of ou.querySelectorAll(".pr9")){
+    if (q.bout9){ q.bout9.remove(); q.bout9 = null; } if (!q.offsetWidth) continue; const R = document.createRange(); R.selectNodeContents(q); const D = q.getBoundingClientRect(), A = q.parentNode.getBoundingClientRect(), dx = D.left - A.left - q.parentNode.clientLeft, dy = D.top - A.top - q.parentNode.clientTop, L = [...R.getClientRects()].filter(b => b.width > 1), f = L[L.length - 1]; if (!f) continue;
+    const z = parseFloat(getComputedStyle(q).fontSize), h = z * .66, x = f.right - D.left + z * .34, l = D.width - x; if (l < h * 1.25 || L.length < 3) continue;
+    const b = [...BL].sort((a, c) => Math.abs(Math.log(a[2] / a[3] * h / l)) - Math.abs(Math.log(c[2] / c[3] * h / l)))[0], sx = l / b[2], sy = h / b[3], e = document.createElement("i"); e.className = "bout9";
+    Object.assign(e.style, {left: dx + x + "px", top: dy + (f.top + f.bottom) / 2 - D.top - h * .5 + z * .03 + "px", width: l + "px", height: h + "px", backgroundSize: `${1387 * sx}px ${304 * sy}px`, backgroundPosition: `${-b[0] * sx}px ${-b[1] * sy}px`}); q.bout9 = e; e.setAttribute("aria-hidden", "true"); q.parentNode.append(e);
+  }
+}
 /* ---------- Sept portes ---------- */
 const VEUT = new IntersectionObserver(E => E.forEach(e => { if (e.isIntersecting) e.target.classList.add("ouverte"); }), {threshold: .3}); document.querySelectorAll("#arcade li").forEach(l => VEUT.observe(l));
 const SALLE = $("#salle"), PORTES = [...document.querySelectorAll("#arcade .porte")];
@@ -1797,7 +1826,7 @@ function passe(f, de, vers){                                                    
   if (!document.startViewTransition || calme.matches) return f(); if (de) de.style.viewTransitionName = "tableau";
   document.startViewTransition(() => { if (de) de.style.viewTransitionName = ""; f(); if (vers) vers.style.viewTransitionName = "tableau"; }).finished.finally(() => { if (vers) vers.style.viewTransitionName = ""; });
 }
-const ouvrePorte = (k, b) => passe(() => { if (page !== "bienfaits" || SALLE.open) return; meuble(k); SALLE.showModal(); }, b && b.querySelector("img"), b && $("#salle figure img"));
+const ouvrePorte = (k, b) => passe(() => { if (page !== "bienfaits" || SALLE.open) return; meuble(k); SALLE.showModal(); comble9(SALLE); }, b && b.querySelector("img"), b && $("#salle figure img"));
 function fermePorte(){ if (!SALLE.open) return; const m = $("#salle figure img"), b = PORTES.find(x => x.querySelector("img").getAttribute("src") === m.getAttribute("src")), r = b && b.getBoundingClientRect(), vu = r && r.top < innerHeight && r.bottom > 0 && !$("#salle figure").hidden; passe(() => SALLE.close(), vu ? m : null, vu ? b.querySelector("img") : null); }
 $("#portes").addEventListener("click", e => { const b = e.target.closest("button[data-p]"); if (b) ouvrePorte(b.dataset.p, b.classList.contains("porte") ? b : null); });
 const VU6 = new IntersectionObserver(E => E.forEach(e => { if (e.isIntersecting){ e.target.classList.add("vu6"); VU6.unobserve(e.target); } }), {threshold: .3}); document.querySelectorAll(".brin6").forEach(b => { b.classList.remove("vu6"); VU6.observe(b); });

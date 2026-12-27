@@ -282,6 +282,12 @@ body:not(.large) #orne img{display:block}body:not(.large) #orne .haut{left:calc(
 #seuil-livre,.dates li{position:absolute;z-index:2;left:var(--tx);width:var(--tw);will-change:transform,opacity}#seuil-livre{top:var(--ys)}
 #livre:not(.pose) :is(#seuil-livre,.dates li){visibility:hidden}#livre .dates{list-style:none}#livre .dates li{top:var(--yl)}#livre .dates b{display:block;margin-top:calc(var(--fd)*-.52);font:700 var(--fd)/1 Isabelle,Copiste,Fondamento,"Palatino Linotype",Palatino,serif;color:#ffd98a;white-space:nowrap}
 #seuil-livre p,#livre .dates span{display:block;font:400 clamp(18.5px,5vw,24px)/1.28 Isabelle,Copiste,Fondamento,"Palatino Linotype",Palatino,serif}#livre .dates span{margin-top:.34em}
+/* le rinceau pousse depuis le coin, et porte les fleurs du mois. La branche d'avant s'efface */
+#fleurit9{position:absolute;display:none;right:var(--fx);bottom:var(--fy);height:var(--fh);aspect-ratio:414/1200;pointer-events:none}
+#fleurit9 i{--l:calc(var(--fh) + 96px);position:absolute;inset:-96px -8px 0;overflow:hidden;visibility:hidden;opacity:0;transform:translateY(var(--l));-webkit-mask:linear-gradient(#0000,#000 90px);mask:linear-gradient(#0000,#000 90px)}#fleurit9 b{position:absolute;inset:96px 8px 0;background:50% 100%/100% auto no-repeat;transform:translateY(calc(var(--l)*-1)) scaleX(-1)}
+#fleurit9 .la{visibility:visible;opacity:1;transform:none}#fleurit9 .la b{transform:scaleX(-1)}#fleurit9 .la,#fleurit9 .la b{transition:transform 1.15s cubic-bezier(.22,.7,.2,1)}
+#fleurit9 .part{visibility:visible;transform:none;transition:opacity .38s ease-out}#fleurit9 .part b{transform:scaleX(-1)}
+@media(prefers-reduced-motion:reduce){#fleurit9 :is(i,b){transition:none!important}}
 #cote-livre{position:absolute;right:12px;bottom:10px;z-index:1;text-align:right;font-size:14px;line-height:1.3;color:#cdd9fb}#cote-livre b{display:block;color:#fff}#cal:not(.duo) #cote-livre{display:none}
 /* sans animation, ou écran trop bas : le livre se pose dans la page, et ses deux flèches se voient */
 #livre.pose #course-livre{height:auto!important}#livre.pose #lutrin{position:relative;height:auto;max-width:560px;margin:auto;padding:18px 24px 40px}#livre.pose #signet{display:none}
@@ -309,7 +315,7 @@ body:not(.large) #orne img{display:block}body:not(.large) #orne .haut{left:calc(
 .duo .medaille{width:var(--d);margin:0 auto calc(var(--d)*.2)}.duo .dit b{font-size:clamp(19px,1.5vw,34px)}.duo .dit b i{display:block;margin:0 0 .08em;font-size:1.35em;line-height:1}.duo .dit small{max-width:16em;margin:.45em auto 0;font-size:clamp(14px,1.02vw,22px);text-wrap:balance}
 .duo #paon{position:absolute;right:calc(var(--pd)*1.6);bottom:7svh;width:min(17vw,40svh,430px);margin:0}.duo.serre #paon,.duo:has(#fetes li:nth-child(5)) #paon{display:none}
 .duo #livre{margin:0 calc(max(0px,50vw - 1130px) + var(--pd)) 0 calc(max(0px,50vw - 1130px) + var(--pg));padding-top:0}#cal.duo #seuil-livre h3{font-size:clamp(32px,3.7vw,84px);line-height:1}.duo #seuil-livre p,.duo #livre .dates span{font-size:clamp(18px,1.55vw,35px);line-height:1.34}.duo #seuil-livre p{max-width:21em;margin-top:.7em!important}.duo #livre .dates span{max-width:22em;margin-top:.42em}
-.duo #cote-livre{right:0;bottom:18px;max-width:var(--tw,none);font-size:clamp(14px,.92vw,22px)}
+.duo #cote-livre{right:0;bottom:18px;max-width:var(--cw,none);font-size:clamp(14px,.92vw,22px)}
 .duo #livre.pose #lutrin{display:grid;grid-template-columns:var(--c1) minmax(0,1fr);column-gap:var(--cg,40px);align-items:center;max-width:none;padding:70px 0 20px}.duo #livre.pose #feuille{grid-area:1/1/4/2;width:min(68%,calc((100svh - 110px)*.68))}.duo #livre.pose #pages{grid-area:3/2;justify-content:start}.duo #livre.pose #seuil-livre{grid-area:1/2}.duo #livre.pose .dates{grid-area:2/2}
 </style>
 <section id="cal" hidden aria-label="Calendrier des mystères">
@@ -333,6 +339,7 @@ body:not(.large) #orne img{display:block}body:not(.large) #orne .haut{left:calc(
         <div id="seuil-livre"><p>Peint à la main il y a six cents ans, pour prier au fil de l’année. Descends, ses pages se tournent.</p></div>
         <ol class="dates" aria-live="polite"></ol>
         <div id="pages"><button>Page précédente</button><button>Page suivante</button></div>
+        <div id="fleurit9" aria-hidden="true"><i><b></b></i><i><b></b></i></div>
         <p id="cote-livre"><b>Les Très Riches Heures du duc de Berry</b>Commencées vers 1411 par les frères de Limbourg. Musée Condé, Chantilly</p>
       </div></div>
     </section>
@@ -715,6 +722,7 @@ html[data-p=histoire] body{transition:background-color .9s}html.nuit6{--bg:#0b14
 #descends{background:var(--titre)!important}
 /* deux rameaux de la même page, de chaque côté du chapelet : ils s'écartent quand on s'approche */
 .coin{position:absolute;width:calc(var(--w)*var(--k));height:calc(var(--h)*var(--k));background:calc(var(--x)*var(--k)*-1) calc(var(--y)*var(--k)*-1)/calc(1482*var(--k)) auto no-repeat;pointer-events:none;will-change:transform,opacity}
+#ch{position:absolute;display:none;aspect-ratio:1736/2600;right:8px;bottom:4px;background:url(images/coin-argent.webp) 50% 50%/contain no-repeat;pointer-events:none;will-change:transform,opacity}
 #legende{position:absolute;margin:0;text-align:right;color:#fff;opacity:0;pointer-events:none;text-shadow:0 0 14px var(--bg),0 0 5px var(--bg);z-index:2;font-size:15px;line-height:1.25;right:12px;max-width:70%;text-wrap:balance}#legende b{font-size:1.18em}
 .cote #legende{right:26px;bottom:18px!important;max-width:calc(100% - var(--fil) - 130px);font-size:clamp(16px,.95vw,25px);line-height:1.35;z-index:0}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) :is(#ecrin,.coin,.plein img,.calme .recit){filter:brightness(.84)}}:root[data-theme=dark] :is(#ecrin,.coin,.plein img,.calme .recit){filter:brightness(.84)}
@@ -726,7 +734,7 @@ html[data-p=histoire] body{transition:background-color .9s}html.nuit6{--bg:#0b14
 <section id="hist" hidden aria-label="Histoire du chapelet">
   <div id="rail"><div id="scene">
     <div id="fonds" aria-hidden="true"></div><div id="voile"></div>
-    <div class="coin" id="cg" aria-hidden="true"></div><div class="coin" id="cd" aria-hidden="true"></div>
+    <div class="coin" id="cg" aria-hidden="true"></div><div class="coin" id="cd" aria-hidden="true"></div><div id="ch" aria-hidden="true"></div>
     <div id="debut" class="plein"><div class="recit"><img data-src="images/grand-D.webp" alt="D" width="420" height="401"><h2>’où vient<br>le chapelet ?</h2></div><p>Descends, grain par grain</p><div id="descends" aria-hidden="true"></div></div>
     <div id="ecrin"><div id="samedi" aria-hidden="true"></div><div id="feuillet">
       <article class="pas"><div class="recit"><h2>Le mot</h2><h3>Une couronne de roses</h3><p class="pr large2"><b class="ini"><span>C</span><img data-src="images/ini-C.webp" alt="" width="151" height="100"></b>hapelet veut dire « petit chapeau ». Au Moyen Âge, c’est une couronne de fleurs, comme les roses dont on coiffait les statues de Marie. Rosaire vient du latin <span class="nc">rosarium</span>, le jardin de roses.</p></div></article>
@@ -1360,7 +1368,8 @@ function miseEnPage(){
   if (large){
     const cote = (w - 390 * f) / 2, k = Math.min(cote * .94 / 1464, h * .36 / 592), v = Math.min((h - 40) / 1318, cote * .5 / 392);
     coin("#cg", [1064, 254, 392, 1318], v, {left: cote * .42 - 196 * v + "px", top: (h - 1318 * v) / 2 + "px", clipPath: "polygon(0 0,82% 0,82% 6%,100% 6%,100% 100%,0 100%)"}); coin("#cd", [14, 1572, 1468, 592], k, {right: "10px", bottom: "8px", clipPath: "polygon(9% 0,100% 0,100% 100%,0 100%,0 7.5%,9% 7.5%)"});
-  } else {                                                                                   // téléphone : le haut de la page passe derrière le chapelet, l'oiseau se pose en bas à droite
+    $("#ch").style.cssText = `display:block;height:${Math.min(h - 14, cote * .97 * 2600 / 1736)}px`; $("#cd").style.display = "none";
+  } else { $("#ch").style.display = "none"; $("#cd").style.display = "";                                                                                   // téléphone : le haut de la page passe derrière le chapelet, l'oiseau se pose en bas à droite
     const k = Math.min(w, 620) / 1440, y0 = sc.oy + 652 * f; coin("#cg", [0, 0, 1482, 404], k, {left: (w - 1482 * k) / 2 + "px", top: "60px", backgroundImage: "url(images/rinceau-frise.webp)"}); $("#cg").style.setProperty("--y", 0);
     coin("#cd", [0, 1574, 1482, 590], k * 1.12, {left: sc.ox + 196 * f + "px", top: Math.min(h - 505 * k, y0 - 74 * f) + "px", clipPath: "polygon(9% 0,100% 0,100% 100%,0 100%,0 7.5%,9% 7.5%)"});
   }
@@ -1466,7 +1475,7 @@ function peint(){
   PAS.forEach((p, i) => { const d = i + 1 - s, o = 1 - lis(.1, .46, Math.abs(d)); p.style.opacity = o; p.style.visibility = o ? "visible" : "hidden"; p.style.transform = `translateY(${d * 70}px)`; });
   const pr = s < 1 ? lis(0, .56, s) : s > FIN - 1 ? 1 - lis(FIN - .56, FIN, s) : 1, V = $("#ecrin").style;      // la page glisse sous le chapelet : par la gauche sur ordinateur, par le bas sur téléphone
   V.visibility = la || montreT ? "visible" : "hidden"; V.opacity = la ? 1 : .002; V.transform = la === 1 || montreT && !la ? "none" : large ? `translateX(${(la - 1) * (sc.bx + 20)}px)` : `translateY(${(1 - la) * (h - sc.haut + 24)}px)`;
-  for (const [q, u] of [["#cg", large ? -1 : 1], ["#cd", 1]]){ const e = $(q).style; e.visibility = pr < 1 ? "visible" : "hidden"; e.opacity = 1 - pr; e.transform = `translate(${u * pr * 34}%,${q === "#cd" ? pr * 22 : large ? 0 : -pr * 22}%) scale(${1 + pr * .4})`; }
+  for (const [q, u] of [["#cg", large ? -1 : 1], ["#cd", 1], ["#ch", 1]]){ const e = $(q).style; e.visibility = pr < 1 ? "visible" : "hidden"; e.opacity = 1 - pr; e.transform = `translate(${u * pr * 34}%,${q === "#cd" ? pr * 22 : large ? 0 : -pr * 22}%) scale(${1 + pr * .4})`; }
   let leg = -1, vue = 0;
   [...$("#fonds").children].forEach((m, i) => {                                            // 0 : la médaille, 1 à 12 : les époques
     const d = i + 1 - s, o = 1 - lis(.14, .86, Math.abs(d)), f = "images/" + "tableau-" + i + ((i === 10 || i === 12) && !large ? "t" : "") + ".webp";
@@ -2024,7 +2033,7 @@ const LIVRE = (() => {
     }
     if (duo){
       const c1 = borne(260, 860, w * .35); let tx = c1 + (parseFloat(getComputedStyle($("#cal")).columnGap) || 20); const h0 = $("#cal").classList.contains("ample") ? 30 : 74, place = H - h0 - 40;
-      const tient9 = (h0, place) => { m.bh = Math.min(place, c1 * .86 * 22 / 15); m.bw = m.bh * 15 / 22; m.bx = Math.max(14, (c1 - m.bw) * .42); m.by = h0 + (place - m.bh) * .5; }; tient9(h0, place); if (m.by < 72 && m.bx + m.bw + 20 > $("nav").getBoundingClientRect().left - 64) tient9(74, H - 114); const R9 = 35 * borne(1, 1.9, m.bw / 280); m.bx = Math.max(14, Math.min(m.bx, tx - m.bw - 2 * R9 - 26)); tx = Math.max(tx, m.bx + m.bw + 2 * R9 + 26); m.e = borne(1, 1.9, m.bw / 280); m.tx = tx; m.tw = w - tx; m.ys = 0;
+      const tient9 = (h0, place) => { m.bh = Math.min(place, c1 * .86 * 22 / 15); m.bw = m.bh * 15 / 22; m.bx = Math.max(14, (c1 - m.bw) * .42); m.by = h0 + (place - m.bh) * .5; }; tient9(h0, place); if (m.by < 72 && m.bx + m.bw + 20 > $("nav").getBoundingClientRect().left - 64) tient9(74, H - 114); const R9 = 35 * borne(1, 1.9, m.bw / 280); m.bx = Math.max(14, Math.min(m.bx, tx - m.bw - 2 * R9 - 26)); tx = Math.max(tx, m.bx + m.bw + 2 * R9 + 26); m.e = borne(1, 1.9, m.bw / 280); m.tx = tx; m.tw = w - tx; m.ys = 0; V("--cw", w - tx); { const h = H - 80 - 84, l = h * 414 / 1200, reste = w - tx - l - 44; m.fl = h > 250 && reste >= 300; if (m.fl){ m.tw = reste; V("--fh", h); V("--fx", 2); V("--fy", 84); } $("#fleurit9").style.display = m.fl ? "block" : ""; }
       m.yl = m.by + m.bh * .43; m.fd = Math.min(m.tw / 6.4, H * .155, 170); m.gap = borne(120, 250, H * .235); m.pas = borne(210, 340, H * .44);
       const xd = m.bx + m.bw, ye = m.yl - borne(60, 130, m.bh * .17), x = m.xr = Math.min(tx - R9 - 20, Math.max(xd + R9 + 5, xd + (tx - xd) * .5)), yv = m.yl - 14 * m.e; trace(m, [[xd - 80, ye - 6], [xd + (x - xd) * 1.08, ye - 12], [x, ye + (yv - ye) * .3], [x, yv]], yv);
     } else {
@@ -2046,6 +2055,12 @@ const LIVRE = (() => {
     const R = document.createRange(); let mieux = [9, w]; R.selectNodeContents(e); e.style.textAlign = "left";
     for (let l = w; l > w * .8; l -= 3){ e.style.width = l + "px"; const r = [...R.getClientRects()], c = (r.length > 1 ? Math.max(...r.slice(0, -1).map(q => 1 - q.width / l)) : 0) + .22 * (1 - l / w); if (c < mieux[0] - .002) mieux = [c, l]; }
     e.style.width = mieux[1] + "px"; e.style.textAlign = "";
+  }
+  /* le rinceau du mois : il attend que son image soit ouverte, puis il pousse */
+  const FL = [...document.querySelectorAll("#fleurit9 i")]; let fl9 = -1;
+  function fleurit(n){
+    if (!g || !g.fl || n === fl9 || n < 0) return; fl9 = n; const f = `images/fleurit-${n + 1}.webp`;
+    voit(f).then(() => { if (fl9 !== n) return; const v = FL.find(x => x.className === "la"), a = FL.find(x => x !== v); a.className = ""; a.firstChild.style.backgroundImage = `url(${f})`; void a.offsetWidth; if (v) v.className = "part"; a.className = "la"; });
   }
   /* le chemin de la corde, du dedans du livre jusqu'en bas : un point tous les pixels */
   function trace(m, B, yv){
@@ -2075,7 +2090,7 @@ const LIVRE = (() => {
     const e = g.tient && Math.abs(s - etape) > .56 ? Math.round(s) : etape;
     if (e !== etape){ const d = e > etape ? 1 : -1; etape = e; const n = moisDe(e); if (n !== feuille) tourne(n, d, Math.min(3, Math.ceil(((n - feuille) * d + 12) % 12 / 3))); }
     if (M.b && t - bougeB < 60) M.b = 0; if (loupe(dt)) bouge = 1;
-    if (ecran){ poser(); if (!signet()) bouge = 1; }
+    if (ecran){ poser(); if (!signet()) bouge = 1; if (haut < innerHeight * .55) fleurit(feuille); }
     if (!pret && haut < 2 * innerHeight){ pret = 1; for (const k of [0, 1, 2, 3]) prepare(m0 + k); }      // les premières pages, ouvertes un peu avant qu'on y arrive
     raf = bouge ? requestAnimationFrame(suit) : 0;
   }
@@ -2398,13 +2413,13 @@ const ESSENTIEL = {
   prier: () => posees(["chapelet-md", "chapelet-eteint", "velin-boucle", "velin-page", "filet", "or", "anneau-" + SERIE[set], "gloire-" + SERIE[set], "fleurettes-" + SERIE[set], ...marges9(SERIE[set])]),
   bienfaits: () => [...peintes(["veillee-0", "flammes", "table", "chapelet-ombre", "chapelet-hd", "brin", "croix-hd", "veillee-6", "volee-6"]), ...posees(["dizaine", "anneau-g"])],
   calendrier: () => [...peintes(["brin", "pieces", "mois-" + (mois.getMonth() + 1)]), ...(m => posees([...[1, 2, 3, 4, 5].map(n => "scene-" + m + n), "lettre-" + m, "signe-" + m, "anneau-" + m, "titre-c", "titre-l", ...PAUME ? [] : [{j: "marge-roses", l: "marge-bleue", d: "marge-oeillets", g: "marge-soucis"}[m]]]))(MYST[duJour(choisi).set])],
-  histoire: () => [...peintes(["chapelet-hd", "velin-boucle", couche9() ? "medaille-large" : "medaille-hd", "brin", "croix-hd", "queue", "queue-croix"]), ...posees(["grand-D", "velin-page", "filet", "tableau-0", "tableau-1", ...couche9() ? ["rinceau-samedi"] : ["rinceau-oiseau", "rinceau-frise"]])]
+  histoire: () => [...peintes(["chapelet-hd", "velin-boucle", couche9() ? "medaille-large" : "medaille-hd", "brin", "croix-hd", "queue", "queue-croix"]), ...posees(["grand-D", "velin-page", "filet", "tableau-0", "tableau-1", ...couche9() ? ["rinceau-samedi", "coin-argent"] : ["rinceau-oiseau", "rinceau-frise"]])]
 };
 const RESTE = ["veillee-0", "volee-6", "veillee-6"].map(f => "images/" + f + ".webp");
 const ENSUITE = {
   prier: () => ["j", "l", "d", "g"].map(m => () => Promise.all(posees(["anneau-" + m, "gloire-" + m, "fleurettes-" + m, "bouts-" + m, "signe-" + m, ...marges9(m)]))),
   bienfaits: () => [...PAUME ? [] : [["veillee-3", "volee-3"], ["veillee-1", "volee-1", "veillee-7"], ["veillee-4", "volee-4"], ["veillee-2", "volee-2"], ["veillee-5"]].map(L => () => Promise.all(peintes(L))), () => Promise.all(posees(["titre-q", "titre-l", "titre-m", "titre-j", "velin-page", "filet", "sceau-1", "sceau-2", "sceau-3", "sceau-4", "fleurettes-j", "fleurettes-l", "fleurettes-d", "fleurettes-g", "marge-soucis"])), () => Promise.all(posees(["porte-mal", "porte-corps", "porte-peines", "porte-leon"])), () => Promise.all(posees(["porte-marie", "porte-miracles", "porte-promesses"]))],
-  calendrier: () => [() => Promise.all(posees([PAUME ? "monture-v" : "monture", "paon", ...[0, 1, 2, 3].map(k => "page-" + ((mois.getMonth() + k) % 12 + 1))])), () => Promise.all(peintes(["crucifix", "mois-" + ((mois.getMonth() + 1) % 12 + 1), "mois-" + ((mois.getMonth() + 11) % 12 + 1)])), ...["j", "l", "d", "g"].map(m => () => Promise.all(posees(["lettre-" + m, "signe-" + m, "anneau-" + m]))), () => Promise.all(posees(["marge-roses", "marge-bleue", "marge-oeillets", "marge-soucis"])), ...["j", "l", "d", "g"].map(m => () => Promise.all(posees([1, 2, 3, 4, 5].map(n => "scene-" + m + n)))), ...PAUME ? [] : [4, 5, 6, 7, 8, 9, 10, 11].map(k => () => voit(`images/page-${(mois.getMonth() + k) % 12 + 1}.webp`))],
+  calendrier: () => [() => Promise.all(posees([PAUME ? "monture-v" : "monture", "paon", ...[0, 1, 2, 3].map(k => "page-" + ((mois.getMonth() + k) % 12 + 1))])), () => Promise.all(peintes(["crucifix", "mois-" + ((mois.getMonth() + 1) % 12 + 1), "mois-" + ((mois.getMonth() + 11) % 12 + 1)])), ...["j", "l", "d", "g"].map(m => () => Promise.all(posees(["lettre-" + m, "signe-" + m, "anneau-" + m]))), () => Promise.all(posees(["marge-roses", "marge-bleue", "marge-oeillets", "marge-soucis"])), ...["j", "l", "d", "g"].map(m => () => Promise.all(posees([1, 2, 3, 4, 5].map(n => "scene-" + m + n)))), ...PAUME ? [] : [4, 5, 6, 7, 8, 9, 10, 11].map(k => () => voit(`images/page-${(mois.getMonth() + k) % 12 + 1}.webp`)), ...ro && ro.duo ? [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(k => () => voit(`images/fleurit-${(mois.getMonth() + k) % 12 + 1}.webp`)) : []],
   histoire: () => [...Array(11)].map((_, n) => () => voit(`images/tableau-${n + 2}${!couche9() && (n === 8 || n === 10) ? "t" : ""}.webp`)).concat(() => voit("images/biblio.webp"))
 };
 const AVALE = new Set(), avale = L => () => L.reduce((p, f) => p.then(() => { if (AVALE.has(f) || POT[`images/${f}.webp`] || VOIT[`images/${f}.webp`]) return; AVALE.add(f); return fetch(`images/${f}.webp`, {priority: "low"}).then(x => x.blob()).catch(() => AVALE.delete(f)); }), Promise.resolve());      // fait venir des images sans les ouvrir

@@ -729,6 +729,34 @@ html[data-p=histoire] body{transition:background-color .9s}html.nuit6{--bg:#0b14
 .tome{position:absolute;inset:0;z-index:3;outline:0}#armoire canvas{z-index:4}#armoire #tire{pointer-events:none}
 #lecture{position:relative;align-self:center;width:100%}#hist #lecture h2{font:700 clamp(44px,5vw,110px)/1 Isabelle,Copiste,Fondamento,"Palatino Linotype",Palatino,serif}#hist #mode6{margin-top:.55em;font:400 clamp(25px,2.05vw,46px)/1.25 Isabelle,Copiste,Fondamento,"Palatino Linotype",Palatino,serif;color:#c9d4f7;text-wrap:balance}#mode6 .doigt{display:none}@media(hover:none){#mode6 .souris{display:none}#mode6 .doigt{display:inline}}
 #fiche6{display:block;margin-top:clamp(40px,13svh,170px);min-height:7.4em;color:#fff;text-decoration:none;transition:opacity .2s}#fiche6.passe{opacity:0}#fiche6 b{display:block;font:700 clamp(33px,3.1vw,68px)/1.06 Isabelle,Copiste,Fondamento,"Palatino Linotype",Palatino,serif;color:#ffd98a;text-wrap:balance}#fiche6 span{display:block;margin-top:.5em;font-size:clamp(17px,1.25vw,27px);line-height:1.35;color:#dbe4ff}
+/* le livre ouvert : reliure de cuir, feuillets de parchemin, une peinture à gauche et la source à droite */
+#trou9{position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,#0a0605,#1a100b 50%,#0a0605);opacity:0;pointer-events:none}#trou9.vide9{opacity:1}
+html:has(#volume[open]){overflow:hidden}
+#volume{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;background:none;color:#33210f;--cop:Isabelle,Copiste,Fondamento,"Palatino Linotype",Palatino,serif;font-family:var(--cop);-webkit-tap-highlight-color:transparent}#volume::backdrop{background:none}
+#volume::before{content:"";position:absolute;inset:0;background:radial-gradient(closest-side at 50% 50%,#5a351bd9,#1d1420e6 62%,#070b20eb);opacity:0;transition:opacity .7s}#volume.ouvert9::before{opacity:1}#volume.parti9::before{opacity:0;transition:opacity .8s .25s}
+#scene9{position:absolute;inset:0;perspective:3200px;perspective-origin:50% 42%}
+#tome9{position:absolute;left:50%;top:50%;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;font-size:var(--e);cursor:default}
+#dos9,#droite9,#plat9,.feuille9{position:absolute;left:50%;top:0;width:50%;height:100%}#plat9,.feuille9{transform-origin:0 50%;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transform:rotateY(0)}
+.recto9,.verso9{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}.verso9{transform:rotateY(180deg)}
+/* la reliure dépasse un peu des pages ; la tranche des feuillets se voit sur le côté */
+#dos9{background:url(images/reliure.webp) 50% 50%/100% 100%;border-radius:0 5px 5px 0;box-shadow:0 26px 60px #02040fcc,0 6px 14px #02040f99}#dos9::after{content:"";position:absolute;top:1.3%;bottom:1.3%;left:0;right:1.5%;border-radius:0 3px 3px 0;background:repeating-linear-gradient(90deg,#d9c8a2 0 1px,#a98f62 1px 2px,#e9dcc0 2px 3px)}
+.cuir9{background:url(images/reliure.webp) 50% 50%/100% 100%;border-radius:2px 5px 5px 2px;box-shadow:inset 0 0 26px #0006}.garde9{background:url(images/reliure.webp) 50% 50%/100% 100%;border-radius:5px 0 0 5px}.garde9::after{content:"";position:absolute;top:1.3%;bottom:1.3%;right:0;left:1.5%;border-radius:3px 0 0 3px;background:linear-gradient(90deg,#0000 1.5%,#3b210c66 1.5%,#3b210c00 5%),linear-gradient(90deg,#0000 1.5%,#e2d2b3 1.5%),repeating-linear-gradient(90deg,#d9c8a2 0 1px,#a98f62 1px 2px,#e9dcc0 2px 3px)}
+.feuille9 .recto9,.feuille9 .verso9,#droite9{top:1.3%;bottom:1.3%;height:auto;background:#ecdec7 url(images/velin-page.webp) 50% 30%/cover}.feuille9 .recto9,#droite9{right:2.6%;width:auto}.feuille9 .verso9{right:2.6%;background-position:50% 70%}
+.feuille9 :is(.recto9,.verso9)::before,#droite9::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#2b1708a8 0,#4a2c1059 3%,#6b451f24 9%,#fff3d61f 20%,#fff0 42%,#5a3b1a1f 100%)}.feuille9 .verso9::before{background:linear-gradient(270deg,#2b1708a8 0,#4a2c1059 3%,#6b451f24 9%,#fff3d61f 20%,#fff0 42%,#5a3b1a1f 100%)}
+#droite9::after,#gauche9::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 20% 0,#ffc86b2e,#ffc86b00 60%);animation:bougie9 3.7s infinite}#gauche9::after{background:radial-gradient(circle at 100% 0,#ffc86b2e,#ffc86b00 70%)}@keyframes bougie9{0%,100%{opacity:.75}13%{opacity:1}27%{opacity:.62}41%{opacity:.95}58%{opacity:.7}74%{opacity:1}86%{opacity:.8}}
+#texte9{--k:1;position:absolute;inset:6.5% 9% 5.5% 11%;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;font-size:calc(1em*var(--k));text-align:center}#texte9 .mini9{display:none}
+#volume h3{margin:0;font:400 2.34em/1.03 var(--cop);color:#a3283f;text-wrap:balance}#volume p{margin:0}#volume .qui9{margin-top:.55em;font-size:1.1em;line-height:1.16;color:#1c4390;text-wrap:balance}
+#volume .pr9{width:100%;margin-top:1.15em;font-size:1.32em;line-height:1.32;text-align:justify;text-align-last:left}#volume .pr9 .ini img{width:auto}#volume u{text-decoration:none;white-space:nowrap}
+#volume a.etiq{flex:none;margin:1.5em auto .35em;--t:1.42em;--g:1.95em;height:3.5em;font-size:1em;padding:0 1em 0 .7em}#volume a.etiq .say{font-size:var(--t)}#volume a.etiq .say img{height:1.56em}
+#frise9{flex:0 1 auto;display:block;width:min(100%,19em);aspect-ratio:1000/273;margin-top:1.1em;background:url(images/rinceau-frise.webp) 50% 50%/contain no-repeat}
+#gauche9 .mini9{position:absolute;left:10%;right:12%;top:6.5%;bottom:12.5%;overflow:hidden;background:#1a1009;box-shadow:0 0 0 2px #b98a35,0 0 0 5px #ecdec7,0 0 0 6.5px #a3283f,0 0 0 10px #ecdec7,0 0 0 11px #b98a3599}.mini9 img{position:absolute;max-width:none;height:auto}
+#leg9{position:absolute;left:8%;right:10%;bottom:4.6%;text-align:center;font-size:1em;line-height:1.15;color:#5b4126;text-wrap:balance}
+#range9{position:absolute;z-index:3;right:14px;top:calc(env(safe-area-inset-top) + 12px);width:48px;height:48px;padding:0;cursor:pointer;border:6px solid #ecdec7;border-image:url(images/filet.webp) 20 stretch;border-radius:2px;background:#ecdec7 url(images/velin-page.webp) 50% 50%/300px auto;box-shadow:0 1px 0 #d8c7a2,0 2px 0 #b59f74,0 3px 0 #7d6947,0 8px 18px #060f368c;opacity:0;transition:opacity .4s .6s}.ouvert9 #range9{opacity:1}.parti9 #range9{opacity:0;transition-delay:0s}#range9:active{transform:translateY(3px)}#range9::before,#range9::after{content:"";position:absolute;left:9px;top:17px;width:18px;height:2.6px;border-radius:2px;background:#a92750;transform:rotate(45deg)}#range9::after{transform:rotate(-45deg)}#volume :focus-visible{outline:3px solid #ffd98a;outline-offset:3px}#scene9:focus{outline:0!important}
+/* une seule page à la fois sur un écran étroit : la peinture passe au-dessus du texte */
+.seule9 #texte9{inset:4% 7% 3.5% 8.5%}.seule9 #texte9 .mini9{display:block;position:relative;flex:1 1 34%;min-height:22%;max-height:42%;width:calc(100% - 22px);margin:11px 11px 1.25em;overflow:hidden;background:#1a1009;box-shadow:0 0 0 2px #b98a35,0 0 0 5px #ecdec7,0 0 0 6.5px #a3283f}.seule9 h3{font-size:2.05em!important}.seule9 #frise9{display:none}.seule9 #volume .pr9,.seule9 .pr9{margin-top:.85em!important;font-size:1.2em!important}.seule9 a.etiq{margin-top:1.05em!important;--t:1.36em!important;--g:1.15em!important}
+@media(max-height:480px){#frise9{display:none!important}#volume h3{font-size:1.7em}#volume .pr9{margin-top:.6em;font-size:1.12em}#volume a.etiq{margin-top:.9em;height:3.1em}#gauche9 .mini9{bottom:15%}}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) :is(#droite9,#gauche9,.feuille9 .recto9,.feuille9 .verso9)>*{}}
+@media(prefers-reduced-motion:reduce){#droite9::after,#gauche9::after{animation:none}#volume::before{transition:none}}
 #hist #cred6{position:absolute;right:26px;bottom:12px;font-size:13.5px;color:#8f9fd6}
 @media(max-width:820px),(max-aspect-ratio:1/1){#biblio{grid-template-columns:minmax(0,1fr);justify-items:center;align-content:center;padding:76px 20px 30px;row-gap:16px;text-align:center}#lecture{display:contents}#hist #lecture h2{order:-2;font-size:clamp(38px,11vw,72px)}#hist #mode6{order:-1;margin:-4px 0 0;font-size:clamp(23px,6.4vw,38px)}
 #armoire{width:min(100vw - 24px,640px,calc((100svh - 366px)*.898));min-width:min(100%,236px)}@media(max-height:480px) and (min-aspect-ratio:5/4){#biblio #armoire{width:min(100%,460px)}}#fiche6{width:100%;max-width:560px;min-height:104px;margin-top:0}#fiche6 b{font-size:clamp(29px,7.6vw,46px)}#hist #cred6{position:static;margin-top:2px;text-align:center}}
@@ -803,11 +831,20 @@ html[data-p=histoire] body{transition:background-color .9s}html.nuit6{--bg:#0b14
     <div id="final" class="plein"><div class="recit"><h2>Aujourd’hui</h2><h3>Ce chapelet</h3><p class="pr large2"><b class="ini"><span>C</span><img data-src="images/ini-C.webp" alt="" width="151" height="100"></b>inquante-trois grains de bois, six petites croix, la médaille de la Vierge à l’Enfant et le crucifix. Un tour fait 5 mystères, quatre tours le rosaire entier. À toi de continuer l’histoire.</p></div><button id="commence">Prier</button></div>
   </div></div>
   <section id="biblio" aria-label="La bibliothèque : les sources de cette histoire">
-    <div id="armoire"><img class="noir" fetchpriority="low" data-src="images/biblio.webp" alt="Une armoire de vieux livres, peinte vers 1725" width="900" height="1002" decoding="async"><img class="clair" fetchpriority="low" data-src="images/biblio.webp" alt="" aria-hidden="true" decoding="async"><i id="tire" aria-hidden="true"></i><canvas aria-hidden="true"></canvas></div>
+    <div id="armoire"><img class="noir" fetchpriority="low" data-src="images/biblio.webp" alt="Une armoire de vieux livres, peinte vers 1725" width="900" height="1002" decoding="async"><img class="clair" fetchpriority="low" data-src="images/biblio.webp" alt="" aria-hidden="true" decoding="async"><i id="tire" aria-hidden="true"></i><i id="trou9" aria-hidden="true"></i><canvas aria-hidden="true"></canvas></div>
     <div id="lecture"><h2 aria-label="La bibliothèque"><span class="nb"><img class="ini9" src="images/titre-l.webp" alt="" width="320" height="307" style="filter:brightness(.9)">a bibliothèque</span></h2><p id="mode6">Pour les sources, <span class="souris">ouvre un livre</span><span class="doigt">touche un livre</span></p>
       <a id="fiche6" tabindex="-1"><b></b><span></span></a></div>
     <p id="cred6">Peinte par Giuseppe Maria Crespi, vers 1725. Bologne</p>
   </section>
+  <dialog id="volume">
+    <div id="scene9" tabindex="-1" autofocus><div id="tome9"><div id="dos9"></div>
+      <div id="droite9"><div id="texte9"><div class="mini9"><img alt=""></div><h3></h3><p class="qui9"></p><p class="pr9 just"></p><a class="etiq" id="source9" target="_blank" rel="noopener"></a><i id="frise9" aria-hidden="true"></i></div></div>
+      <div id="plat9"><div class="recto9 cuir9"></div><div class="verso9 garde9"></div></div>
+      <div class="feuille9"><div class="recto9"></div><div class="verso9"></div></div><div class="feuille9"><div class="recto9"></div><div class="verso9"></div></div>
+      <div class="feuille9"><div class="recto9"></div><div class="verso9" id="gauche9"><div class="mini9"><img alt=""></div><p id="leg9"></p></div></div>
+    </div></div>
+    <button id="range9" aria-label="Fermer le livre"></button>
+  </dialog>
 </section>
 </main>
 
@@ -2516,11 +2553,26 @@ const LIVRES = [
   ["Heures d’Isabelle la Catholique", "Flandre, vers 1500. Musée de Cleveland", "https://www.clevelandart.org/art/1963.256", "558,886 600,870 700,866 786,880 784,892 720,916 640,914 560,902", [668, 892]],
   ["Les tableaux", "Wikimedia Commons", "https://commons.wikimedia.org/", "300,862 332,856 318,810 302,790 302,772 316,766 326,800 348,854 400,860 403,876 392,886 306,884", [352, 858]]
 ];
+/* quand le livre s'ouvre : à gauche une peinture [image, point à montrer, légende], à droite une phrase */
+const DEDANS = [
+  ["tableau-1", "50% 72%", "Deux ermites du désert, par Velázquez", "Dans le désert d’Égypte, Paul de Phermé dit trois cents prières par jour, et les compte avec des cailloux."],
+  ["tableau-0", "50% 34%", "La Vierge au buisson de roses, par Stefan Lochner", "Chapelet veut d’abord dire petit chapeau, puis couronne de fleurs."],
+  ["tableau-5", "62% 40%", "Un moine chartreux, par Petrus Christus", "Comment la prière des moines est devenue le rosaire, au Moyen Âge."],
+  ["tableau-4", "26% 17%", "Paris vers 1450, par Jean Fouquet", "Prières comptées sur une corde, patenôtriers de Paris, doutes sur la légende de saint Dominique."],
+  ["tableau-10", "38% 24%", "L’Angélus, par Millet", "Octobre devient le mois du rosaire : voici la lettre où Léon XIII le demande."],
+  ["tableau-6", "44% 26%", "Le beffroi de Douai, par Corot", "Article d’encyclopédie, pour comprendre le mot et la prière."],
+  ["tableau-8", "46% 30%", "Lépante, par Véronèse", "Grandes dates du rosaire, des premiers moines à nos jours."],
+  ["tableau-9", "50% 80%", "La grotte de Lourdes, vers 1860", "Bon point de départ : un article simple, en français."],
+  ["tableau-11", "56% 38%", "Bergère avec son troupeau, par Millet", "On y lit la prière que les trois bergers ont transmise : « Ô mon Jésus »."],
+  ["tableau-12", "50% 24%", "La Transfiguration, par Raphaël", "Joyeux, lumineux, douloureux, glorieux : les vingt mystères, un par un."],
+  ["oeuvre-isabelle", "folio", "Folio 81 recto", "Copié et peint à la main : les lettres et les fleurs de ce site viennent de ce livre de prières."],
+  ["tableau-3", "47% 22%", "La Madone du Rosaire, par le Caravage", "Peintures et miniatures de ces pages : toutes sont du domaine public."]
+];
 const BIBLIO = (() => {
   const S = $("#biblio"), A = $("#armoire"), C = A.querySelector("canvas"), L = A.querySelector(".clair"), T = $("#tire"), F6 = $("#fiche6"), PT = LIVRES.map(l => l[3].split(" ").map(p => p.split(",").map(Number)));
   let w = 0, k = 1, x = 450, y = 700, vx = 0, vy = 0, bx = 450, by = 700, n = -1, lu = -1, raf = 0, t0 = 0, seul = 0, vu = false, feu = 0, att = 0;
   for (const a of A.querySelectorAll(".tome")) a.remove(); const coupe = i => `polygon(${PT[i].map(([a, b]) => (a / 9).toFixed(2) + "% " + (b / 10.02).toFixed(2) + "%").join(",")})`;
-  const RA = LIVRES.map((l, i) => { const a = Object.assign(document.createElement("a"), {className: "tome", href: l[2], ariaLabel: l[0] + ", " + l[1] + ", dans un nouvel onglet"}); a.style.clipPath = coupe(i); C.before(a); return a; });
+  const RA = LIVRES.map((l, i) => { const a = Object.assign(document.createElement("a"), {className: "tome", href: l[2], ariaLabel: l[0] + ", " + l[1] + ". Ouvrir le livre"}); a.style.clipPath = coupe(i); C.before(a); return a; });
   const dedans = (P, X, Y) => { let d = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++){ const [a, b] = P[i], [c, e] = P[j]; if (b > Y !== e > Y && X < (c - a) * (Y - b) / (e - b) + a) d = !d; } return d; };
   const loin = (P, X, Y) => { if (dedans(P, X, Y)) return 0; let m = 1e9; P.forEach(([a, b], i) => { const [c, e] = P[(i + 1) % P.length], u = Math.max(0, Math.min(1, ((X - a) * (c - a) + (Y - b) * (e - b)) / ((c - a) ** 2 + (e - b) ** 2))); m = Math.min(m, Math.hypot(X - a - u * (c - a), Y - b - u * (e - b))); }); return m; };
   function fiche(i){ const [titre, auteur, lien] = LIVRES[i]; F6.querySelector("b").textContent = titre; F6.querySelector("span").innerHTML = typo(auteur); F6.href = lien; F6.target = "_blank"; F6.rel = "noopener"; }
@@ -2534,9 +2586,10 @@ const BIBLIO = (() => {
     const D = PT.map(P => loin(P, X, Y)), i = D.indexOf(Math.min(...D)); if (D[i] < 70 / Math.max(.6, k)) choisit(i); reveille();
   }
   A.addEventListener("pointermove", e => { if (e.pointerType !== "touch" || e.buttons) vise(e); }); A.addEventListener("pointerdown", vise); A.addEventListener("dragstart", e => e.preventDefault());
-  /* un clic ouvre le livre dans un nouvel onglet. Au doigt, le premier toucher l'éclaire et dit son nom, le second l'ouvre */
-  let avant = -1, doigt6 = false; A.addEventListener("pointerdown", e => { doigt6 = e.pointerType === "touch"; avant = n; }, true);
-  RA.forEach((a, i) => { a.addEventListener("click", e => { if (doigt6 && avant !== i && e.detail) e.preventDefault(); }); a.addEventListener("focus", () => { if (!a.matches(":focus-visible")) return; seul = performance.now() + 20000; va(i); }); });
+  /* un clic, ou un toucher : le livre sort du rayon et s'ouvre */
+  const sort9 = (e, i) => { if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return; e.preventDefault(); va(i); seul = performance.now() + 9000; VOLUME.ouvre(i, RA[i], PT[i], k); };
+  F6.addEventListener("click", e => sort9(e, n));
+  RA.forEach((a, i) => { a.addEventListener("click", e => sort9(e, i)); a.addEventListener("focus", () => { if (!a.matches(":focus-visible")) return; seul = performance.now() + 20000; va(i); }); });
   F6.addEventListener("pointerenter", () => { seul = performance.now() + 20000; });
   function monte(){
     S.classList.toggle("calme6", calme.matches); if (n < 0){ fiche(1); choisit(1); [x, y] = [bx, by] = LIVRES[1][4]; } w = A.clientWidth; if (!w) return; k = w / 900; const D = Math.min(devicePixelRatio || 1, 2); C.width = Math.ceil((w + 140) * D); C.height = Math.ceil((w * 1002 / 900 + 140) * D); C.d = D; reveille();
@@ -2553,6 +2606,48 @@ const BIBLIO = (() => {
   new IntersectionObserver(E => { vu = E[E.length - 1].isIntersecting; if (vu){ if (!w) monte(); if (seul < performance.now()) seul = performance.now() + 5200; reveille(); } }, {threshold: .12}).observe(A);
   return {monte};
 })();
+/* ---------- Le livre sorti du rayon : la reliure tourne, les feuillets suivent, la source est écrite à droite ---------- */
+const VOLUME = (() => {
+  const D = $("#volume"), T = $("#tome9"), SC9 = $("#scene9"), P = $("#plat9"), F = [...T.querySelectorAll(".feuille9")], G = $("#gauche9"), R = $("#droite9"), TR = $("#trou9"), BZ = "cubic-bezier(.45,.05,.25,1)"; let ou = null, n = -1, seule = false, dy = 0, pw = 0, ph = 0, anim = [], ferme = 0;
+  const attend9 = f => (D.classList.add("pret9"), f);
+  function mesure(){                                          // deux pages côte à côte ; sur un écran étroit, on ne regarde que celle de droite
+    const W = innerWidth, H = D.clientHeight || innerHeight, bas = H < 480; seule = W < 700 && W < H * 1.15; const f = bas ? .92 : .714; ph = Math.min(H * (seule ? .86 : bas ? .95 : .87), seule ? 900 : 1500); pw = ph * f; const l = seule ? W - 52 : W * .43 - 20; if (pw > l){ pw = l; ph = Math.min(ph, pw / (seule ? .66 : f)); } if (seule) ph = Math.min(ph, H - 82); dy = seule ? Math.max(66 - (H - ph) / 2, 14) : 0;
+    pw = Math.round(pw); ph = Math.round(ph); D.classList.toggle("seule9", seule); Object.assign(T.style, {width: 2 * pw + "px", height: ph + "px", marginLeft: -pw + "px", marginTop: Math.round(dy - ph / 2) + "px"}); T.style.setProperty("--e", Math.max(bas ? 13.5 : seule ? Math.max(13.6, pw * .0452) : 13, Math.min(ph * .0300, pw * .0425)) + "px");
+    const m = DEDANS[n]; for (const v of D.querySelectorAll(".mini9")){ const i = v.querySelector("img"), w = v.clientWidth, h = v.clientHeight; if (!w || !i.naturalWidth) continue; const z = m[1] === "folio" ? [126, 212, 617, 900] : [0, 0, i.naturalWidth, i.naturalHeight], q = m[1] === "folio" ? [.5, .32] : m[1].split(" ").map(x => parseFloat(x) / 100), k = Math.max(w / z[2], h / z[3]);
+      Object.assign(i.style, {width: i.naturalWidth * k + "px", left: -z[0] * k - (z[2] * k - w) * q[0] + "px", top: -z[1] * k - (z[3] * k - h) * q[1] + "px"}); }
+    let e = 1; const c = $("#texte9"); do c.style.setProperty("--k", e); while (c.scrollHeight > c.clientHeight + 1 && (e -= .04) > .6); comble9(c);
+  }
+  const repos = seule => `translateX(${seule ? -25 : 0}%)`, clos = "translateX(-25%)";
+  function depart(a, pt, k){                                   // l'endroit du rayon d'où sort le livre
+    const r = $("#armoire").getBoundingClientRect(), xs = pt.map(p => p[0]), ys = pt.map(p => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), cx = r.left + (x0 + x1) / 2 * k, cy = r.top + (y0 + y1) / 2 * k, h = Math.max(x1 - x0, y1 - y0) * k, s = h / ph, b = D.getBoundingClientRect(), couche = x1 - x0 > (y1 - y0) * 1.25;
+    return `translate(${cx - b.left - b.width / 2}px,${cy - b.top - b.height / 2 - dy}px) scale(${s.toFixed(4)}) rotateZ(${couche ? 82 : 0}deg) rotateY(68deg) translateX(-25%)`;
+  }
+  function tourne(e, a, b, d, o, z){ const m = e.animate([{transform: a}, {transform: b}], {duration: d, delay: o, easing: z || BZ, fill: "both"}); anim.push(m); return m; }
+  const angles = [180, 179.3, 178.6, 177.9], feuillets = [P, ...F];
+  function ouvre(i, a, pt, k){
+    if (D.open || page !== "histoire") return; n = i; ou = [a, pt, k]; const [titre, auteur, lien] = LIVRES[i], [img, , leg, txt] = DEDANS[i];
+    for (const v of D.querySelectorAll(".mini9 img")) v.src = `images/${img}.webp`; $("#leg9").innerHTML = typo(leg); R.querySelector("h3").innerHTML = typo(titre); R.querySelector(".qui9").innerHTML = typo(auteur);
+    R.querySelector(".pr9").innerHTML = `<b class="ini"><span>${txt[0]}</span><img src="images/ini-${txt[0]}.webp" alt=""></b>${typo(txt.slice(1))}`; const s = $("#source9"); s.href = lien; D.setAttribute("aria-label", titre);
+    Promise.race([Promise.all([img, "ini-" + txt[0], "reliure", "velin-page", "filet", "rinceau-frise", "ini-O", "enfile"].map(f => voit("images/" + f + ".webp"))), delai(2500)]).then(() => {
+      if (D.open || page !== "histoire") return; for (const m of anim) m.cancel(); anim = []; ferme = 0; D.classList.remove("parti9"); D.showModal(); mesure(); TR.style.clipPath = a.style.clipPath; TR.classList.add("vide9");
+      if (calme.matches){ T.style.transform = repos(seule); feuillets.forEach((f, j) => f.style.transform = `rotateY(-${angles[j]}deg)`); D.classList.add("ouvert9"); return; }
+      const d0 = depart(...ou); T.style.transform = repos(seule); feuillets.forEach((f, j) => f.style.transform = `rotateY(-${angles[j]}deg)`); D.classList.add("ouvert9");
+      anim.push(SC9.animate([{opacity: 0}, {opacity: 1}], {duration: 160, fill: "both"}), T.animate([{transform: d0, easing: "cubic-bezier(.3,.1,.2,1)"}, {transform: clos, offset: .50, easing: BZ}, {transform: repos(seule)}], {duration: 1650, fill: "both"}));
+      feuillets.forEach((f, j) => tourne(f, `rotateY(-${(3 - j) * .25 + .1}deg)`, `rotateY(-${angles[j]}deg)`, 980, 700 + j * 105));
+    });
+  }
+  function range(){                                           // on referme, et le livre retourne à sa place
+    if (!D.open || ferme) return; ferme = 1; const fini = () => { if (!D.open) return; for (const m of anim) m.cancel(); anim = []; D.close(); };
+    if (calme.matches || !ou) return fini(); const d0 = depart(...ou), im = feuillets.map(f => getComputedStyle(f).transform), t0 = getComputedStyle(T).transform; for (const m of anim) m.cancel(); anim = []; D.classList.add("parti9");
+    feuillets.forEach((f, j) => tourne(f, im[j], `rotateY(-${(3 - j) * .25 + .1}deg)`, 520, (3 - j) * 45, "cubic-bezier(.45,.05,.5,1)"));
+    const m = T.animate([{transform: t0}, {transform: clos, offset: .5, easing: "cubic-bezier(.4,0,.6,1)"}, {transform: d0}], {duration: 1000, fill: "both"}); anim.push(m, SC9.animate([{opacity: 1}, {opacity: 0}], {duration: 130, delay: 900, fill: "both"})); m.finished.then(fini, () => 0); setTimeout(fini, 1500);
+  }
+  D.addEventListener("close", () => { ferme = 0; TR.classList.remove("vide9"); D.classList.remove("ouvert9", "parti9"); if (ou && page === "histoire") ou[0].focus({preventScroll: true}); });
+  D.addEventListener("cancel", e => { e.preventDefault(); range(); }); D.addEventListener("click", e => { if (!e.target.closest("#droite9,#gauche9")) range(); }); D.addEventListener("wheel", e => { if (!e.ctrlKey) e.preventDefault(); }, {passive: false}); D.addEventListener("dragstart", e => e.preventDefault());
+  addEventListener("resize", () => { if (D.open && !ferme){ for (const m of anim) m.cancel(); anim = []; mesure(); T.style.transform = repos(seule); } });
+  new IntersectionObserver((E, O) => { if (E.some(e => e.isIntersecting)){ O.disconnect(); quandCalme(async () => { for (const f of ["reliure", "velin-page", "filet", "rinceau-frise", "enfile", "ini-O", ...PAUME ? [] : DEDANS.map(d => d[0]), ...DEDANS.map(d => "ini-" + d[3][0])]) await voit("images/" + f + ".webp"); }); } }, {threshold: .05}).observe($("#biblio"));
+  return {ouvre, range};
+})();
 
 /* ---------- Les grands boutons ---------- */
 const ETIQ = [...document.querySelectorAll("#aller,.grand,#commence,#vers9")];
@@ -2562,7 +2657,7 @@ function etiquettes(){                                       // le texte des bou
   if (!plume.pret) return; for (const b of ETIQ){ const s = b.querySelector(".say"), r = s.getBoundingClientRect(), m = 8, cle = [r.width.toFixed(1), r.height.toFixed(1), devicePixelRatio] + ""; if (!r.width || b.dataset.cle === cle && b.classList.contains("peint")) continue; b.dataset.cle = cle;
     let c = s.querySelector("canvas"); if (!c){ s.append(c = document.createElement("canvas")); if (REVIENT) REVIENT.observe(c); } b.classList.remove("peint"); pose4(c, -m, -m, r.width + 2 * m, r.height + 2 * m); trace(b, c, {left: r.left - m, top: r.top - m, width: r.width + 2 * m, height: r.height + 2 * m}); b.classList.add("peint"); }
 }
-$("#source3").innerHTML = `<i></i><i></i><em></em><span class="say"><img src="images/ini-O.webp" alt="">uvrir la source</span>`; $("#source3").setAttribute("aria-label", "Ouvrir la source, dans un nouvel onglet");
+$("#source9").innerHTML = $("#source3").innerHTML =  `<i></i><i></i><em></em><span class="say"><img src="images/ini-O.webp" alt="">uvrir la source</span>`; for (const q of ["#source3", "#source9"]) $(q).setAttribute("aria-label", "Ouvrir la source, dans un nouvel onglet"); $("#range9").onclick = VOLUME.range;
 Promise.all([document.fonts ? document.fonts.ready : 0, ...plume.im.map(i => i.decode()), ...ETIQ.map(b => b.querySelector("img").decode().catch(() => 0))]).then(() => requestAnimationFrame(() => { for (const b of ETIQ) b.dataset.cle = ""; etiquettes(); }), () => {});
 
 /* ---------- Pages ---------- */
@@ -2615,7 +2710,7 @@ function ouvre(v){                                           // le curseur part 
   if (page) differees(); const p = essentiel(v); if (p.fini || !page) return installe(v); presse++; Promise.race([p, delai(4000)]).then(() => { presse--; if (n === appel) installe(v); });
 }
 function installe(v){
-  const change = v !== page; page = v; if (SALLE.open) SALLE.close(); if (MUSEE.open) MUSEE.close(); rentre(); for (const e of document.querySelectorAll("main>section.coulisse")) e.classList.remove("coulisse");
+  const change = v !== page; page = v; if (SALLE.open) SALLE.close(); if (MUSEE.open) MUSEE.close(); if ($("#volume").open) $("#volume").close(); rentre(); for (const e of document.querySelectorAll("main>section.coulisse")) e.classList.remove("coulisse");
   document.documentElement.dataset.p = v; $("#stage").hidden = v !== "prier"; $("#bien").hidden = v !== "bienfaits"; $("#cal").hidden = v !== "calendrier"; $("#hist").hidden = v !== "histoire";
   marque(v); panneau(false); if (change){ vb = zA = saut = ro = sm = null; hs = hv = allume = bs = bv = jourA = ondeA = venu = 0; pris = -1; cancelAnimationFrame(versR); versR = versV = apres9 = decal = 0; virt = T9 = Z9 = null; clearTimeout(calT); LUS.clear(); for (const f of FE){ f.p = f.vp = f.a = f.va = f.x = f.y = 0; f.b = .36; f.v.classList.remove("lu"); } $("#ciel").classList.remove("lus9", "jour9"); sensB = 1; posC = -1; feuille = -1; scrollTo(0, 0); }
   if (PAUME && change && v !== "calendrier"){ for (const e of [$("#perles"), $("#boulier>canvas"), $("#fetes>canvas"), DECOR, VUE]) if (e) e.width = e.height = 1; DECOR.cle = null; VUE.pret = 0; }
